@@ -88,6 +88,7 @@
     .btn-danger:hover { background: #fecaca; }
     .btn-sm { padding: 4px 8px; font-size: 12px; }
 
+    /* Cuadro resumen principal: Mes + Acumulado Anual */
     .resumen-mes-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -99,6 +100,14 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+    .resumen-subtitulo {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-top: 2px;
     }
     .resumen-fila {
       display: flex;
@@ -117,6 +126,11 @@
       border: none;
       border-top: 1px dashed var(--border);
       margin: 2px 0;
+    }
+    .resumen-divider-solid {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 6px 0 4px;
     }
 
     nav.tabs {
@@ -289,6 +303,14 @@
       margin-top: 2px;
     }
 
+    .rango-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
     .overlay {
       display: none;
       position: fixed;
@@ -436,15 +458,29 @@
       </div>
     </header>
 
+    <!-- RESUMEN DEL MES Y ACUMULADO DEL AÑO -->
     <div class="resumen-mes-box">
+      <div class="resumen-subtitulo">Resumen de <span id="resumen-mes-nombre">este mes</span></div>
       <div class="resumen-fila">
-        <span>🏢 Horas realizadas para la <strong>empresa</strong> en <span id="resumen-mes-nombre">este mes</span></span>
+        <span>🏢 Horas realizadas para la <strong>empresa</strong></span>
         <strong id="resumen-horas-empresa">0 h</strong>
       </div>
       <hr class="resumen-divider">
       <div class="resumen-fila compradas">
-        <span>🤝 Horas <strong>compradas</strong> en <span id="resumen-mes-nombre-2">este mes</span></span>
+        <span>🤝 Horas <strong>compradas</strong></span>
         <strong id="resumen-horas-compradas">0 h</strong>
+      </div>
+
+      <hr class="resumen-divider-solid">
+      <div class="resumen-subtitulo">Acumulado del año <span id="resumen-anio-nombre"></span></div>
+      <div class="resumen-fila">
+        <span>🏢 Total año para la <strong>empresa</strong></span>
+        <strong id="resumen-anio-empresa">0 h</strong>
+      </div>
+      <hr class="resumen-divider">
+      <div class="resumen-fila compradas">
+        <span>🤝 Total año <strong>compradas</strong></span>
+        <strong id="resumen-anio-compradas">0 h</strong>
       </div>
     </div>
 
@@ -570,6 +606,36 @@
         </thead>
         <tbody id="stats-tbody"></tbody>
       </table>
+
+      <!-- NUEVO: ACUMULADO ENTRE FECHAS -->
+      <div class="rango-box">
+        <h3 style="margin-top:0;">📆 Acumulado entre fechas</h3>
+        <div class="form-grid" style="align-items:end;">
+          <div>
+            <label for="est-fecha-inicio">Fecha inicio</label>
+            <input type="date" id="est-fecha-inicio">
+          </div>
+          <div>
+            <label for="est-fecha-fin">Fecha final</label>
+            <input type="date" id="est-fecha-fin">
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" id="btn-calc-rango" style="width:100%;">Calcular acumulado</button>
+          </div>
+        </div>
+        <div id="rango-error" class="error-msg"></div>
+        <div class="stats-grid" id="rango-cards" style="margin-bottom:10px;"></div>
+        <table id="rango-tabla" style="display:none;">
+          <thead>
+            <tr>
+              <th>Turno</th>
+              <th>Cantidad</th>
+              <th>Horas totales</th>
+            </tr>
+          </thead>
+          <tbody id="rango-tbody"></tbody>
+        </table>
+      </div>
     </section>
 
     <div class="gcal-bar">
@@ -778,7 +844,10 @@
         document.querySelectorAll('.panel').forEach(function (p) {
           p.classList.toggle('active', p.id === 'panel-' + tab);
         });
-        if (tab === 'estadisticas') renderEstadisticas();
+        if (tab === 'estadisticas') {
+          renderEstadisticas();
+          calcularAcumuladoRango(true);
+        }
         if (tab === 'turnos') renderTurnosTabla();
       }
 
@@ -790,27 +859,46 @@
       function actualizarResumenPrincipal() {
         const y = vistaFecha.getFullYear();
         const m = vistaFecha.getMonth();
-        const prefix = y + '-' + String(m + 1).padStart(2, '0') + '-';
+        const prefixMes = y + '-' + String(m + 1).padStart(2, '0') + '-';
+        const prefixAnio = y + '-';
         const nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-        document.getElementById('resumen-mes-nombre').textContent = nombreMes;
-        document.getElementById('resumen-mes-nombre-2').textContent = nombreMes;
 
-        let horasEmpresa = 0;
-        let horasCompradas = 0;
+        document.getElementById('resumen-mes-nombre').textContent = nombreMes;
+        document.getElementById('resumen-anio-nombre').textContent = String(y);
+
+        let horasMesEmpresa = 0;
+        let horasMesCompradas = 0;
+        let horasAnioEmpresa = 0;
+        let horasAnioCompradas = 0;
 
         Object.keys(state.asignaciones).forEach(function (fecha) {
           const lista = state.asignaciones[fecha];
-          if (fecha.indexOf(prefix) !== 0 || !Array.isArray(lista)) return;
+          if (!Array.isArray(lista)) return;
+
+          const esMes = fecha.indexOf(prefixMes) === 0;
+          const esAnio = fecha.indexOf(prefixAnio) === 0;
+          if (!esMes && !esAnio) return;
+
           lista.forEach(function (item) {
             const t = state.turnos.find(function (x) { return x.code === item.code; });
             const h = t ? (Number(t.hours) || 0) : 0;
-            if (item.origen === 'comprado') horasCompradas += h;
-            else horasEmpresa += h;
+            const esComprado = item.origen === 'comprado';
+
+            if (esMes) {
+              if (esComprado) horasMesCompradas += h;
+              else horasMesEmpresa += h;
+            }
+            if (esAnio) {
+              if (esComprado) horasAnioCompradas += h;
+              else horasAnioEmpresa += h;
+            }
           });
         });
 
-        document.getElementById('resumen-horas-empresa').textContent = horasEmpresa + ' h';
-        document.getElementById('resumen-horas-compradas').textContent = horasCompradas + ' h';
+        document.getElementById('resumen-horas-empresa').textContent = horasMesEmpresa + ' h';
+        document.getElementById('resumen-horas-compradas').textContent = horasMesCompradas + ' h';
+        document.getElementById('resumen-anio-empresa').textContent = horasAnioEmpresa + ' h';
+        document.getElementById('resumen-anio-compradas').textContent = horasAnioCompradas + ' h';
       }
 
       function renderCalendario() {
@@ -1167,6 +1255,66 @@
         });
       }
 
+      // Acumulado entre fechas
+      function calcularAcumuladoRango(silencioso) {
+        const inicio = document.getElementById('est-fecha-inicio').value;
+        const fin = document.getElementById('est-fecha-fin').value;
+        const errBox = document.getElementById('rango-error');
+        const cards = document.getElementById('rango-cards');
+        const tabla = document.getElementById('rango-tabla');
+        const tb = document.getElementById('rango-tbody');
+
+        errBox.style.display = 'none';
+        if (!inicio || !fin) {
+          if (!silencioso) {
+            errBox.textContent = 'Por favor, selecciona tanto la fecha de inicio como la fecha final.';
+            errBox.style.display = 'block';
+          }
+          return;
+        }
+        if (inicio > fin) {
+          if (!silencioso) {
+            errBox.textContent = 'La fecha de inicio no puede ser posterior a la fecha final.';
+            errBox.style.display = 'block';
+          }
+          return;
+        }
+
+        const conteo = {};
+        let horasEmpresa = 0;
+        let horasCompradas = 0;
+
+        Object.keys(state.asignaciones).forEach(function (fecha) {
+          if (fecha < inicio || fecha > fin) return;
+          const lista = state.asignaciones[fecha];
+          if (!Array.isArray(lista)) return;
+          lista.forEach(function (item) {
+            conteo[item.code] = (conteo[item.code] || 0) + 1;
+            const t = state.turnos.find(function (x) { return x.code === item.code; });
+            const h = t ? (Number(t.hours) || 0) : 0;
+            if (item.origen === 'comprado') horasCompradas += h;
+            else horasEmpresa += h;
+          });
+        });
+
+        cards.innerHTML =
+          '<div class="stat-card"><div class="value">' + horasEmpresa + ' h</div><div class="label">Horas empresa</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#7c3aed;">' + horasCompradas + ' h</div><div class="label">Horas compradas</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#0f172a;">' + (horasEmpresa + horasCompradas) + ' h</div><div class="label">Total periodo</div></div>';
+
+        tb.innerHTML = '';
+        let hayFilas = false;
+        state.turnos.forEach(function (t) {
+          const n = conteo[t.code] || 0;
+          if (!n) return;
+          hayFilas = true;
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td>' + t.code + ' · ' + t.name + '</td><td>' + n + '</td><td>' + (n * t.hours) + ' h</td>';
+          tb.appendChild(tr);
+        });
+        tabla.style.display = hayFilas ? 'table' : 'none';
+      }
+
       function exportarJSON() {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
@@ -1298,6 +1446,7 @@
         document.getElementById('btn-guardar-centro').addEventListener('click', guardarCentro);
         document.getElementById('btn-add-turno').addEventListener('click', agregarTurnoTipo);
         document.getElementById('btn-aplicar-rueda').addEventListener('click', aplicarRueda);
+        document.getElementById('btn-calc-rango').addEventListener('click', function () { calcularAcumuladoRango(false); });
         document.getElementById('btn-abrir-gcal').addEventListener('click', abrirModalGcal);
 
         document.getElementById('btn-guardar-turno-dia').addEventListener('click', guardarNuevoTurnoDia);
@@ -1307,7 +1456,11 @@
         document.getElementById('btn-cerrar-gcal').addEventListener('click', function () { cerrarModal('modal-gcal'); });
         document.getElementById('btn-cerrar-aviso').addEventListener('click', cerrarAvisoInicial);
 
-        document.getElementById('r-start').value = fmtFecha(new Date());
+        const hoy = new Date();
+        document.getElementById('r-start').value = fmtFecha(hoy);
+        document.getElementById('est-fecha-inicio').value = hoy.getFullYear() + '-01-01';
+        document.getElementById('est-fecha-fin').value = fmtFecha(hoy);
+
         renderCentro();
         renderCalendario();
         renderTurnosTabla();
@@ -1325,6 +1478,11 @@
         document.addEventListener('DOMContentLoaded', iniciarApp);
       } else {
         iniciarApp();
+      }
+    })();
+  </script>
+</body>
+</html>        iniciarApp();
       }
     })();
   </script>
