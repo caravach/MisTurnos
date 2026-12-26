@@ -186,30 +186,29 @@
     <header>
       <div class="brand">
         <h1>🏥 TurnosMed <span class="brand-autor">por J. Caravach</span></h1>
-        <div class="centro-info" id="centro-header" title="Haz clic para editar el centro">Configurar centro sanitario</div>
+        <div class="centro-info" id="centro-header" onclick="tmActivarTab('turnos')" title="Haz clic para editar el centro">Configurar centro sanitario</div>
       </div>
       <div class="header-actions">
-        <button type="button" class="btn btn-outline" id="btn-exportar">💾 Exportar JSON</button>
-        <button type="button" class="btn btn-outline" id="btn-importar">📂 Importar JSON</button>
-        <input type="file" id="import-file" accept=".json" style="display:none">
-        <button type="button" class="btn btn-outline" id="btn-imprimir">🖨️ Imprimir / PDF</button>
+        <button type="button" class="btn btn-outline" id="btn-exportar" onclick="tmExportarJSON()">💾 Exportar JSON</button>
+        <button type="button" class="btn btn-outline" id="btn-importar" onclick="document.getElementById('import-file').click()">📂 Importar JSON</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="tmImportarJSON(event)">
+        <button type="button" class="btn btn-outline" id="btn-imprimir" onclick="window.print()">🖨️ Imprimir / PDF</button>
       </div>
     </header>
 
-    <!-- BOTONES DE NAVEGACIÓN DEBAJO DE LA CABECERA -->
     <nav class="tabs">
-      <button type="button" class="active" data-tab="calendario">📅 Calendario</button>
-      <button type="button" data-tab="turnos">🎨 Turnos y Centro</button>
-      <button type="button" data-tab="rueda">🔁 Rueda / Patrón</button>
-      <button type="button" data-tab="estadisticas">📊 Estadísticas</button>
-      <button type="button" data-tab="config">⚙️ Configuraciones</button>
+      <button type="button" class="active" data-tab="calendario" onclick="tmActivarTab('calendario')">📅 Calendario</button>
+      <button type="button" data-tab="turnos" onclick="tmActivarTab('turnos')">🎨 Turnos y Centro</button>
+      <button type="button" data-tab="rueda" onclick="tmActivarTab('rueda')">🔁 Rueda / Patrón</button>
+      <button type="button" data-tab="estadisticas" onclick="tmActivarTab('estadisticas')">📊 Estadísticas</button>
+      <button type="button" data-tab="config" onclick="tmActivarTab('config')">⚙️ Configuraciones</button>
     </nav>
 
     <section id="panel-calendario" class="panel active">
       <div class="cal-header">
-        <button type="button" class="btn btn-outline" id="btn-mes-ant">◀ Anterior</button>
+        <button type="button" class="btn btn-outline" id="btn-mes-ant" onclick="tmCambiarMes(-1)">◀ Anterior</button>
         <h2 id="mes-titulo"></h2>
-        <button type="button" class="btn btn-outline" id="btn-mes-sig">Siguiente ▶</button>
+        <button type="button" class="btn btn-outline" id="btn-mes-sig" onclick="tmCambiarMes(1)">Siguiente ▶</button>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <p style="font-size:12px; color:var(--muted); margin-top:10px;" class="no-print">
@@ -238,43 +237,23 @@
           <input type="text" id="cfg-servicio" placeholder="Ej: Urgencias, Planta 4...">
         </div>
       </div>
-      <button type="button" class="btn btn-primary" id="btn-guardar-centro">Guardar datos del centro</button>
+      <button type="button" class="btn btn-primary" id="btn-guardar-centro" onclick="tmGuardarCentro()">Guardar datos del centro</button>
 
       <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
 
       <h3>🎨 Configurar tipos de turno</h3>
       <div class="form-grid">
-        <div>
-          <label for="t-code">Código corto (ej: M, T, N, G)</label>
-          <input type="text" id="t-code" maxlength="6" placeholder="M">
-        </div>
-        <div>
-          <label for="t-name">Nombre</label>
-          <input type="text" id="t-name" placeholder="Mañana">
-        </div>
-        <div>
-          <label for="t-color">Color</label>
-          <input type="color" id="t-color" value="#0284c7" style="height:38px; padding:2px;">
-        </div>
-        <div>
-          <label for="t-start">Inicio</label>
-          <input type="time" id="t-start" value="08:00">
-        </div>
-        <div>
-          <label for="t-end">Fin</label>
-          <input type="time" id="t-end" value="15:00">
-        </div>
-        <div>
-          <label for="t-hours">Horas</label>
-          <input type="number" id="t-hours" step="0.5" min="0" value="7">
-        </div>
+        <div><label for="t-code">Código corto (ej: M, T, N, G)</label><input type="text" id="t-code" maxlength="6" placeholder="M"></div>
+        <div><label for="t-name">Nombre</label><input type="text" id="t-name" placeholder="Mañana"></div>
+        <div><label for="t-color">Color</label><input type="color" id="t-color" value="#0284c7" style="height:38px; padding:2px;"></div>
+        <div><label for="t-start">Inicio</label><input type="time" id="t-start" value="08:00"></div>
+        <div><label for="t-end">Fin</label><input type="time" id="t-end" value="15:00"></div>
+        <div><label for="t-hours">Horas</label><input type="number" id="t-hours" step="0.5" min="0" value="7"></div>
       </div>
-      <button type="button" class="btn btn-primary" id="btn-add-turno">+ Añadir o actualizar turno</button>
+      <button type="button" class="btn btn-primary" id="btn-add-turno" onclick="tmAgregarTurnoTipo()">+ Añadir o actualizar turno</button>
 
       <table>
-        <thead>
-          <tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Horas</th><th></th></tr>
-        </thead>
+        <thead><tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Horas</th><th></th></tr></thead>
         <tbody id="turnos-tbody"></tbody>
       </table>
     </section>
@@ -287,7 +266,7 @@
         <div><label for="r-start">Fecha de inicio</label><input type="date" id="r-start"></div>
         <div><label for="r-days">Número de días a rellenar</label><input type="number" id="r-days" min="1" max="366" value="30"></div>
       </div>
-      <button type="button" class="btn btn-primary" id="btn-aplicar-rueda">Aplicar patrón al calendario</button>
+      <button type="button" class="btn btn-primary" id="btn-aplicar-rueda" onclick="tmAplicarRueda()">Aplicar patrón al calendario</button>
     </section>
 
     <section id="panel-estadisticas" class="panel">
@@ -298,8 +277,8 @@
         <div class="desglose-header">
           <h4 id="desglose-titulo" style="margin:0; font-size:15px;">Detalle de turnos</h4>
           <div class="no-print" style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" id="btn-print-desglose">🖨️ Imprimir / PDF</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-cerrar-desglose">Cerrar</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-print-desglose" onclick="tmImprimirDesglose()">🖨️ Imprimir / PDF</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-cerrar-desglose" onclick="document.getElementById('stats-desglose').classList.remove('open')">Cerrar</button>
           </div>
         </div>
         <table>
@@ -318,7 +297,7 @@
         <div class="form-grid" style="align-items:end;">
           <div><label for="est-fecha-inicio">Fecha inicio</label><input type="date" id="est-fecha-inicio"></div>
           <div><label for="est-fecha-fin">Fecha final</label><input type="date" id="est-fecha-fin"></div>
-          <div><button type="button" class="btn btn-primary" id="btn-calc-rango" style="width:100%;">Calcular acumulado</button></div>
+          <div><button type="button" class="btn btn-primary" id="btn-calc-rango" onclick="tmCalcularAcumuladoRango(false)" style="width:100%;">Calcular acumulado</button></div>
         </div>
         <div id="rango-error" class="error-msg"></div>
         <div class="stats-grid" id="rango-cards" style="margin-bottom:10px;"></div>
@@ -334,7 +313,7 @@
         <div class="form-grid" style="align-items:end;">
           <div><label for="hist-inicio">Desde (Mes/Año)</label><input type="month" id="hist-inicio"></div>
           <div><label for="hist-fin">Hasta (Mes/Año)</label><input type="month" id="hist-fin"></div>
-          <div><button type="button" class="btn btn-primary" id="btn-calc-hist" style="width:100%;">Consultar histórico</button></div>
+          <div><button type="button" class="btn btn-primary" id="btn-calc-hist" onclick="tmRenderHistorico()" style="width:100%;">Consultar histórico</button></div>
         </div>
         <table>
           <thead><tr><th>Mes</th><th>% Contrato</th><th>Objetivo Mes</th><th>H. Empresa</th><th>H. Compradas</th><th>Diferencia</th></tr></thead>
@@ -349,7 +328,7 @@
       <div class="form-grid">
         <div>
           <label for="cfg-horas-anuales">1. Total Horas Anuales</label>
-          <input type="number" id="cfg-horas-anuales" step="0.5" min="0" value="1600">
+          <input type="number" id="cfg-horas-anuales" step="0.5" min="0" value="1600" oninput="tmPrevisualizarHorasMesAuto()">
         </div>
         <div>
           <label for="cfg-horas-mes">2. Total Horas Mes (editable mes a mes)</label>
@@ -358,16 +337,15 @@
         </div>
         <div>
           <label for="cfg-porcentaje">3. Porcentaje Contratado (%)</label>
-          <input type="number" id="cfg-porcentaje" step="1" min="1" max="200" value="100">
+          <input type="number" id="cfg-porcentaje" step="1" min="1" max="200" value="100" oninput="tmPrevisualizarHorasMesAuto()">
         </div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="btn btn-primary" id="btn-guardar-config">Guardar configuración de este mes</button>
-        <button type="button" class="btn btn-outline" id="btn-reset-horas-mes">Restablecer cálculo automático (Anuales / 12)</button>
+        <button type="button" class="btn btn-primary" id="btn-guardar-config" onclick="tmGuardarConfig()">Guardar configuración de este mes</button>
+        <button type="button" class="btn btn-outline" id="btn-reset-horas-mes" onclick="tmResetHorasMesAuto()">Restablecer cálculo automático (Anuales / 12)</button>
       </div>
     </section>
 
-    <!-- CUADRO RESUMEN DEL MES Y ACUMULADO DEL AÑO (ABAJO DEL TODO) -->
     <div class="resumen-mes-box">
       <div class="resumen-subtitulo">Resumen de <span id="resumen-mes-nombre">este mes</span> (objetivo: <span id="resumen-objetivo-mes">0 h</span>)</div>
       <div class="resumen-fila">
@@ -399,10 +377,485 @@
 
     <div class="gcal-bar">
       <span><strong>📅 Llevar al calendario:</strong> añade tus turnos directamente a Google Calendar o a tu móvil.</span>
-      <button type="button" class="btn btn-primary" id="btn-abrir-gcal">+ Añadir a Google Calendar</button>
+      <button type="button" class="btn btn-primary" id="btn-abrir-gcal" onclick="tmAbrirModalGcal()">+ Añadir a Google Calendar</button>
     </div>
 
     <footer class="backup-notice">
       <strong>💾 Tus turnos se guardan solo en este dispositivo:</strong>
       TurnosMed es gratuito y privado. Nadie más ve tus datos, pero si <strong>borras el historial o los datos del navegador</strong>, usas modo incógnito o
-      <strong>cambias de móvil/ordenador</strong>, perderás
+      <strong>cambias de móvil/ordenador</strong>, perderás tus turnos. Recuerda usar el botón de
+      <strong>Exportar JSON</strong> de vez en cuando para guardar tu copia de seguridad.
+    </footer>
+  </div>
+
+  <!-- MODAL: GESTIÓN DE TURNOS DEL DÍA -->
+  <div id="modal-dia" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-dia')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="modal-dia-titulo" style="margin:0;">Día</h3>
+        <span id="modal-dia-horas" style="font-size:13px; font-weight:700; color:var(--primary);">0 h</span>
+      </div>
+      <div id="dia-turnos-lista" class="dia-lista"></div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+      <h4 style="margin:0 0 10px; font-size:15px;">➕ Añadir turno a este día</h4>
+      <div id="md-error" class="error-msg"></div>
+      <label for="md-turno">Turno</label>
+      <select id="md-turno" style="margin-bottom:10px;"></select>
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div>
+          <label for="md-origen">Origen del turno</label>
+          <select id="md-origen">
+            <option value="empresa">Puesto por la empresa</option>
+            <option value="comprado">Turno comprado</option>
+          </select>
+        </div>
+        <div>
+          <label for="md-servicio">Servicio a realizar</label>
+          <input type="text" id="md-servicio" placeholder="Ej: Urgencias, Planta 2...">
+        </div>
+      </div>
+      <label for="md-persona">Persona por la que realizas el turno (opcional)</label>
+      <input type="text" id="md-persona" placeholder="Nombre del compañero/a" style="margin-bottom:10px;">
+      <label for="md-explicacion">Explicación adicional (opcional)</label>
+      <textarea id="md-explicacion" rows="2" placeholder="Observaciones, motivo del cambio, etc." style="margin-bottom:14px;"></textarea>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-primary" id="btn-guardar-turno-dia" onclick="tmGuardarNuevoTurnoDia()">Añadir turno al día</button>
+        <button type="button" class="btn btn-outline" id="btn-cerrar-dia" onclick="tmCerrarModal('modal-dia')">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GOOGLE CALENDAR / .ICS -->
+  <div id="modal-gcal" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-gcal')">
+    <div class="modal">
+      <h3>📅 Enviar turno al calendario</h3>
+      <label for="tm-cal-titulo">Turno / Título</label>
+      <input id="tm-cal-titulo" type="text" value="Turno de Hospital" style="margin-bottom:10px;">
+      <label for="tm-cal-fecha">Fecha</label>
+      <input id="tm-cal-fecha" type="date" style="margin-bottom:10px;">
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <div style="flex:1;"><label for="tm-cal-inicio">Inicio</label><input id="tm-cal-inicio" type="time" value="08:00"></div>
+        <div style="flex:1;"><label for="tm-cal-fin">Fin</label><input id="tm-cal-fin" type="time" value="15:00"></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-primary" id="btn-gcal-open" onclick="tmAbrirGoogleCalendar()">Abrir en Google Calendar</button>
+        <button type="button" class="btn btn-outline" id="btn-gcal-ics" onclick="tmDescargarICS()">Descargar archivo (.ics) para móvil / Apple</button>
+        <button type="button" class="btn btn-outline" id="btn-cerrar-gcal" onclick="tmCerrarModal('modal-gcal')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AVISO DE COPIA DE SEGURIDAD -->
+  <div id="tm-aviso-overlay" class="overlay" onclick="if(event.target===this) tmCerrarAvisoInicial()">
+    <div class="modal">
+      <h3>Recordatorio de copia de seguridad 💾</h3>
+      <p style="font-size:14px; margin:0 0 12px;">
+        Todos tus turnos, servicios, horas de empresa y turnos comprados se guardan únicamente en la memoria de <strong>este navegador</strong> para proteger tu privacidad.
+      </p>
+      <div style="background:#fff8e1; border-left:4px solid #f59e0b; padding:10px 12px; border-radius:6px; font-size:13px; margin-bottom:14px;">
+        <strong>Importante:</strong> si borras los datos o el historial del navegador, desinstalas la app o cambias de móvil, tus turnos se perderán. Usa el botón <strong>Exportar JSON</strong> para guardar una copia de seguridad.
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="tm-aviso-checkbox">
+        <span>No volver a mostrar este aviso en futuras entradas</span>
+      </label>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="btn-cerrar-aviso" onclick="tmCerrarAvisoInicial()">Entendido</button>
+    </div>
+  </div>
+
+  <script>
+    var STORAGE_KEY = 'turnosmed_data_v2';
+    var AVISO_HIDE_KEY = 'turnosmed_ocultar_aviso_backup';
+    var DEFAULT_STATE = {
+      centro: { tipo: 'Hospital', nombre: '', servicio: '' },
+      turnos: [
+        { code: 'M', name: 'Mañana', color: '#0284c7', start: '08:00', end: '15:00', hours: 7 },
+        { code: 'T', name: 'Tarde', color: '#f59e0b', start: '15:00', end: '22:00', hours: 7 },
+        { code: 'N', name: 'Noche', color: '#4f46e5', start: '22:00', end: '08:00', hours: 10 },
+        { code: 'G', name: 'Guardia 24h', color: '#dc2626', start: '08:00', end: '08:00', hours: 24 },
+        { code: 'L', name: 'Libre', color: '#10b981', start: '00:00', end: '00:00', hours: 0 }
+      ],
+      asignaciones: {},
+      config: { horasAnuales: 1600, porMes: {} },
+      historico: {}
+    };
+
+    var state = tmCargarEstado();
+    var vistaFecha = new Date();
+    vistaFecha.setDate(1);
+    var diaEditando = null;
+
+    function tmRound2(n) {
+      return Math.round((Number(n) || 0) * 100) / 100;
+    }
+
+    function tmMesKey(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+
+    function tmFmtFecha(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function tmGetConfigMes(mk) {
+      if (!state.config || typeof state.config !== 'object') state.config = { horasAnuales: 1600, porMes: {} };
+      if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {};
+      var anuales = Number(state.config.horasAnuales);
+      if (isNaN(anuales)) anuales = 1600;
+      var entry = state.config.porMes[mk] || {};
+      var porcentaje = (entry.porcentaje !== undefined && entry.porcentaje !== null && !isNaN(entry.porcentaje)) ? Number(entry.porcentaje) : 100;
+      var hasManual = (entry.horasMesManual !== undefined && entry.horasMesManual !== null && !isNaN(entry.horasMesManual));
+      var objetivoMes = hasManual ? Number(entry.horasMesManual) : tmRound2((anuales / 12) * (porcentaje / 100));
+      return { anuales: anuales, porcentaje: porcentaje, hasManual: hasManual, objetivoMes: objetivoMes };
+    }
+
+    function tmEsGuardia(turno) {
+      if (!turno) return false;
+      return String(turno.code).toUpperCase() === 'G' || String(turno.name).toLowerCase().indexOf('guardia') !== -1;
+    }
+
+    function tmCargarEstado() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('turnosmed_data_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            var asig = {};
+            if (parsed.asignaciones && typeof parsed.asignaciones === 'object') {
+              Object.keys(parsed.asignaciones).forEach(function (fecha) {
+                var val = parsed.asignaciones[fecha];
+                if (Array.isArray(val)) {
+                  asig[fecha] = val;
+                } else if (typeof val === 'string') {
+                  asig[fecha] = [{
+                    id: String(Date.now() + Math.floor(Math.random() * 10000)),
+                    code: val,
+                    origen: 'empresa',
+                    servicio: '',
+                    persona: '',
+                    explicacion: (parsed.notas && parsed.notas[fecha]) ? parsed.notas[fecha] : ''
+                  }];
+                }
+              });
+            }
+            return {
+              centro: (parsed.centro && typeof parsed.centro === 'object') ? parsed.centro : { tipo: 'Hospital', nombre: '', servicio: '' },
+              turnos: (Array.isArray(parsed.turnos) && parsed.turnos.length) ? parsed.turnos : JSON.parse(JSON.stringify(DEFAULT_STATE.turnos)),
+              asignaciones: asig,
+              config: (parsed.config && typeof parsed.config === 'object') ? parsed.config : { horasAnuales: 1600, porMes: {} },
+              historico: (parsed.historico && typeof parsed.historico === 'object') ? parsed.historico : {}
+            };
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function tmGuardarEstado() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function tmCalcularHorasMes(mk) {
+      var prefix = mk + '-';
+      var horasEmpresa = 0;
+      var horasCompradas = 0;
+      Object.keys(state.asignaciones).forEach(function (fecha) {
+        if (fecha.indexOf(prefix) !== 0) return;
+        var lista = state.asignaciones[fecha];
+        if (!Array.isArray(lista)) return;
+        lista.forEach(function (item) {
+          var t = state.turnos.find(function (x) { return x.code === item.code; });
+          var h = t ? (Number(t.hours) || 0) : 0;
+          if (item.origen === 'comprado') horasCompradas += h;
+          else horasEmpresa += h;
+        });
+      });
+      return { horasEmpresa: tmRound2(horasEmpresa), horasCompradas: tmRound2(horasCompradas) };
+    }
+
+    function tmGuardarHistoricoMes(mk) {
+      if (!state.historico || typeof state.historico !== 'object') state.historico = {};
+      var cfg = tmGetConfigMes(mk);
+      var h = tmCalcularHorasMes(mk);
+      state.historico[mk] = {
+        mes: mk,
+        porcentaje: cfg.porcentaje,
+        objetivoMes: cfg.objetivoMes,
+        horasEmpresa: h.horasEmpresa,
+        horasCompradas: h.horasCompradas,
+        diferencia: tmRound2(cfg.objetivoMes - h.horasEmpresa)
+      };
+      tmGuardarEstado();
+    }
+
+    function tmRenderCentro() {
+      var c = state.centro || { tipo: 'Hospital', nombre: '', servicio: '' };
+      var el = document.getElementById('centro-header');
+      if (el) {
+        el.textContent = c.nombre
+          ? (c.tipo + ': ' + c.nombre + (c.servicio ? ' · ' + c.servicio : ''))
+          : (c.tipo + ' · Haz clic aquí para añadir el nombre de tu centro');
+      }
+      var t = document.getElementById('cfg-tipo-centro');
+      var n = document.getElementById('cfg-nombre-centro');
+      var s = document.getElementById('cfg-servicio');
+      if (t) t.value = c.tipo || 'Hospital';
+      if (n) n.value = c.nombre || '';
+      if (s) s.value = c.servicio || '';
+    }
+
+    function tmGuardarCentro() {
+      state.centro = {
+        tipo: document.getElementById('cfg-tipo-centro').value,
+        nombre: document.getElementById('cfg-nombre-centro').value.trim(),
+        servicio: document.getElementById('cfg-servicio').value.trim()
+      };
+      tmGuardarEstado();
+      tmRenderCentro();
+      alert('Datos del centro guardados.');
+    }
+
+    function tmRenderConfig() {
+      var mk = tmMesKey(vistaFecha);
+      var nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+      document.getElementById('config-mes-label').textContent = nombreMes;
+      var cfg = tmGetConfigMes(mk);
+      document.getElementById('cfg-horas-anuales').value = cfg.anuales;
+      document.getElementById('cfg-horas-mes').value = cfg.objetivoMes;
+      document.getElementById('cfg-porcentaje').value = cfg.porcentaje;
+      document.getElementById('cfg-horas-mes-nota').textContent = cfg.hasManual
+        ? 'Valor modificado manualmente para ' + nombreMes
+        : 'Calculado automáticamente (Anuales / 12 × % contrato)';
+    }
+
+    function tmPrevisualizarHorasMesAuto() {
+      var mk = tmMesKey(vistaFecha);
+      if (tmGetConfigMes(mk).hasManual) return;
+      var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value) || 0;
+      var porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value) || 0;
+      document.getElementById('cfg-horas-mes').value = tmRound2((anuales / 12) * (porcentaje / 100));
+    }
+
+    function tmGuardarConfig() {
+      var mk = tmMesKey(vistaFecha);
+      var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value);
+      var horasMesInput = parseFloat(document.getElementById('cfg-horas-mes').value);
+      var porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value);
+
+      if (isNaN(anuales) || anuales < 0) return alert('Introduce un valor válido en Total Horas Anuales.');
+      if (isNaN(porcentaje) || porcentaje <= 0) return alert('Introduce un Porcentaje Contratado válido.');
+
+      if (!state.config || typeof state.config !== 'object') state.config = { horasAnuales: 1600, porMes: {} };
+      if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {};
+
+      state.config.horasAnuales = tmRound2(anuales);
+      var autoMes = tmRound2((anuales / 12) * (porcentaje / 100));
+      var esManual = !isNaN(horasMesInput) && Math.abs(horasMesInput - autoMes) > 0.001;
+
+      state.config.porMes[mk] = {
+        porcentaje: tmRound2(porcentaje),
+        horasMesManual: esManual ? tmRound2(horasMesInput) : null
+      };
+      tmGuardarEstado();
+      tmGuardarHistoricoMes(mk);
+      tmRenderConfig();
+      tmActualizarResumenPrincipal();
+      alert('Configuración guardada para ' + mk + '.');
+    }
+
+    function tmResetHorasMesAuto() {
+      var mk = tmMesKey(vistaFecha);
+      if (state.config && state.config.porMes && state.config.porMes[mk]) {
+        state.config.porMes[mk].horasMesManual = null;
+        tmGuardarEstado();
+        tmGuardarHistoricoMes(mk);
+      }
+      tmRenderConfig();
+      tmActualizarResumenPrincipal();
+    }
+
+    function tmActivarTab(tab) {
+      document.querySelectorAll('nav.tabs button').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      document.querySelectorAll('.panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === 'panel-' + tab);
+      });
+      if (tab === 'estadisticas') {
+        tmRenderEstadisticas();
+        tmCalcularAcumuladoRango(true);
+        tmRenderHistorico();
+      }
+      if (tab === 'turnos') tmRenderTurnosTabla();
+      if (tab === 'config') tmRenderConfig();
+    }
+
+    function tmCambiarMes(delta) {
+      vistaFecha.setMonth(vistaFecha.getMonth() + delta);
+      tmRenderCalendario();
+      tmRenderConfig();
+    }
+
+    function tmActualizarResumenPrincipal() {
+      var y = vistaFecha.getFullYear();
+      var mk = tmMesKey(vistaFecha);
+      var prefixAnio = y + '-';
+      var nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+      var cfg = tmGetConfigMes(mk);
+      var hMes = tmCalcularHorasMes(mk);
+      var dif = tmRound2(cfg.objetivoMes - hMes.horasEmpresa);
+
+      tmGuardarHistoricoMes(mk);
+
+      document.getElementById('resumen-mes-nombre').textContent = nombreMes;
+      document.getElementById('resumen-objetivo-mes').textContent = cfg.objetivoMes + ' h';
+      document.getElementById('resumen-anio-nombre').textContent = String(y);
+      document.getElementById('resumen-horas-empresa').textContent = hMes.horasEmpresa + ' h';
+      document.getElementById('resumen-horas-compradas').textContent = hMes.horasCompradas + ' h';
+
+      var difFila = document.getElementById('resumen-dif-fila');
+      var difVal = document.getElementById('resumen-diferencia-mes');
+      difFila.classList.remove('dif-pos', 'dif-neg');
+      if (dif < 0) {
+        difFila.classList.add('dif-neg');
+        difVal.textContent = dif + ' h';
+      } else {
+        difFila.classList.add('dif-pos');
+        difVal.textContent = (dif > 0 ? '+' : '') + dif + ' h';
+      }
+
+      var horasAnioEmpresa = 0;
+      var horasAnioCompradas = 0;
+      Object.keys(state.asignaciones).forEach(function (fecha) {
+        if (fecha.indexOf(prefixAnio) !== 0) return;
+        var lista = state.asignaciones[fecha];
+        if (!Array.isArray(lista)) return;
+        lista.forEach(function (item) {
+          var t = state.turnos.find(function (x) { return x.code === item.code; });
+          var h = t ? (Number(t.hours) || 0) : 0;
+          if (item.origen === 'comprado') horasAnioCompradas += h;
+          else horasAnioEmpresa += h;
+        });
+      });
+
+      document.getElementById('resumen-anio-empresa').textContent = tmRound2(horasAnioEmpresa) + ' h';
+      document.getElementById('resumen-anio-compradas').textContent = tmRound2(horasAnioCompradas) + ' h';
+    }
+
+    function tmRenderCalendario() {
+      var y = vistaFecha.getFullYear();
+      var m = vistaFecha.getMonth();
+      document.getElementById('mes-titulo').textContent = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+
+      var grid = document.getElementById('cal-grid');
+      grid.innerHTML = '';
+      ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].forEach(function (d) {
+        var el = document.createElement('div');
+        el.className = 'cal-weekday';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      var primerDia = new Date(y, m, 1);
+      var offset = primerDia.getDay() - 1;
+      if (offset < 0) offset = 6;
+      for (var i = 0; i < offset; i++) {
+        var empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        grid.appendChild(empty);
+      }
+
+      var hoyStr = tmFmtFecha(new Date());
+      var numDias = new Date(y, m + 1, 0).getDate();
+      for (var d = 1; d <= numDias; d++) {
+        (function (diaNum) {
+          var fechaObj = new Date(y, m, diaNum);
+          var key = tmFmtFecha(fechaObj);
+          var lista = state.asignaciones[key] || [];
+          var cell = document.createElement('div');
+          cell.className = 'cal-day' + (key === hoyStr ? ' today' : '');
+          cell.innerHTML = '<div class="day-num"><span>' + diaNum + '</span></div>';
+
+          lista.forEach(function (item) {
+            var turno = state.turnos.find(function (t) { return t.code === item.code; });
+            if (!turno) return;
+            var badge = document.createElement('div');
+            badge.className = 'day-badge';
+            badge.style.background = turno.color;
+            var spanTexto = document.createElement('span');
+            spanTexto.textContent = turno.code + ' · ' + turno.name;
+            badge.appendChild(spanTexto);
+            if (item.origen === 'comprado') {
+              var tag = document.createElement('span');
+              tag.className = 'tag-mini';
+              tag.textContent = 'C';
+              badge.appendChild(tag);
+            }
+            cell.appendChild(badge);
+          });
+
+          cell.addEventListener('click', function () { tmAbrirModalDia(key); });
+          grid.appendChild(cell);
+        })(d);
+      }
+      tmActualizarResumenPrincipal();
+    }
+
+    function tmAbrirModalDia(key) {
+      diaEditando = key;
+      document.getElementById('modal-dia-titulo').textContent = 'Turnos del ' + key;
+      document.getElementById('md-error').style.display = 'none';
+
+      var sel = document.getElementById('md-turno');
+      sel.innerHTML = '';
+      state.turnos.forEach(function (t) {
+        var opt = document.createElement('option');
+        opt.value = t.code;
+        opt.textContent = t.code + ' · ' + t.name + ' (' + t.start + '-' + t.end + ', ' + t.hours + ' h)';
+        sel.appendChild(opt);
+      });
+
+      document.getElementById('md-origen').value = 'empresa';
+      document.getElementById('md-servicio').value = (state.centro && state.centro.servicio) ? state.centro.servicio : '';
+      document.getElementById('md-persona').value = '';
+      document.getElementById('md-explicacion').value = '';
+
+      tmRenderListaTurnosDia();
+      document.getElementById('modal-dia').style.display = 'flex';
+    }
+
+    function tmRenderListaTurnosDia() {
+      var cont = document.getElementById('dia-turnos-lista');
+      var lista = state.asignaciones[diaEditando] || [];
+      var totalHoras = 0;
+
+      if (!lista.length) {
+        cont.innerHTML = '<div style="font-size:13px; color:var(--muted);">No hay turnos asignados este día.</div>';
+        document.getElementById('modal-dia-horas').textContent = 'Total: 0 h';
+        return;
+      }
+
+      cont.innerHTML = '';
+      lista.forEach(function (item) {
+        var t = state.turnos.find(function (x) { return x.code === item.code; });
+        var h = t ? (Number(t.hours) || 0) : 0;
+        totalHoras += h;
+
+        var div = document.createElement('div');
+        div.className = 'dia-item';
+        div.style.borderLeftColor = t ? t.color : '#64748b';
+
+        var head = document.createElement('div');
+        head.className = 'dia-item-head';
+        var title = document.createElement('strong');
+        title.textContent = (t ? t.code + ' · ' + t.name : item.code) + ' (' + h + ' h)';
+        var pill = document.createElement('span');
+        pill.className = 'pill-origen ' + (item.origen === 'comprado' ? 'pill-comprado' : 'pill-empresa');
+        pill.textContent = item.origen === 'comprado' ? 'Comprado' : 'Empresa';
+        head.appendChild(title);
+        head.appendChild(pill);
+        div.appendChild(head);
+
+        var meta = document.createElement('div');
+        meta.className = 'dia-item-meta';
+        if (item.servicio) { var s
