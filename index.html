@@ -523,6 +523,7 @@
 
     .dia-item-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       margin-top: 6px;
     }
@@ -665,7 +666,7 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>🏥 SaniTurn <span class="brand-autor">por J. CARAVACH</span></h1>
+        <h1>🏥 TurnosMed <span class="brand-autor">por J. CARAVACH</span></h1>
         <div class="centro-info" id="centro-header" onclick="tmActivarTab('turnos')" title="Haz clic para editar el centro">Configurar centro sanitario</div>
       </div>
       <div class="header-actions">
@@ -692,7 +693,7 @@
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <p style="font-size:12px; color:var(--muted); margin-top:10px;" class="no-print">
-        Pulsa sobre cualquier día para abrir el desplegable y añadir <strong>uno o varios turnos</strong> (con servicio, persona sustituida, origen empresa/comprado y explicación).
+        Pulsa sobre cualquier día para abrir el desplegable y añadir o editar <strong>uno o varios turnos</strong> (con servicio, persona sustituida, balance del cambio, festivo, origen empresa/comprado y explicación).
       </p>
     </section>
 
@@ -790,6 +791,9 @@
       <h3>📊 Resumen del mes visible (<span id="stats-mes-label"></span>)</h3>
       <div class="stats-grid" id="stats-cards"></div>
 
+      <!-- CONTADORES DE NOCHES, FINES DE SEMANA Y FESTIVOS -->
+      <div class="stats-grid" id="stats-extras" style="margin-top:8px;"></div>
+
       <div id="stats-desglose" class="desglose-box">
         <div class="desglose-header">
           <h4 id="desglose-titulo" style="margin:0; font-size:15px;">Detalle de turnos</h4>
@@ -822,6 +826,21 @@
         </thead>
         <tbody id="stats-tbody"></tbody>
       </table>
+
+      <!-- SALDO DE CAMBIOS CON COMPAÑEROS -->
+      <div class="rango-box" style="margin-top:18px;">
+        <h3 style="margin-top:0;">🤝 Saldo de cambios con compañeros (acumulado)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Compañero/a</th>
+              <th>Balance de turnos</th>
+              <th>Balance de horas</th>
+            </tr>
+          </thead>
+          <tbody id="saldo-companeros-tbody"></tbody>
+        </table>
+      </div>
 
       <div class="rango-box">
         <h3 style="margin-top:0;">📆 Acumulado entre fechas</h3>
@@ -963,7 +982,7 @@
       </div>
       <div id="dia-turnos-lista" class="dia-lista"></div>
       <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
-      <h4 style="margin:0 0 10px; font-size:15px;">➕ Añadir turno a este día</h4>
+      <h4 style="margin:0 0 10px; font-size:15px;">➕ Añadir / Editar turno en este día</h4>
       <div id="md-error" class="error-msg"></div>
       <label for="md-turno">Turno</label>
       <select id="md-turno" style="margin-bottom:10px;"></select>
@@ -980,12 +999,33 @@
           <input type="text" id="md-servicio" placeholder="Ej: Urgencias, Planta 2...">
         </div>
       </div>
-      <label for="md-persona">Persona por la que realizas el turno (opcional)</label>
-      <input type="text" id="md-persona" placeholder="Nombre del compañero/a" style="margin-bottom:10px;">
+
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div>
+          <label for="md-persona">Persona por la que realizas el turno (opcional)</label>
+          <input type="text" id="md-persona" placeholder="Nombre del compañero/a">
+        </div>
+        <div>
+          <label for="md-tipo-cambio">Balance del cambio</label>
+          <select id="md-tipo-cambio">
+            <option value="ninguno">Sin deuda / Normal</option>
+            <option value="me_debe">Me lo debe</option>
+            <option value="le_debo">Se lo debo</option>
+            <option value="pagado">Comprado / Pagado</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="checkbox-row" style="margin-bottom:10px;">
+        <input type="checkbox" id="md-festivo">
+        <span>🚩 Marcar este turno como <strong>Festivo</strong></span>
+      </label>
+
       <label for="md-explicacion">Explicación adicional (opcional)</label>
       <textarea id="md-explicacion" rows="2" placeholder="Observaciones, motivo del cambio, etc." style="margin-bottom:14px;"></textarea>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button type="button" class="btn btn-primary" id="btn-guardar-turno-dia" onclick="tmGuardarNuevoTurnoDia()">Añadir turno al día</button>
+        <button type="button" class="btn btn-outline" id="btn-cancelar-edicion" onclick="tmCancelarEdicionTurno()" style="display:none;">Cancelar edición</button>
         <button type="button" class="btn btn-outline" id="btn-cerrar-dia" onclick="tmCerrarModal('modal-dia')">Cerrar</button>
       </div>
     </div>
@@ -1089,6 +1129,7 @@
     var vistaFecha = new Date();
     vistaFecha.setDate(1);
     var diaEditando = null;
+    var itemEditandoId = null;
 
     function tmRound2(n) {
       return Math.round((Number(n) || 0) * 100) / 100;
@@ -1156,6 +1197,8 @@
                     origen: 'empresa',
                     servicio: '',
                     persona: '',
+                    tipoCambio: 'ninguno',
+                    festivo: false,
                     explicacion: (parsed.notas && parsed.notas[fecha]) ? parsed.notas[fecha] : ''
                   }];
                 }
@@ -1459,7 +1502,7 @@
             badge.className = 'day-badge';
             badge.style.background = turno.color;
             var spanTexto = document.createElement('span');
-            spanTexto.textContent = turno.code + ' · ' + turno.name;
+            spanTexto.textContent = turno.code + ' · ' + turno.name + (item.festivo ? ' 🚩' : '');
             badge.appendChild(spanTexto);
             if (item.origen === 'comprado') {
               var tag = document.createElement('span');
@@ -1479,6 +1522,19 @@
       tmActualizarResumenPrincipal();
     }
 
+    function tmCancelarEdicionTurno() {
+      itemEditandoId = null;
+      var btnGuardar = document.getElementById('btn-guardar-turno-dia');
+      var btnCancelar = document.getElementById('btn-cancelar-edicion');
+      if (btnGuardar) btnGuardar.textContent = 'Añadir turno al día';
+      if (btnCancelar) btnCancelar.style.display = 'none';
+      document.getElementById('md-persona').value = '';
+      document.getElementById('md-tipo-cambio').value = 'ninguno';
+      document.getElementById('md-festivo').checked = false;
+      document.getElementById('md-explicacion').value = '';
+      document.getElementById('md-error').style.display = 'none';
+    }
+
     function tmAbrirModalDia(key) {
       diaEditando = key;
       document.getElementById('modal-dia-titulo').textContent = 'Turnos del ' + key;
@@ -1495,11 +1551,31 @@
 
       document.getElementById('md-origen').value = 'empresa';
       document.getElementById('md-servicio').value = (state.centro && state.centro.servicio) ? state.centro.servicio : '';
-      document.getElementById('md-persona').value = '';
-      document.getElementById('md-explicacion').value = '';
+      tmCancelarEdicionTurno();
 
       tmRenderListaTurnosDia();
       document.getElementById('modal-dia').style.display = 'flex';
+    }
+
+    function tmEditarTurnoDelDia(id) {
+      var lista = state.asignaciones[diaEditando] || [];
+      var item = lista.find(function (i) {
+        return String(i.id) === String(id);
+      });
+      if (!item) return;
+
+      itemEditandoId = item.id;
+      document.getElementById('md-turno').value = item.code;
+      document.getElementById('md-origen').value = item.origen || 'empresa';
+      document.getElementById('md-servicio').value = item.servicio || '';
+      document.getElementById('md-persona').value = item.persona || '';
+      document.getElementById('md-tipo-cambio').value = item.tipoCambio || 'ninguno';
+      document.getElementById('md-festivo').checked = !!item.festivo;
+      document.getElementById('md-explicacion').value = item.explicacion || '';
+
+      document.getElementById('btn-guardar-turno-dia').textContent = 'Guardar cambios del turno';
+      document.getElementById('btn-cancelar-edicion').style.display = 'block';
+      document.getElementById('md-error').style.display = 'none';
     }
 
     function tmRenderListaTurnosDia() {
@@ -1528,7 +1604,7 @@
         var head = document.createElement('div');
         head.className = 'dia-item-head';
         var title = document.createElement('strong');
-        title.textContent = (t ? t.code + ' · ' + t.name : item.code) + ' (' + h + ' h)';
+        title.textContent = (t ? t.code + ' · ' + t.name : item.code) + ' (' + h + ' h)' + (item.festivo ? ' 🚩' : '');
         var pill = document.createElement('span');
         pill.className = 'pill-origen ' + (item.origen === 'comprado' ? 'pill-comprado' : 'pill-empresa');
         pill.textContent = item.origen === 'comprado' ? 'Comprado' : 'Empresa';
@@ -1544,8 +1620,12 @@
           meta.appendChild(s);
         }
         if (item.persona) {
+          var lblBalance = '';
+          if (item.tipoCambio === 'me_debe') lblBalance = ' (Me lo debe)';
+          else if (item.tipoCambio === 'le_debo') lblBalance = ' (Se lo debo)';
+          else if (item.tipoCambio === 'pagado') lblBalance = ' (Pagado)';
           var p = document.createElement('div');
-          p.textContent = 'Por: ' + item.persona;
+          p.textContent = 'Por: ' + item.persona + lblBalance;
           meta.appendChild(p);
         }
         if (item.explicacion) {
@@ -1557,6 +1637,14 @@
 
         var actions = document.createElement('div');
         actions.className = 'dia-item-actions';
+
+        var btnEdit = document.createElement('button');
+        btnEdit.type = 'button';
+        btnEdit.className = 'btn btn-outline btn-sm';
+        btnEdit.textContent = '✏️ Editar';
+        btnEdit.addEventListener('click', function () {
+          tmEditarTurnoDelDia(item.id);
+        });
 
         var btnCal = document.createElement('button');
         btnCal.type = 'button';
@@ -1574,6 +1662,7 @@
           tmEliminarTurnoDelDia(item.id);
         });
 
+        actions.appendChild(btnEdit);
         actions.appendChild(btnCal);
         actions.appendChild(btnDel);
         div.appendChild(actions);
@@ -1596,6 +1685,9 @@
 
       var listaActual = state.asignaciones[diaEditando] || [];
       var horasActuales = listaActual.reduce(function (acc, item) {
+        if (itemEditandoId && String(item.id) === String(itemEditandoId)) {
+          return acc;
+        }
         var t = state.turnos.find(function (x) {
           return x.code === item.code;
         });
@@ -1604,25 +1696,41 @@
 
       var horasTotales = horasActuales + (Number(turnoNuevo.hours) || 0);
       if (horasTotales >= 24 && !tmEsGuardia(turnoNuevo)) {
-        errBox.textContent = 'No se puede añadir: sumarías ' + horasTotales + ' h en este día (el límite es menos de 24 h, excepto para el turno de Guardia).';
+        errBox.textContent = 'No se puede guardar: sumarías ' + horasTotales + ' h en este día (el límite es menos de 24 h, excepto para el turno de Guardia).';
         errBox.style.display = 'block';
         return;
       }
 
-      if (!state.asignaciones[diaEditando]) {
-        state.asignaciones[diaEditando] = [];
-      }
-      state.asignaciones[diaEditando].push({
-        id: String(Date.now() + Math.floor(Math.random() * 1000)),
+      var datosTurno = {
+        id: itemEditandoId ? itemEditandoId : String(Date.now() + Math.floor(Math.random() * 1000)),
         code: code,
         origen: document.getElementById('md-origen').value,
         servicio: document.getElementById('md-servicio').value.trim(),
         persona: document.getElementById('md-persona').value.trim(),
+        tipoCambio: document.getElementById('md-tipo-cambio').value,
+        festivo: document.getElementById('md-festivo').checked,
         explicacion: document.getElementById('md-explicacion').value.trim()
-      });
+      };
+
+      if (!state.asignaciones[diaEditando]) {
+        state.asignaciones[diaEditando] = [];
+      }
+
+      if (itemEditandoId) {
+        var idx = state.asignaciones[diaEditando].findIndex(function (i) {
+          return String(i.id) === String(itemEditandoId);
+        });
+        if (idx >= 0) {
+          state.asignaciones[diaEditando][idx] = datosTurno;
+        } else {
+          state.asignaciones[diaEditando].push(datosTurno);
+        }
+      } else {
+        state.asignaciones[diaEditando].push(datosTurno);
+      }
+
       tmGuardarEstado();
-      document.getElementById('md-persona').value = '';
-      document.getElementById('md-explicacion').value = '';
+      tmCancelarEdicionTurno();
       tmRenderListaTurnosDia();
       tmRenderCalendario();
     }
@@ -1634,6 +1742,9 @@
       });
       if (!state.asignaciones[diaEditando].length) {
         delete state.asignaciones[diaEditando];
+      }
+      if (itemEditandoId && String(itemEditandoId) === String(id)) {
+        tmCancelarEdicionTurno();
       }
       tmGuardarEstado();
       tmRenderListaTurnosDia();
@@ -1762,6 +1873,8 @@
           origen: 'empresa',
           servicio: (state.centro && state.centro.servicio) ? state.centro.servicio : '',
           persona: '',
+          tipoCambio: 'ninguno',
+          festivo: false,
           explicacion: ''
         }];
         d.setDate(d.getDate() + 1);
@@ -1780,11 +1893,17 @@
       var horasEmpresa = 0;
       var horasCompradas = 0;
 
+      var noches = 0;
+      var finde = 0;
+      var festivos = 0;
+
       Object.keys(state.asignaciones).forEach(function (fecha) {
         var lista = state.asignaciones[fecha];
         if (fecha.indexOf(prefix) !== 0 || !Array.isArray(lista)) {
           return;
         }
+        var dObj = new Date(fecha + 'T00:00:00');
+        var diaSem = dObj.getDay();
         lista.forEach(function (item) {
           conteo[item.code] = (conteo[item.code] || 0) + 1;
           var t = state.turnos.find(function (x) {
@@ -1795,6 +1914,15 @@
             horasCompradas += h;
           } else {
             horasEmpresa += h;
+          }
+          if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) {
+            noches++;
+          }
+          if (diaSem === 0 || diaSem === 6) {
+            finde++;
+          }
+          if (item.festivo) {
+            festivos++;
           }
         });
       });
@@ -1817,6 +1945,14 @@
           '<div class="hint">Ver días y turnos</div>' +
         '</div>';
 
+      var extrasEl = document.getElementById('stats-extras');
+      if (extrasEl) {
+        extrasEl.innerHTML =
+          '<div class="stat-card"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#0284c7;">' + finde + '</div><div class="label">🗓️ Sáb. / Dom.</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Festivos</div></div>';
+      }
+
       var tb = document.getElementById('stats-tbody');
       tb.innerHTML = '';
       state.turnos.forEach(function (t) {
@@ -1828,6 +1964,53 @@
         tr.innerHTML = '<td>' + t.code + ' · ' + t.name + '</td><td>' + n + '</td><td>' + tmRound2(n * t.hours) + ' h</td>';
         tb.appendChild(tr);
       });
+
+      var saldo = {};
+      Object.keys(state.asignaciones).forEach(function (fecha) {
+        var lista = state.asignaciones[fecha];
+        if (!Array.isArray(lista)) return;
+        lista.forEach(function (item) {
+          var nombre = (item.persona || '').trim();
+          if (!nombre) return;
+          if (item.tipoCambio !== 'me_debe' && item.tipoCambio !== 'le_debo') return;
+          var key = nombre.toLowerCase();
+          if (!saldo[key]) {
+            saldo[key] = { nombre: nombre, turnos: 0, horas: 0 };
+          }
+          var t = state.turnos.find(function (x) { return x.code === item.code; });
+          var h = t ? (Number(t.hours) || 0) : 0;
+          if (item.tipoCambio === 'me_debe') {
+            saldo[key].turnos += 1;
+            saldo[key].horas += h;
+          } else {
+            saldo[key].turnos -= 1;
+            saldo[key].horas -= h;
+          }
+        });
+      });
+
+      var saldoTb = document.getElementById('saldo-companeros-tbody');
+      if (saldoTb) {
+        saldoTb.innerHTML = '';
+        var compKeys = Object.keys(saldo).sort();
+        if (!compKeys.length) {
+          saldoTb.innerHTML = '<tr><td colspan="3" style="color:var(--muted); text-align:center;">No hay cambios pendientes con compañeros.</td></tr>';
+        } else {
+          compKeys.forEach(function (k) {
+            var r = saldo[k];
+            var cls = r.turnos < 0 ? 'badge-neg' : 'badge-pos';
+            var signoT = r.turnos > 0 ? '+' : '';
+            var signoH = r.horas > 0 ? '+' : '';
+            var estado = r.turnos > 0 ? ' (te debe)' : (r.turnos < 0 ? ' (le debes)' : ' (en paz)');
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td><strong>' + r.nombre + '</strong></td>' +
+              '<td class="' + cls + '">' + signoT + r.turnos + estado + '</td>' +
+              '<td class="' + cls + '">' + signoH + tmRound2(r.horas) + ' h</td>';
+            saldoTb.appendChild(tr);
+          });
+        }
+      }
     }
 
     function tmAbrirDesgloseMes(filtro) {
@@ -1870,7 +2053,7 @@
           var detalle = [item.servicio, item.persona ? 'Por: ' + item.persona : ''].filter(Boolean).join(' · ') || '—';
           tr.innerHTML =
             '<td>' + fecha + '</td>' +
-            '<td>' + (t ? t.code + ' · ' + t.name : item.code) + '</td>' +
+            '<td>' + (t ? t.code + ' · ' + t.name : item.code) + (item.festivo ? ' 🚩' : '') + '</td>' +
             '<td>' + (item.origen === 'comprado' ? 'Comprado' : 'Empresa') + '</td>' +
             '<td>' + detalle + '</td>' +
             '<td>' + h + ' h</td>';
