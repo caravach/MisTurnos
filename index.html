@@ -412,7 +412,7 @@
       <button type="button" class="active" data-tab="calendario" onclick="tmActivarTab('calendario')">📅 Calendario</button>
       <button type="button" data-tab="turnos" onclick="tmActivarTab('turnos')">🎨 Turnos y Centro</button>
       <button type="button" data-tab="rueda" onclick="tmActivarTab('rueda')">🔁 Rueda / Patrón</button>
-      <button type="button" data-tab="estadisticas" onclick="tmActivarTab('estadisticas')">📊 Estadísticas</button>
+      <button type="button" data-tab="estadisticas" onclick="tmActivarTab('estadisticas')">📊 Informes</button>
       <button type="button" data-tab="config" onclick="tmActivarTab('config')">⚙️ Configuraciones</button>
     </nav>
 
@@ -507,7 +507,7 @@
     </section>
 
     <section id="panel-estadisticas" class="panel">
-      <h3>📊 Resumen del mes visible (<span id="stats-mes-label"></span>)</h3>
+      <h3>📊 Informes — Resumen del mes visible (<span id="stats-mes-label"></span>)</h3>
       <div class="stats-grid" id="stats-cards"></div>
       <div class="stats-grid" id="stats-extras" style="margin-top:8px;"></div>
 
@@ -558,6 +558,7 @@
         </div>
         <div id="rango-error" class="error-msg"></div>
         <div class="stats-grid" id="rango-cards" style="margin-bottom:10px;"></div>
+        <div class="stats-grid" id="rango-extras" style="margin-top:8px;"></div>
         <table id="rango-tabla" style="display:none;">
           <thead><tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr></thead>
           <tbody id="rango-tbody"></tbody>
@@ -1180,7 +1181,7 @@
         else state.asignaciones[diaEditando].push(datosTurno);
       } else state.asignaciones[diaEditando].push(datosTurno);
       tmGuardarEstado(); tmCancelarEdicionTurno(); tmRenderListaTurnosDia(); tmRenderCalendario();
-      if (document.getElementById('panel-estadisticas').classList.contains('active')) tmRenderEstadisticas();
+      if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); }
     }
 
     function tmEliminarTurnoDelDia(id) {
@@ -1189,7 +1190,7 @@
       if (!state.asignaciones[diaEditando].length) delete state.asignaciones[diaEditando];
       if (itemEditandoId && String(itemEditandoId) === String(id)) tmCancelarEdicionTurno();
       tmGuardarEstado(); tmRenderListaTurnosDia(); tmRenderCalendario();
-      if (document.getElementById('panel-estadisticas').classList.contains('active')) tmRenderEstadisticas();
+      if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); }
     }
 
     function tmEnviarItemAGoogle(id) {
@@ -1300,7 +1301,7 @@
         extrasEl.innerHTML =
           '<div class="stat-card"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div>' +
           '<div class="stat-card"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sábados</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#0369a1;">' + domingos + '</div><div class="label">🗓️ Domingos</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Domingos</div></div>' +
           '<div class="stat-card"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Festivos</div></div>' +
           '<div class="stat-card"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Fest. Especiales</div></div>';
       }
@@ -1385,25 +1386,40 @@
 
     function tmCalcularAcumuladoRango(silencioso) {
       var inicio = document.getElementById('est-fecha-inicio').value, fin = document.getElementById('est-fecha-fin').value;
-      var errBox = document.getElementById('rango-error'), cards = document.getElementById('rango-cards'), tabla = document.getElementById('rango-tabla'), tb = document.getElementById('rango-tbody');
+      var errBox = document.getElementById('rango-error'), cards = document.getElementById('rango-cards'), extras = document.getElementById('rango-extras'), tabla = document.getElementById('rango-tabla'), tb = document.getElementById('rango-tbody');
       errBox.style.display = 'none';
       if (!inicio || !fin) { if (!silencioso) { errBox.textContent = 'Por favor, selecciona tanto la fecha de inicio como la fecha final.'; errBox.style.display = 'block'; } return; }
       if (inicio > fin) { if (!silencioso) { errBox.textContent = 'La fecha de inicio no puede ser posterior a la fecha final.'; errBox.style.display = 'block'; } return; }
       var conteo = {}, horasEmpresa = 0, horasCompradas = 0;
+      var noches = 0, sabados = 0, domingos = 0, festivos = 0, festivosEspeciales = 0;
       Object.keys(state.asignaciones).forEach(function (fecha) {
         if (fecha < inicio || fecha > fin) return;
         var lista = state.asignaciones[fecha];
         if (!Array.isArray(lista)) return;
+        var diaSem = new Date(fecha + 'T00:00:00').getDay();
         lista.forEach(function (item) {
           conteo[item.code] = (conteo[item.code] || 0) + 1;
           var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0;
           if (item.origen === 'comprado') horasCompradas += h; else horasEmpresa += h;
+          if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) noches++;
+          if (diaSem === 6) sabados++;
+          if (diaSem === 0) domingos++;
+          if (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) festivosEspeciales++;
+          else if (item.festivo) festivos++;
         });
       });
       cards.innerHTML =
         '<div class="stat-card"><div class="value">' + tmRound2(horasEmpresa) + ' h</div><div class="label">Horas empresa</div></div>' +
         '<div class="stat-card"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + ' h</div><div class="label">Horas compradas</div></div>' +
         '<div class="stat-card"><div class="value" style="color:#0f172a;">' + tmRound2(horasEmpresa + horasCompradas) + ' h</div><div class="label">Total periodo</div></div>';
+      if (extras) {
+        extras.innerHTML =
+          '<div class="stat-card"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sábados</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Domingos</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Festivos</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Fest. Especiales</div></div>';
+      }
       tb.innerHTML = '';
       var hayFilas = false;
       state.turnos.forEach(function (t) {
