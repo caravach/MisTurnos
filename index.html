@@ -497,6 +497,7 @@
       </div>
       <div class="header-actions">
         <button type="button" class="btn btn-outline" id="btn-exportar" onclick="tmExportarJSON()">💾 Exportar JSON</button>
+        <button type="button" class="btn btn-outline" id="btn-compartir" onclick="tmCompartirJSON()">📤 Compartir JSON</button>
         <button type="button" class="btn btn-outline" id="btn-importar" onclick="document.getElementById('import-file').click()">📂 Importar JSON</button>
         <input type="file" id="import-file" accept=".json" style="display:none" onchange="tmImportarJSON(event)">
         <button type="button" class="btn btn-outline" id="btn-imprimir" onclick="window.print()">🖨️ Imprimir / PDF</button>
@@ -778,7 +779,7 @@
       <strong>💾 Tus turnos se guardan solo en este dispositivo:</strong>
       SaniTurn es gratuito y privado. Nadie más ve tus datos, pero si <strong>borras el historial o los datos del navegador</strong>, usas modo incógnito o
       <strong>cambias de móvil/ordenador</strong>, perderás tus turnos. Recuerda usar el botón de
-      <strong>Exportar JSON</strong> de vez en cuando para guardar tu copia de seguridad.
+      <strong>Exportar JSON</strong> o <strong>Compartir JSON</strong> (en iPhone/Android te permite elegir <em>Guardar en Archivos</em>) para guardar tu copia de seguridad.
     </footer>
   </div>
 
@@ -897,7 +898,7 @@
         Todos tus turnos, servicios, horas de empresa y turnos comprados se guardan únicamente en la memoria de <strong>este navegador</strong> para proteger tu privacidad.
       </p>
       <div style="background:#fff8e1; border-left:4px solid #f59e0b; padding:10px 12px; border-radius:6px; font-size:13px; margin-bottom:14px;">
-        <strong>Importante:</strong> si borras los datos o el historial del navegador, desinstalas la app o cambias de móvil, tus turnos se perderán. Usa el botón <strong>Exportar JSON</strong> para guardar una copia de seguridad.
+        <strong>Importante:</strong> si borras los datos o el historial del navegador, desinstalas la app o cambias de móvil, tus turnos se perderán. Usa <strong>Exportar JSON</strong> o <strong>Compartir JSON</strong> para guardar una copia de seguridad.
       </div>
       <label class="checkbox-row">
         <input type="checkbox" id="tm-aviso-checkbox">
@@ -1753,9 +1754,34 @@
       });
     }
 
+    async function tmCompartirJSON() {
+      var jsonStr = JSON.stringify(state, null, 2);
+      var nombreArchivo = 'saniturn-backup-' + tmFmtFecha(new Date()) + '.json';
+      var blob = new Blob([jsonStr], { type: 'application/json' });
+      if (navigator.canShare && navigator.share) {
+        try {
+          var file = new File([blob], nombreArchivo, { type: 'application/json' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'Copia de seguridad SaniTurn' });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = nombreArchivo;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
     async function tmExportarJSON() {
       var jsonStr = JSON.stringify(state, null, 2);
       var nombreArchivo = 'saniturn-backup-' + tmFmtFecha(new Date()) + '.json';
+      var blob = new Blob([jsonStr], { type: 'application/json' });
+
+      // 1. En ordenador (Chrome, Edge, Opera): abre "Guardar como..." para elegir carpeta
       if (window.showSaveFilePicker) {
         try {
           var handle = await window.showSaveFilePicker({
@@ -1771,7 +1797,21 @@
           if (err && err.name === 'AbortError') return;
         }
       }
-      var blob = new Blob([jsonStr], { type: 'application/json' });
+
+      // 2. En móvil (iOS / Android): abre el menú nativo "Compartir" -> "Guardar en Archivos"
+      if (navigator.canShare && navigator.share) {
+        try {
+          var file = new File([blob], nombreArchivo, { type: 'application/json' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'Copia de seguridad SaniTurn' });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // 3. Respaldo clásico (descarga directa)
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = nombreArchivo;
