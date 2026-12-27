@@ -380,7 +380,7 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -666,7 +666,7 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>🏥 SaniTurn <span class="brand-autor">por J. CARAVACH</span></h1>
+        <h1>🏥 TurnosMed <span class="brand-autor">por J. CARAVACH</span></h1>
         <div class="centro-info" id="centro-header" onclick="tmActivarTab('turnos')" title="Haz clic para editar el centro">Configurar centro sanitario</div>
       </div>
       <div class="header-actions">
@@ -693,7 +693,7 @@
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <p style="font-size:12px; color:var(--muted); margin-top:10px;" class="no-print">
-        Pulsa sobre cualquier día para abrir el desplegable y añadir o editar <strong>uno o varios turnos</strong> (con servicio, persona sustituida, balance del cambio, festivo, origen empresa/comprado y explicación).
+        Pulsa sobre cualquier día para abrir el desplegable y añadir o editar <strong>uno o varios turnos</strong> (con servicio, persona sustituida, balance del cambio, festivo/festivo especial SAS, origen empresa/comprado y explicación).
       </p>
     </section>
 
@@ -791,7 +791,7 @@
       <h3>📊 Resumen del mes visible (<span id="stats-mes-label"></span>)</h3>
       <div class="stats-grid" id="stats-cards"></div>
 
-      <!-- CONTADORES DE NOCHES, FINES DE SEMANA Y FESTIVOS -->
+      <!-- CONTADORES DE NOCHES, SÁBADOS, DOMINGOS, FESTIVOS Y FESTIVOS ESPECIALES SAS -->
       <div class="stats-grid" id="stats-extras" style="margin-top:8px;"></div>
 
       <div id="stats-desglose" class="desglose-box">
@@ -1016,9 +1016,13 @@
         </div>
       </div>
 
-      <label class="checkbox-row" style="margin-bottom:10px;">
+      <label class="checkbox-row" style="margin-bottom:6px;">
         <input type="checkbox" id="md-festivo">
-        <span>🚩 Marcar este turno como <strong>Festivo</strong></span>
+        <span>🚩 Marcar este turno como <strong>Festivo ordinario</strong></span>
+      </label>
+      <label class="checkbox-row" style="margin-bottom:10px;">
+        <input type="checkbox" id="md-festivo-especial">
+        <span>⭐ Marcar como <strong>Festivo Especial SAS</strong> (Nochebuena, Navidad, Nochevieja, Año Nuevo, Reyes)</span>
       </label>
 
       <label for="md-explicacion">Explicación adicional (opcional)</label>
@@ -1143,6 +1147,18 @@
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
+    function tmEsFestivoEspecialSAS(fechaStr) {
+      if (!fechaStr) return false;
+      var mmdd = fechaStr.slice(5); // "MM-DD"
+      return (
+        mmdd === '01-01' || // Año Nuevo
+        mmdd === '01-06' || // Reyes
+        mmdd === '12-24' || // Nochebuena
+        mmdd === '12-25' || // Navidad
+        mmdd === '12-31'    // Nochevieja
+      );
+    }
+
     function tmGetConfigMes(mk) {
       if (!state.config || typeof state.config !== 'object') {
         state.config = { horasAnuales: 1600, porMes: {} };
@@ -1199,6 +1215,7 @@
                     persona: '',
                     tipoCambio: 'ninguno',
                     festivo: false,
+                    festivoEspecial: tmEsFestivoEspecialSAS(fecha),
                     explicacion: (parsed.notas && parsed.notas[fecha]) ? parsed.notas[fecha] : ''
                   }];
                 }
@@ -1502,7 +1519,8 @@
             badge.className = 'day-badge';
             badge.style.background = turno.color;
             var spanTexto = document.createElement('span');
-            spanTexto.textContent = turno.code + ' · ' + turno.name + (item.festivo ? ' 🚩' : '');
+            var iconoFest = (item.festivoEspecial || tmEsFestivoEspecialSAS(key)) ? ' ⭐' : (item.festivo ? ' 🚩' : '');
+            spanTexto.textContent = turno.code + ' · ' + turno.name + iconoFest;
             badge.appendChild(spanTexto);
             if (item.origen === 'comprado') {
               var tag = document.createElement('span');
@@ -1531,6 +1549,7 @@
       document.getElementById('md-persona').value = '';
       document.getElementById('md-tipo-cambio').value = 'ninguno';
       document.getElementById('md-festivo').checked = false;
+      document.getElementById('md-festivo-especial').checked = tmEsFestivoEspecialSAS(diaEditando);
       document.getElementById('md-explicacion').value = '';
       document.getElementById('md-error').style.display = 'none';
     }
@@ -1571,6 +1590,7 @@
       document.getElementById('md-persona').value = item.persona || '';
       document.getElementById('md-tipo-cambio').value = item.tipoCambio || 'ninguno';
       document.getElementById('md-festivo').checked = !!item.festivo;
+      document.getElementById('md-festivo-especial').checked = !!item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando);
       document.getElementById('md-explicacion').value = item.explicacion || '';
 
       document.getElementById('btn-guardar-turno-dia').textContent = 'Guardar cambios del turno';
@@ -1604,7 +1624,8 @@
         var head = document.createElement('div');
         head.className = 'dia-item-head';
         var title = document.createElement('strong');
-        title.textContent = (t ? t.code + ' · ' + t.name : item.code) + ' (' + h + ' h)' + (item.festivo ? ' 🚩' : '');
+        var badgeFest = (item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando)) ? ' ⭐' : (item.festivo ? ' 🚩' : '');
+        title.textContent = (t ? t.code + ' · ' + t.name : item.code) + ' (' + h + ' h)' + badgeFest;
         var pill = document.createElement('span');
         pill.className = 'pill-origen ' + (item.origen === 'comprado' ? 'pill-comprado' : 'pill-empresa');
         pill.textContent = item.origen === 'comprado' ? 'Comprado' : 'Empresa';
@@ -1709,6 +1730,7 @@
         persona: document.getElementById('md-persona').value.trim(),
         tipoCambio: document.getElementById('md-tipo-cambio').value,
         festivo: document.getElementById('md-festivo').checked,
+        festivoEspecial: document.getElementById('md-festivo-especial').checked,
         explicacion: document.getElementById('md-explicacion').value.trim()
       };
 
@@ -1875,6 +1897,7 @@
           persona: '',
           tipoCambio: 'ninguno',
           festivo: false,
+          festivoEspecial: tmEsFestivoEspecialSAS(key),
           explicacion: ''
         }];
         d.setDate(d.getDate() + 1);
@@ -1894,8 +1917,10 @@
       var horasCompradas = 0;
 
       var noches = 0;
-      var finde = 0;
+      var sabados = 0;
+      var domingos = 0;
       var festivos = 0;
+      var festivosEspeciales = 0;
 
       Object.keys(state.asignaciones).forEach(function (fecha) {
         var lista = state.asignaciones[fecha];
@@ -1903,7 +1928,7 @@
           return;
         }
         var dObj = new Date(fecha + 'T00:00:00');
-        var diaSem = dObj.getDay();
+        var diaSem = dObj.getDay(); // 0 = Dom, 6 = Sáb
         lista.forEach(function (item) {
           conteo[item.code] = (conteo[item.code] || 0) + 1;
           var t = state.turnos.find(function (x) {
@@ -1918,10 +1943,15 @@
           if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) {
             noches++;
           }
-          if (diaSem === 0 || diaSem === 6) {
-            finde++;
+          if (diaSem === 6) {
+            sabados++;
           }
-          if (item.festivo) {
+          if (diaSem === 0) {
+            domingos++;
+          }
+          if (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) {
+            festivosEspeciales++;
+          } else if (item.festivo) {
             festivos++;
           }
         });
@@ -1949,8 +1979,10 @@
       if (extrasEl) {
         extrasEl.innerHTML =
           '<div class="stat-card"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#0284c7;">' + finde + '</div><div class="label">🗓️ Sáb. / Dom.</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Festivos</div></div>';
+          '<div class="stat-card"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sábados</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#0369a1;">' + domingos + '</div><div class="label">🗓️ Domingos</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Festivos</div></div>' +
+          '<div class="stat-card"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Fest. Especiales</div></div>';
       }
 
       var tb = document.getElementById('stats-tbody');
@@ -2050,10 +2082,11 @@
           });
           var h = t ? (Number(t.hours) || 0) : 0;
           var tr = document.createElement('tr');
+          var badgeFest = (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) ? ' ⭐' : (item.festivo ? ' 🚩' : '');
           var detalle = [item.servicio, item.persona ? 'Por: ' + item.persona : ''].filter(Boolean).join(' · ') || '—';
           tr.innerHTML =
             '<td>' + fecha + '</td>' +
-            '<td>' + (t ? t.code + ' · ' + t.name : item.code) + (item.festivo ? ' 🚩' : '') + '</td>' +
+            '<td>' + (t ? t.code + ' · ' + t.name : item.code) + badgeFest + '</td>' +
             '<td>' + (item.origen === 'comprado' ? 'Comprado' : 'Empresa') + '</td>' +
             '<td>' + detalle + '</td>' +
             '<td>' + h + ' h</td>';
