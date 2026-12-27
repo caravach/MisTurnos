@@ -247,6 +247,13 @@
       color: #fff;
     }
 
+    .vista-switch {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
     .cal-header {
       display: flex;
       align-items: center;
@@ -266,6 +273,77 @@
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
+    }
+
+    .anio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-mes {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    .mini-mes-titulo {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: capitalize;
+      text-align: center;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .mini-mes-titulo:hover {
+      text-decoration: underline;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .mini-weekday {
+      text-align: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mini-day {
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      padding: 4px 1px;
+      border-radius: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      min-height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .mini-day.today {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+
+    .mini-day.has-shift {
+      color: #fff;
+      border-color: transparent;
     }
 
     .cal-weekday {
@@ -694,14 +772,27 @@
     </nav>
 
     <section id="panel-calendario" class="panel active">
+      <div class="vista-switch no-print">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-vista-mes" onclick="tmCambiarVistaCalendario('mes')">📅 Mes en curso</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-vista-anio" onclick="tmCambiarVistaCalendario('anio')">🗓️ Año completo</button>
+      </div>
+
       <div class="cal-header">
         <button type="button" class="btn btn-outline" id="btn-mes-ant" onclick="tmCambiarMes(-1)">◀ Anterior</button>
         <h2 id="mes-titulo"></h2>
         <button type="button" class="btn btn-outline" id="btn-mes-sig" onclick="tmCambiarMes(1)">Siguiente ▶</button>
       </div>
-      <div class="cal-grid" id="cal-grid"></div>
+
+      <div id="cal-vista-mes">
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+
+      <div id="cal-vista-anio" style="display:none;">
+        <div class="anio-grid" id="anio-grid"></div>
+      </div>
+
       <p style="font-size:12px; color:var(--muted); margin-top:10px;" class="no-print">
-        Pulsa sobre cualquier día para abrir el desplegable y añadir o editar <strong>uno o varios turnos</strong> (con servicio, persona sustituida, balance del cambio, festivo/festivo especial SAS, origen empresa/comprado y explicación).
+        Pulsa sobre cualquier día (en vista mensual o anual) para abrir el desplegable y añadir o editar <strong>uno o varios turnos</strong>. En vista anual, pulsa el nombre de un mes para abrirlo en grande.
       </p>
     </section>
 
@@ -1147,6 +1238,7 @@
     vistaFecha.setDate(1);
     var diaEditando = null;
     var itemEditandoId = null;
+    var vistaCalendario = 'mes'; // 'mes' o 'anio'
 
     function tmRound2(n) {
       return Math.round((Number(n) || 0) * 100) / 100;
@@ -1452,10 +1544,116 @@
       }
     }
 
+    function tmCambiarVistaCalendario(vista) {
+      vistaCalendario = vista;
+      var btnMes = document.getElementById('btn-vista-mes');
+      var btnAnio = document.getElementById('btn-vista-anio');
+      var boxMes = document.getElementById('cal-vista-mes');
+      var boxAnio = document.getElementById('cal-vista-anio');
+
+      if (vista === 'anio') {
+        btnMes.className = 'btn btn-outline btn-sm';
+        btnAnio.className = 'btn btn-primary btn-sm';
+        boxMes.style.display = 'none';
+        boxAnio.style.display = 'block';
+      } else {
+        btnMes.className = 'btn btn-primary btn-sm';
+        btnAnio.className = 'btn btn-outline btn-sm';
+        boxMes.style.display = 'block';
+        boxAnio.style.display = 'none';
+      }
+      tmRenderCalendario();
+    }
+
     function tmCambiarMes(delta) {
-      vistaFecha.setMonth(vistaFecha.getMonth() + delta);
+      if (vistaCalendario === 'anio') {
+        vistaFecha.setFullYear(vistaFecha.getFullYear() + delta);
+      } else {
+        vistaFecha.setMonth(vistaFecha.getMonth() + delta);
+      }
       tmRenderCalendario();
       tmRenderConfig();
+    }
+
+    function tmRenderCalendarioAnual() {
+      var y = vistaFecha.getFullYear();
+      document.getElementById('mes-titulo').textContent = 'Año ' + y;
+      var cont = document.getElementById('anio-grid');
+      if (!cont) return;
+      cont.innerHTML = '';
+
+      var hoyStr = tmFmtFecha(new Date());
+      var nombresDias = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+
+      for (var m = 0; m < 12; m++) {
+        (function (mesIdx) {
+          var card = document.createElement('div');
+          card.className = 'mini-mes';
+
+          var titulo = document.createElement('div');
+          titulo.className = 'mini-mes-titulo';
+          var fechaMes = new Date(y, mesIdx, 1);
+          titulo.textContent = fechaMes.toLocaleDateString('es-ES', { month: 'long' });
+          titulo.title = 'Pulsa para ver ' + titulo.textContent + ' en vista mensual';
+          titulo.addEventListener('click', function () {
+            vistaFecha = new Date(y, mesIdx, 1);
+            tmCambiarVistaCalendario('mes');
+            tmRenderConfig();
+          });
+          card.appendChild(titulo);
+
+          var grid = document.createElement('div');
+          grid.className = 'mini-grid';
+
+          nombresDias.forEach(function (dn) {
+            var wd = document.createElement('div');
+            wd.className = 'mini-weekday';
+            wd.textContent = dn;
+            grid.appendChild(wd);
+          });
+
+          var primerDia = new Date(y, mesIdx, 1);
+          var offset = primerDia.getDay() - 1;
+          if (offset < 0) offset = 6;
+          for (var i = 0; i < offset; i++) {
+            var empty = document.createElement('div');
+            empty.className = 'mini-day empty';
+            grid.appendChild(empty);
+          }
+
+          var numDias = new Date(y, mesIdx + 1, 0).getDate();
+          for (var d = 1; d <= numDias; d++) {
+            (function (diaNum) {
+              var key = tmFmtFecha(new Date(y, mesIdx, diaNum));
+              var lista = state.asignaciones[key] || [];
+              var cell = document.createElement('div');
+              cell.className = 'mini-day' + (key === hoyStr ? ' today' : '');
+              cell.textContent = diaNum;
+
+              if (lista.length > 0) {
+                var primerTurno = state.turnos.find(function (t) { return t.code === lista[0].code; });
+                if (primerTurno) {
+                  cell.classList.add('has-shift');
+                  cell.style.background = primerTurno.color;
+                }
+                cell.title = lista.map(function (it) {
+                  var tx = state.turnos.find(function (x) { return x.code === it.code; });
+                  return (tx ? tx.code + ' · ' + tx.name : it.code);
+                }).join(' | ');
+              }
+
+              cell.addEventListener('click', function () {
+                tmAbrirModalDia(key);
+              });
+              grid.appendChild(cell);
+            })(d);
+          }
+
+          card.appendChild(grid);
+          cont.appendChild(card);
+        })(m);
+      }
+      tmActualizarResumenPrincipal();
     }
 
     function tmActualizarResumenPrincipal() {
@@ -1514,6 +1712,11 @@
     }
 
     function tmRenderCalendario() {
+      if (vistaCalendario === 'anio') {
+        tmRenderCalendarioAnual();
+        return;
+      }
+
       var y = vistaFecha.getFullYear();
       var m = vistaFecha.getMonth();
       document.getElementById('mes-titulo').textContent = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
