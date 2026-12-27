@@ -601,13 +601,18 @@
 
     <section id="panel-rueda" class="panel">
       <h3>🔁 Aplicar rueda o patrón automático</h3>
-      <p style="font-size:13px; color:var(--muted);">
-        Escribe los códigos de tus turnos separados por comas (por ejemplo: <strong>M, T, N, L, L</strong>). Se añadirán como turnos puestos por la empresa.
-      </p>
+      <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid var(--primary); border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:13px; color:#0c4a6e;">
+        <strong>ℹ️ ¿Cómo funciona?</strong>
+        <ul style="margin:6px 0 0 18px; padding:0;">
+          <li>Separa cada <strong>día</strong> con una <strong>coma (,)</strong> — por ejemplo: <code>M, T, N, L, L</code>.</li>
+          <li>Si un mismo día haces <strong>varios turnos</strong>, únelos con un signo <strong>+</strong> — por ejemplo: <code>M+N, L, T, M+T, L</code>.</li>
+          <li>Al llegar al final de la secuencia, el patrón se repite automáticamente durante el número de días que elijas.</li>
+        </ul>
+      </div>
       <div class="form-grid">
         <div>
           <label for="r-seq">Secuencia de códigos</label>
-          <input type="text" id="r-seq" placeholder="M, T, N, L, L">
+          <input type="text" id="r-seq" placeholder="Ej: M+N, L, T, M+T, L">
         </div>
         <div>
           <label for="r-start">Fecha de inicio</label>
@@ -1545,26 +1550,48 @@
     }
 
     function tmAplicarRueda() {
-      var seq = document.getElementById('r-seq').value.split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
+      var seq = document.getElementById('r-seq').value
+        .split(',')
+        .map(function (s) { return s.trim().toUpperCase(); })
+        .filter(Boolean);
       var startVal = document.getElementById('r-start').value;
       var days = parseInt(document.getElementById('r-days').value, 10) || 0;
-      if (!seq.length || !startVal || days < 1) return alert('Revisa la secuencia, la fecha de inicio y el número de días.');
+
+      if (!seq.length || !startVal || days < 1) {
+        return alert('Revisa la secuencia, la fecha de inicio y el número de días.');
+      }
+
       var d = new Date(startVal + 'T00:00:00');
+      var baseTs = Date.now();
+      var servicioDefault = (state.centro && state.centro.servicio) ? state.centro.servicio : '';
+
       for (var i = 0; i < days; i++) {
         var key = tmFmtFecha(d);
-        state.asignaciones[key] = [{
-          id: String(Date.now() + i),
-          code: seq[i % seq.length],
-          origen: 'empresa',
-          servicio: (state.centro && state.centro.servicio) ? state.centro.servicio : '',
-          persona: '',
-          tipoCambio: 'ninguno',
-          festivo: false,
-          festivoEspecial: tmEsFestivoEspecialSAS(key),
-          explicacion: ''
-        }];
+        var esEspecial = tmEsFestivoEspecialSAS(key);
+
+        // Separamos los turnos del mismo día usando "+" (ej: "M+N")
+        var codigosDelDia = seq[i % seq.length]
+          .split('+')
+          .map(function (c) { return c.trim(); })
+          .filter(Boolean);
+
+        state.asignaciones[key] = codigosDelDia.map(function (code, idx) {
+          return {
+            id: String(baseTs + i * 10 + idx),
+            code: code,
+            origen: 'empresa',
+            servicio: servicioDefault,
+            persona: '',
+            tipoCambio: 'ninguno',
+            festivo: false,
+            festivoEspecial: esEspecial,
+            explicacion: ''
+          };
+        });
+
         d.setDate(d.getDate() + 1);
       }
+
       tmGuardarEstado();
       tmRenderCalendario();
       tmActivarTab('calendario');
