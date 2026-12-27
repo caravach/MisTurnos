@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
-  <title>TurnosMed — Gestión de Turnos Sanitarios</title>
+  <title>SaniTurn — Gestión de Turnos Sanitarios</title>
   <style>
     :root {
       --primary: #0284c7;
@@ -70,6 +70,13 @@
       font-weight: 400;
       font-size: 11px;
       color: var(--muted);
+    }
+
+    .usuario-info {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .centro-info {
@@ -667,6 +674,7 @@
     <header>
       <div class="brand">
         <h1>🏥 SaniTurn <span class="brand-autor">por J. CARAVACH</span></h1>
+        <div class="usuario-info" id="usuario-header" style="display:none;"></div>
         <div class="centro-info" id="centro-header" onclick="tmActivarTab('turnos')" title="Haz clic para editar el centro">Configurar centro sanitario</div>
       </div>
       <div class="header-actions">
@@ -912,6 +920,10 @@
       </p>
       <div class="form-grid">
         <div>
+          <label for="cfg-nombre-usuario">Nombre del usuario</label>
+          <input type="text" id="cfg-nombre-usuario" placeholder="Ej: Juan Pérez">
+        </div>
+        <div>
           <label for="cfg-horas-anuales">1. Total Horas Anuales</label>
           <input type="number" id="cfg-horas-anuales" step="0.5" min="0" value="1600" oninput="tmPrevisualizarHorasMesAuto()">
         </div>
@@ -967,7 +979,7 @@
 
     <footer class="backup-notice">
       <strong>💾 Tus turnos se guardan solo en este dispositivo:</strong>
-      TurnosMed es gratuito y privado. Nadie más ve tus datos, pero si <strong>borras el historial o los datos del navegador</strong>, usas modo incógnito o
+      SaniTurn es gratuito y privado. Nadie más ve tus datos, pero si <strong>borras el historial o los datos del navegador</strong>, usas modo incógnito o
       <strong>cambias de móvil/ordenador</strong>, perderás tus turnos. Recuerda usar el botón de
       <strong>Exportar JSON</strong> de vez en cuando para guardar tu copia de seguridad.
     </footer>
@@ -1123,6 +1135,7 @@
       ],
       asignaciones: {},
       config: {
+        usuario: '',
         horasAnuales: 1600,
         porMes: {}
       },
@@ -1161,7 +1174,7 @@
 
     function tmGetConfigMes(mk) {
       if (!state.config || typeof state.config !== 'object') {
-        state.config = { horasAnuales: 1600, porMes: {} };
+        state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
       }
       if (!state.config.porMes || typeof state.config.porMes !== 'object') {
         state.config.porMes = {};
@@ -1221,6 +1234,15 @@
                 }
               });
             }
+            var cfg = (parsed.config && typeof parsed.config === 'object')
+              ? parsed.config
+              : { usuario: '', horasAnuales: 1600, porMes: {} };
+            if (typeof cfg.usuario !== 'string') {
+              cfg.usuario = '';
+            }
+            if (!cfg.porMes || typeof cfg.porMes !== 'object') {
+              cfg.porMes = {};
+            }
             return {
               centro: (parsed.centro && typeof parsed.centro === 'object')
                 ? parsed.centro
@@ -1229,9 +1251,7 @@
                 ? parsed.turnos
                 : JSON.parse(JSON.stringify(DEFAULT_STATE.turnos)),
               asignaciones: asig,
-              config: (parsed.config && typeof parsed.config === 'object')
-                ? parsed.config
-                : { horasAnuales: 1600, porMes: {} },
+              config: cfg,
               historico: (parsed.historico && typeof parsed.historico === 'object')
                 ? parsed.historico
                 : {}
@@ -1303,6 +1323,17 @@
           ? (c.tipo + ': ' + c.nombre + (c.servicio ? ' · ' + c.servicio : ''))
           : (c.tipo + ' · Haz clic aquí para añadir el nombre de tu centro');
       }
+      var elUser = document.getElementById('usuario-header');
+      var nombreUser = (state.config && state.config.usuario) ? String(state.config.usuario).trim() : '';
+      if (elUser) {
+        if (nombreUser) {
+          elUser.textContent = '👤 ' + nombreUser;
+          elUser.style.display = 'block';
+        } else {
+          elUser.textContent = '';
+          elUser.style.display = 'none';
+        }
+      }
       var t = document.getElementById('cfg-tipo-centro');
       var n = document.getElementById('cfg-nombre-centro');
       var s = document.getElementById('cfg-servicio');
@@ -1327,6 +1358,10 @@
       var nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
       document.getElementById('config-mes-label').textContent = nombreMes;
       var cfg = tmGetConfigMes(mk);
+      var inputUser = document.getElementById('cfg-nombre-usuario');
+      if (inputUser) {
+        inputUser.value = (state.config && state.config.usuario) ? state.config.usuario : '';
+      }
       document.getElementById('cfg-horas-anuales').value = cfg.anuales;
       document.getElementById('cfg-horas-mes').value = cfg.objetivoMes;
       document.getElementById('cfg-porcentaje').value = cfg.porcentaje;
@@ -1359,10 +1394,15 @@
       }
 
       if (!state.config || typeof state.config !== 'object') {
-        state.config = { horasAnuales: 1600, porMes: {} };
+        state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
       }
       if (!state.config.porMes || typeof state.config.porMes !== 'object') {
         state.config.porMes = {};
+      }
+
+      var inputUserSave = document.getElementById('cfg-nombre-usuario');
+      if (inputUserSave) {
+        state.config.usuario = inputUserSave.value.trim();
       }
 
       state.config.horasAnuales = tmRound2(anuales);
@@ -1375,6 +1415,7 @@
       };
       tmGuardarEstado();
       tmGuardarHistoricoMes(mk);
+      tmRenderCentro();
       tmRenderConfig();
       tmActualizarResumenPrincipal();
       alert('Configuración guardada para ' + mk + '.');
@@ -2215,7 +2256,7 @@
       var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'turnosmed-backup-' + tmFmtFecha(new Date()) + '.json';
+      a.download = 'saniturn-backup-' + tmFmtFecha(new Date()) + '.json';
       a.click();
       URL.revokeObjectURL(a.href);
     }
@@ -2232,7 +2273,10 @@
           if (parsed && parsed.turnos && parsed.asignaciones) {
             state = parsed;
             if (!state.config) {
-              state.config = { horasAnuales: 1600, porMes: {} };
+              state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
+            }
+            if (typeof state.config.usuario !== 'string') {
+              state.config.usuario = '';
             }
             if (!state.config.porMes) {
               state.config.porMes = {};
@@ -2247,7 +2291,7 @@
             tmRenderConfig();
             alert('Copia de seguridad restaurada correctamente.');
           } else {
-            alert('El archivo no parece una copia de seguridad válida de TurnosMed.');
+            alert('El archivo no parece una copia de seguridad válida de SaniTurn.');
           }
         } catch (err) {
           alert('Error al leer el archivo JSON.');
@@ -2338,7 +2382,7 @@
         'https://calendar.google.com/calendar/render?action=TEMPLATE' +
         '&text=' + encodeURIComponent(d.titulo) +
         '&dates=' + d.dtStart + '/' + d.dtEnd +
-        '&details=' + encodeURIComponent('Añadido desde TurnosMed'),
+        '&details=' + encodeURIComponent('Añadido desde SaniTurn'),
         '_blank'
       );
       tmCerrarModal('modal-gcal');
@@ -2379,7 +2423,7 @@
             }
             var serv = item.servicio ? ' - ' + item.servicio : '';
             var titulo = t.name + serv + centroNombre;
-            var desc = 'Añadido desde TurnosMed';
+            var desc = 'Añadido desde SaniTurn';
             if (item.persona) desc += ' | Por: ' + item.persona;
             if (item.explicacion) desc += ' | Nota: ' + item.explicacion;
 
@@ -2405,7 +2449,7 @@
           'DTSTART:' + d.dtStart,
           'DTEND:' + d.dtEnd,
           'SUMMARY:' + d.titulo,
-          'DESCRIPTION:Añadido desde TurnosMed',
+          'DESCRIPTION:Añadido desde SaniTurn',
           'END:VEVENT'
         ].join('\r\n'));
       }
@@ -2413,7 +2457,7 @@
       var ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//TurnosMed//ES'
+        'PRODID:-//SaniTurn//ES'
       ].concat(eventos).concat(['END:VCALENDAR']).join('\r\n');
 
       var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
