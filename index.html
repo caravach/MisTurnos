@@ -22,9 +22,7 @@
       --radius: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -98,8 +96,7 @@
       gap: 8px;
     }
 
-    button,
-    .btn {
+    button, .btn {
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -110,38 +107,13 @@
       transition: background 0.15s, opacity 0.15s;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: #fff;
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      background: #f8fafc;
-    }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    .btn-danger:hover {
-      background: #fecaca;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 12px;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
 
     .resumen-mes-box {
       background: var(--card);
@@ -173,34 +145,12 @@
       gap: 8px;
     }
 
-    .resumen-fila strong {
-      font-size: 18px;
-      color: var(--primary);
-    }
-
-    .resumen-fila.compradas strong {
-      color: #7c3aed;
-    }
-
-    .resumen-fila.dif-pos strong {
-      color: var(--success);
-    }
-
-    .resumen-fila.dif-neg strong {
-      color: var(--danger);
-    }
-
-    .resumen-divider {
-      border: none;
-      border-top: 1px dashed var(--border);
-      margin: 2px 0;
-    }
-
-    .resumen-divider-solid {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 6px 0 4px;
-    }
+    .resumen-fila strong { font-size: 18px; color: var(--primary); }
+    .resumen-fila.compradas strong { color: #7c3aed; }
+    .resumen-fila.dif-pos strong { color: var(--success); }
+    .resumen-fila.dif-neg strong { color: var(--danger); }
+    .resumen-divider { border: none; border-top: 1px dashed var(--border); margin: 2px 0; }
+    .resumen-divider-solid { border: none; border-top: 1px solid var(--border); margin: 6px 0 4px; }
 
     nav.tabs {
       display: flex;
@@ -232,9 +182,7 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
-    .panel.active {
-      display: block;
-    }
+    .panel.active { display: block; }
 
     .shift-chip {
       display: inline-flex;
@@ -247,12 +195,7 @@
       color: #fff;
     }
 
-    .vista-switch {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
+    .vista-switch { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
 
     .cal-header {
       display: flex;
@@ -262,18 +205,9 @@
       gap: 8px;
     }
 
-    .cal-header h2 {
-      margin: 0;
-      font-size: 18px;
-      text-transform: capitalize;
-      text-align: center;
-    }
+    .cal-header h2 { margin: 0; font-size: 18px; text-transform: capitalize; text-align: center; }
 
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 
     .anio-grid {
       display: grid;
@@ -298,22 +232,9 @@
       cursor: pointer;
     }
 
-    .mini-mes-titulo:hover {
-      text-decoration: underline;
-    }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-    }
-
-    .mini-weekday {
-      text-align: center;
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .mini-mes-titulo:hover { text-decoration: underline; }
+    .mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .mini-weekday { text-align: center; font-size: 9px; font-weight: 700; color: var(--muted); }
 
     .mini-day {
       font-size: 10px;
@@ -330,29 +251,11 @@
       justify-content: center;
     }
 
-    .mini-day.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
+    .mini-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .mini-day.today { outline: 2px solid var(--primary); outline-offset: -1px; }
+    .mini-day.has-shift { color: #fff; border-color: transparent; }
 
-    .mini-day.today {
-      outline: 2px solid var(--primary);
-      outline-offset: -1px;
-    }
-
-    .mini-day.has-shift {
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .cal-weekday {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 6px 0;
-    }
+    .cal-weekday { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 6px 0; }
 
     .cal-day {
       min-height: 82px;
@@ -368,24 +271,10 @@
       min-width: 0;
     }
 
-    .cal-day:hover {
-      transform: scale(1.02);
-      border-color: var(--primary);
-    }
-
-    .cal-day.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
-
-    .cal-day.empty:hover {
-      transform: none;
-    }
-
-    .cal-day.today {
-      border: 2px solid var(--primary);
-    }
+    .cal-day:hover { transform: scale(1.02); border-color: var(--primary); }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.empty:hover { transform: none; }
+    .cal-day.today { border: 2px solid var(--primary); }
 
     .day-num {
       font-size: 12px;
@@ -411,12 +300,7 @@
       gap: 3px;
     }
 
-    .tag-mini {
-      font-size: 9px;
-      background: rgba(255, 255, 255, 0.28);
-      padding: 0 3px;
-      border-radius: 3px;
-    }
+    .tag-mini { font-size: 9px; background: rgba(255, 255, 255, 0.28); padding: 0 3px; border-radius: 3px; }
 
     .form-grid {
       display: grid;
@@ -425,17 +309,9 @@
       margin-bottom: 14px;
     }
 
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--border);
@@ -444,24 +320,9 @@
       font-size: 14px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 10px;
-    }
-
-    th,
-    td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 600;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
 
     .stats-grid {
       display: grid;
@@ -478,34 +339,11 @@
       text-align: center;
     }
 
-    .stat-card.clickable {
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.08s;
-    }
-
-    .stat-card.clickable:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    .stat-card .value {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .stat-card .label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .stat-card .hint {
-      font-size: 11px;
-      color: var(--primary);
-      margin-top: 4px;
-      text-decoration: underline;
-    }
+    .stat-card.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.08s; }
+    .stat-card.clickable:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .stat-card .value { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .stat-card .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stat-card .hint { font-size: 11px; color: var(--primary); margin-top: 4px; text-decoration: underline; }
 
     .desglose-box {
       display: none;
@@ -517,9 +355,7 @@
       margin-bottom: 16px;
     }
 
-    .desglose-box.open {
-      display: block;
-    }
+    .desglose-box.open { display: block; }
 
     .desglose-header {
       display: flex;
@@ -538,15 +374,8 @@
       margin-top: 20px;
     }
 
-    .badge-pos {
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .badge-neg {
-      color: var(--danger);
-      font-weight: 700;
-    }
+    .badge-pos { color: var(--success); font-weight: 700; }
+    .badge-neg { color: var(--danger); font-weight: 700; }
 
     .overlay {
       display: none;
@@ -571,17 +400,8 @@
       overflow-y: auto;
     }
 
-    .modal h3 {
-      margin: 0 0 12px;
-      font-size: 18px;
-    }
-
-    .dia-lista {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .modal h3 { margin: 0 0 12px; font-size: 18px; }
+    .dia-lista { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
 
     .dia-item {
       border: 1px solid var(--border);
@@ -592,43 +412,12 @@
       font-size: 13px;
     }
 
-    .dia-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .dia-item-meta {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .dia-item-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .pill-origen {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .pill-empresa {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .pill-comprado {
-      background: #f3e8ff;
-      color: #6d28d9;
-    }
+    .dia-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .dia-item-meta { color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .dia-item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .pill-origen { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .pill-empresa { background: #e0f2fe; color: #0369a1; }
+    .pill-comprado { background: #f3e8ff; color: #6d28d9; }
 
     .error-msg {
       display: none;
@@ -651,11 +440,7 @@
       cursor: pointer;
     }
 
-    .checkbox-row input {
-      width: auto;
-      margin: 0;
-      cursor: pointer;
-    }
+    .checkbox-row input { width: auto; margin: 0; cursor: pointer; }
 
     .gcal-bar {
       margin: 16px auto 12px;
@@ -685,65 +470,20 @@
     }
 
     @media print {
-      nav.tabs,
-      .header-actions,
-      .gcal-bar,
-      footer.backup-notice,
-      .no-print {
-        display: none !important;
-      }
-
-      body {
-        background: #fff;
-      }
-
-      body:not(.printing-desglose) .panel {
-        display: none !important;
-        border: none;
-        box-shadow: none;
-      }
-
-      body:not(.printing-desglose) #panel-calendario {
-        display: block !important;
-      }
-
-      body.printing-desglose .resumen-mes-box,
-      body.printing-desglose .panel {
-        display: none !important;
-      }
-
-      body.printing-desglose #panel-estadisticas {
-        display: block !important;
-        border: none;
-        box-shadow: none;
-      }
-
-      body.printing-desglose #panel-estadisticas > *:not(#stats-desglose) {
-        display: none !important;
-      }
-
-      body.printing-desglose #stats-desglose {
-        display: block !important;
-        border: none;
-        background: #fff;
-      }
-
-      .cal-day {
-        min-height: 85px;
-        break-inside: avoid;
-      }
+      nav.tabs, .header-actions, .gcal-bar, footer.backup-notice, .no-print { display: none !important; }
+      body { background: #fff; }
+      body:not(.printing-desglose) .panel { display: none !important; border: none; box-shadow: none; }
+      body:not(.printing-desglose) #panel-calendario { display: block !important; }
+      body.printing-desglose .resumen-mes-box, body.printing-desglose .panel { display: none !important; }
+      body.printing-desglose #panel-estadisticas { display: block !important; border: none; box-shadow: none; }
+      body.printing-desglose #panel-estadisticas > *:not(#stats-desglose) { display: none !important; }
+      body.printing-desglose #stats-desglose { display: block !important; border: none; background: #fff; }
+      .cal-day { min-height: 85px; break-inside: avoid; }
     }
 
     @media (max-width: 600px) {
-      .cal-day {
-        min-height: 64px;
-        padding: 4px;
-      }
-
-      .day-badge {
-        font-size: 10px;
-        padding: 2px 3px;
-      }
+      .cal-day { min-height: 64px; padding: 4px; }
+      .day-badge { font-size: 10px; padding: 2px 3px; }
     }
   </style>
 </head>
@@ -852,13 +592,7 @@
 
       <table>
         <thead>
-          <tr>
-            <th>Código</th>
-            <th>Nombre</th>
-            <th>Horario</th>
-            <th>Horas</th>
-            <th></th>
-          </tr>
+          <tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Horas</th><th></th></tr>
         </thead>
         <tbody id="turnos-tbody"></tbody>
       </table>
@@ -889,8 +623,6 @@
     <section id="panel-estadisticas" class="panel">
       <h3>📊 Resumen del mes visible (<span id="stats-mes-label"></span>)</h3>
       <div class="stats-grid" id="stats-cards"></div>
-
-      <!-- CONTADORES DE NOCHES, SÁBADOS, DOMINGOS, FESTIVOS Y FESTIVOS ESPECIALES SAS -->
       <div class="stats-grid" id="stats-extras" style="margin-top:8px;"></div>
 
       <div id="stats-desglose" class="desglose-box">
@@ -903,13 +635,7 @@
         </div>
         <table>
           <thead>
-            <tr>
-              <th>Fecha</th>
-              <th>Turno</th>
-              <th>Origen</th>
-              <th>Servicio / Persona</th>
-              <th>Horas</th>
-            </tr>
+            <tr><th>Fecha</th><th>Turno</th><th>Origen</th><th>Servicio / Persona</th><th>Horas</th></tr>
           </thead>
           <tbody id="desglose-tbody"></tbody>
         </table>
@@ -917,25 +643,16 @@
 
       <table>
         <thead>
-          <tr>
-            <th>Turno</th>
-            <th>Cantidad</th>
-            <th>Horas totales</th>
-          </tr>
+          <tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr>
         </thead>
         <tbody id="stats-tbody"></tbody>
       </table>
 
-      <!-- SALDO DE CAMBIOS CON COMPAÑEROS -->
       <div class="rango-box" style="margin-top:18px;">
         <h3 style="margin-top:0;">🤝 Saldo de cambios con compañeros (acumulado)</h3>
         <table>
           <thead>
-            <tr>
-              <th>Compañero/a</th>
-              <th>Balance de turnos</th>
-              <th>Balance de horas</th>
-            </tr>
+            <tr><th>Compañero/a</th><th>Balance de turnos</th><th>Balance de horas</th></tr>
           </thead>
           <tbody id="saldo-companeros-tbody"></tbody>
         </table>
@@ -960,11 +677,7 @@
         <div class="stats-grid" id="rango-cards" style="margin-bottom:10px;"></div>
         <table id="rango-tabla" style="display:none;">
           <thead>
-            <tr>
-              <th>Turno</th>
-              <th>Cantidad</th>
-              <th>Horas totales</th>
-            </tr>
+            <tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr>
           </thead>
           <tbody id="rango-tbody"></tbody>
         </table>
@@ -990,14 +703,7 @@
         </div>
         <table>
           <thead>
-            <tr>
-              <th>Mes</th>
-              <th>% Contrato</th>
-              <th>Objetivo Mes</th>
-              <th>H. Empresa</th>
-              <th>H. Compradas</th>
-              <th>Diferencia</th>
-            </tr>
+            <tr><th>Mes</th><th>% Contrato</th><th>Objetivo Mes</th><th>H. Empresa</th><th>H. Compradas</th><th>Diferencia</th></tr>
           </thead>
           <tbody id="hist-tbody"></tbody>
         </table>
@@ -1102,7 +808,6 @@
           <input type="text" id="md-servicio" placeholder="Ej: Urgencias, Planta 2...">
         </div>
       </div>
-
       <div class="form-grid" style="margin-bottom:10px;">
         <div>
           <label for="md-persona">Persona por la que realizas el turno (opcional)</label>
@@ -1118,7 +823,6 @@
           </select>
         </div>
       </div>
-
       <label class="checkbox-row" style="margin-bottom:6px;">
         <input type="checkbox" id="md-festivo">
         <span>🚩 Marcar este turno como <strong>Festivo ordinario</strong></span>
@@ -1127,7 +831,6 @@
         <input type="checkbox" id="md-festivo-especial">
         <span>⭐ Marcar como <strong>Festivo Especial SAS</strong> (Nochebuena, Navidad, Nochevieja, Año Nuevo, Reyes)</span>
       </label>
-
       <label for="md-explicacion">Explicación adicional (opcional)</label>
       <textarea id="md-explicacion" rows="2" placeholder="Observaciones, motivo del cambio, etc." style="margin-bottom:14px;"></textarea>
       <div style="display:flex; flex-direction:column; gap:8px;">
@@ -1142,13 +845,11 @@
   <div id="modal-gcal" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-gcal')">
     <div class="modal">
       <h3>📅 Enviar turnos al calendario</h3>
-
       <label for="tm-cal-modo">¿Qué quieres enviar?</label>
       <select id="tm-cal-modo" onchange="tmCambiarModoGcal()" style="margin-bottom:10px;">
         <option value="rango">Intervalo de fechas (todos los turnos del rango)</option>
         <option value="unico">Un solo turno / fecha</option>
       </select>
-
       <div id="tm-cal-box-rango">
         <div style="display:flex; gap:10px; margin-bottom:12px;">
           <div style="flex:1;">
@@ -1164,7 +865,6 @@
           El archivo <strong>.ics</strong> incluirá todos tus turnos registrados entre ambas fechas para importarlos de una sola vez en Google Calendar o en tu móvil.
         </p>
       </div>
-
       <div id="tm-cal-box-unico" style="display:none;">
         <label for="tm-cal-titulo">Turno / Título</label>
         <input id="tm-cal-titulo" type="text" value="Turno de Hospital" style="margin-bottom:10px;">
@@ -1181,7 +881,6 @@
           </div>
         </div>
       </div>
-
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button type="button" class="btn btn-primary" id="btn-gcal-ics" onclick="tmDescargarICS()">Descargar archivo (.ics) para Google / Móvil</button>
         <button type="button" class="btn btn-outline" id="btn-gcal-open" onclick="tmAbrirGoogleCalendar()">Abrir turno en Google Calendar</button>
@@ -1212,11 +911,7 @@
     var STORAGE_KEY = 'turnosmed_data_v2';
     var AVISO_HIDE_KEY = 'turnosmed_ocultar_aviso_backup';
     var DEFAULT_STATE = {
-      centro: {
-        tipo: 'Hospital',
-        nombre: '',
-        servicio: ''
-      },
+      centro: { tipo: 'Hospital', nombre: '', servicio: '' },
       turnos: [
         { code: 'M', name: 'Mañana', color: '#0284c7', start: '08:00', end: '15:00', hours: 7 },
         { code: 'T', name: 'Tarde', color: '#f59e0b', start: '15:00', end: '22:00', hours: 7 },
@@ -1225,11 +920,7 @@
         { code: 'L', name: 'Libre', color: '#10b981', start: '00:00', end: '00:00', hours: 0 }
       ],
       asignaciones: {},
-      config: {
-        usuario: '',
-        horasAnuales: 1600,
-        porMes: {}
-      },
+      config: { usuario: '', horasAnuales: 1600, porMes: {} },
       historico: {}
     };
 
@@ -1238,65 +929,35 @@
     vistaFecha.setDate(1);
     var diaEditando = null;
     var itemEditandoId = null;
-    var vistaCalendario = 'mes'; // 'mes' o 'anio'
+    var vistaCalendario = 'mes';
 
-    function tmRound2(n) {
-      return Math.round((Number(n) || 0) * 100) / 100;
-    }
-
-    function tmMesKey(d) {
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-    }
-
+    function tmRound2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+    function tmMesKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
     function tmFmtFecha(d) {
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
     function tmEsFestivoEspecialSAS(fechaStr) {
       if (!fechaStr) return false;
-      var mmdd = fechaStr.slice(5); // "MM-DD"
-      return (
-        mmdd === '01-01' || // Año Nuevo
-        mmdd === '01-06' || // Reyes
-        mmdd === '12-24' || // Nochebuena
-        mmdd === '12-25' || // Navidad
-        mmdd === '12-31'    // Nochevieja
-      );
+      var mmdd = fechaStr.slice(5);
+      return mmdd === '01-01' || mmdd === '01-06' || mmdd === '12-24' || mmdd === '12-25' || mmdd === '12-31';
     }
 
     function tmGetConfigMes(mk) {
-      if (!state.config || typeof state.config !== 'object') {
-        state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
-      }
-      if (!state.config.porMes || typeof state.config.porMes !== 'object') {
-        state.config.porMes = {};
-      }
+      if (!state.config || typeof state.config !== 'object') state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
+      if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {};
       var anuales = Number(state.config.horasAnuales);
-      if (isNaN(anuales)) {
-        anuales = 1600;
-      }
+      if (isNaN(anuales)) anuales = 1600;
       var entry = state.config.porMes[mk] || {};
-      var porcentaje = (entry.porcentaje !== undefined && entry.porcentaje !== null && !isNaN(entry.porcentaje))
-        ? Number(entry.porcentaje)
-        : 100;
+      var porcentaje = (entry.porcentaje !== undefined && entry.porcentaje !== null && !isNaN(entry.porcentaje)) ? Number(entry.porcentaje) : 100;
       var hasManual = (entry.horasMesManual !== undefined && entry.horasMesManual !== null && !isNaN(entry.horasMesManual));
-      var objetivoMes = hasManual
-        ? Number(entry.horasMesManual)
-        : tmRound2((anuales / 12) * (porcentaje / 100));
-      return {
-        anuales: anuales,
-        porcentaje: porcentaje,
-        hasManual: hasManual,
-        objetivoMes: objetivoMes
-      };
+      var objetivoMes = hasManual ? Number(entry.horasMesManual) : tmRound2((anuales / 12) * (porcentaje / 100));
+      return { anuales: anuales, porcentaje: porcentaje, hasManual: hasManual, objetivoMes: objetivoMes };
     }
 
     function tmEsGuardia(turno) {
-      if (!turno) {
-        return false;
-      }
-      return String(turno.code).toUpperCase() === 'G' ||
-        String(turno.name).toLowerCase().indexOf('guardia') !== -1;
+      if (!turno) return false;
+      return String(turno.code).toUpperCase() === 'G' || String(turno.name).toLowerCase().indexOf('guardia') !== -1;
     }
 
     function tmCargarEstado() {
@@ -1309,9 +970,8 @@
             if (parsed.asignaciones && typeof parsed.asignaciones === 'object') {
               Object.keys(parsed.asignaciones).forEach(function (fecha) {
                 var val = parsed.asignaciones[fecha];
-                if (Array.isArray(val)) {
-                  asig[fecha] = val;
-                } else if (typeof val === 'string') {
+                if (Array.isArray(val)) asig[fecha] = val;
+                else if (typeof val === 'string') {
                   asig[fecha] = [{
                     id: String(Date.now() + Math.floor(Math.random() * 10000)),
                     code: val,
@@ -1326,27 +986,15 @@
                 }
               });
             }
-            var cfg = (parsed.config && typeof parsed.config === 'object')
-              ? parsed.config
-              : { usuario: '', horasAnuales: 1600, porMes: {} };
-            if (typeof cfg.usuario !== 'string') {
-              cfg.usuario = '';
-            }
-            if (!cfg.porMes || typeof cfg.porMes !== 'object') {
-              cfg.porMes = {};
-            }
+            var cfg = (parsed.config && typeof parsed.config === 'object') ? parsed.config : { usuario: '', horasAnuales: 1600, porMes: {} };
+            if (typeof cfg.usuario !== 'string') cfg.usuario = '';
+            if (!cfg.porMes || typeof cfg.porMes !== 'object') cfg.porMes = {};
             return {
-              centro: (parsed.centro && typeof parsed.centro === 'object')
-                ? parsed.centro
-                : { tipo: 'Hospital', nombre: '', servicio: '' },
-              turnos: (Array.isArray(parsed.turnos) && parsed.turnos.length)
-                ? parsed.turnos
-                : JSON.parse(JSON.stringify(DEFAULT_STATE.turnos)),
+              centro: (parsed.centro && typeof parsed.centro === 'object') ? parsed.centro : { tipo: 'Hospital', nombre: '', servicio: '' },
+              turnos: (Array.isArray(parsed.turnos) && parsed.turnos.length) ? parsed.turnos : JSON.parse(JSON.stringify(DEFAULT_STATE.turnos)),
               asignaciones: asig,
               config: cfg,
-              historico: (parsed.historico && typeof parsed.historico === 'object')
-                ? parsed.historico
-                : {}
+              historico: (parsed.historico && typeof parsed.historico === 'object') ? parsed.historico : {}
             };
           }
         }
@@ -1355,45 +1003,28 @@
     }
 
     function tmGuardarEstado() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function tmCalcularHorasMes(mk) {
       var prefix = mk + '-';
-      var horasEmpresa = 0;
-      var horasCompradas = 0;
+      var horasEmpresa = 0, horasCompradas = 0;
       Object.keys(state.asignaciones).forEach(function (fecha) {
-        if (fecha.indexOf(prefix) !== 0) {
-          return;
-        }
+        if (fecha.indexOf(prefix) !== 0) return;
         var lista = state.asignaciones[fecha];
-        if (!Array.isArray(lista)) {
-          return;
-        }
+        if (!Array.isArray(lista)) return;
         lista.forEach(function (item) {
-          var t = state.turnos.find(function (x) {
-            return x.code === item.code;
-          });
+          var t = state.turnos.find(function (x) { return x.code === item.code; });
           var h = t ? (Number(t.hours) || 0) : 0;
-          if (item.origen === 'comprado') {
-            horasCompradas += h;
-          } else {
-            horasEmpresa += h;
-          }
+          if (item.origen === 'comprado') horasCompradas += h;
+          else horasEmpresa += h;
         });
       });
-      return {
-        horasEmpresa: tmRound2(horasEmpresa),
-        horasCompradas: tmRound2(horasCompradas)
-      };
+      return { horasEmpresa: tmRound2(horasEmpresa), horasCompradas: tmRound2(horasCompradas) };
     }
 
     function tmGuardarHistoricoMes(mk) {
-      if (!state.historico || typeof state.historico !== 'object') {
-        state.historico = {};
-      }
+      if (!state.historico || typeof state.historico !== 'object') state.historico = {};
       var cfg = tmGetConfigMes(mk);
       var h = tmCalcularHorasMes(mk);
       state.historico[mk] = {
@@ -1418,13 +1049,8 @@
       var elUser = document.getElementById('usuario-header');
       var nombreUser = (state.config && state.config.usuario) ? String(state.config.usuario).trim() : '';
       if (elUser) {
-        if (nombreUser) {
-          elUser.textContent = '👤 ' + nombreUser;
-          elUser.style.display = 'block';
-        } else {
-          elUser.textContent = '';
-          elUser.style.display = 'none';
-        }
+        if (nombreUser) { elUser.textContent = '👤 ' + nombreUser; elUser.style.display = 'block'; }
+        else { elUser.textContent = ''; elUser.style.display = 'none'; }
       }
       var t = document.getElementById('cfg-tipo-centro');
       var n = document.getElementById('cfg-nombre-centro');
@@ -1451,9 +1077,7 @@
       document.getElementById('config-mes-label').textContent = nombreMes;
       var cfg = tmGetConfigMes(mk);
       var inputUser = document.getElementById('cfg-nombre-usuario');
-      if (inputUser) {
-        inputUser.value = (state.config && state.config.usuario) ? state.config.usuario : '';
-      }
+      if (inputUser) inputUser.value = (state.config && state.config.usuario) ? state.config.usuario : '';
       document.getElementById('cfg-horas-anuales').value = cfg.anuales;
       document.getElementById('cfg-horas-mes').value = cfg.objetivoMes;
       document.getElementById('cfg-porcentaje').value = cfg.porcentaje;
@@ -1464,9 +1088,7 @@
 
     function tmPrevisualizarHorasMesAuto() {
       var mk = tmMesKey(vistaFecha);
-      if (tmGetConfigMes(mk).hasManual) {
-        return;
-      }
+      if (tmGetConfigMes(mk).hasManual) return;
       var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value) || 0;
       var porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value) || 0;
       document.getElementById('cfg-horas-mes').value = tmRound2((anuales / 12) * (porcentaje / 100));
@@ -1477,34 +1099,16 @@
       var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value);
       var horasMesInput = parseFloat(document.getElementById('cfg-horas-mes').value);
       var porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value);
-
-      if (isNaN(anuales) || anuales < 0) {
-        return alert('Introduce un valor válido en Total Horas Anuales.');
-      }
-      if (isNaN(porcentaje) || porcentaje <= 0) {
-        return alert('Introduce un Porcentaje Contratado válido.');
-      }
-
-      if (!state.config || typeof state.config !== 'object') {
-        state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
-      }
-      if (!state.config.porMes || typeof state.config.porMes !== 'object') {
-        state.config.porMes = {};
-      }
-
+      if (isNaN(anuales) || anuales < 0) return alert('Introduce un valor válido en Total Horas Anuales.');
+      if (isNaN(porcentaje) || porcentaje <= 0) return alert('Introduce un Porcentaje Contratado válido.');
+      if (!state.config || typeof state.config !== 'object') state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
+      if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {};
       var inputUserSave = document.getElementById('cfg-nombre-usuario');
-      if (inputUserSave) {
-        state.config.usuario = inputUserSave.value.trim();
-      }
-
+      if (inputUserSave) state.config.usuario = inputUserSave.value.trim();
       state.config.horasAnuales = tmRound2(anuales);
       var autoMes = tmRound2((anuales / 12) * (porcentaje / 100));
       var esManual = !isNaN(horasMesInput) && Math.abs(horasMesInput - autoMes) > 0.001;
-
-      state.config.porMes[mk] = {
-        porcentaje: tmRound2(porcentaje),
-        horasMesManual: esManual ? tmRound2(horasMesInput) : null
-      };
+      state.config.porMes[mk] = { porcentaje: tmRound2(porcentaje), horasMesManual: esManual ? tmRound2(horasMesInput) : null };
       tmGuardarEstado();
       tmGuardarHistoricoMes(mk);
       tmRenderCentro();
@@ -1531,17 +1135,9 @@
       document.querySelectorAll('.panel').forEach(function (p) {
         p.classList.toggle('active', p.id === 'panel-' + tab);
       });
-      if (tab === 'estadisticas') {
-        tmRenderEstadisticas();
-        tmCalcularAcumuladoRango(true);
-        tmRenderHistorico();
-      }
-      if (tab === 'turnos') {
-        tmRenderTurnosTabla();
-      }
-      if (tab === 'config') {
-        tmRenderConfig();
-      }
+      if (tab === 'estadisticas') { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); }
+      if (tab === 'turnos') tmRenderTurnosTabla();
+      if (tab === 'config') tmRenderConfig();
     }
 
     function tmCambiarVistaCalendario(vista) {
@@ -1550,7 +1146,6 @@
       var btnAnio = document.getElementById('btn-vista-anio');
       var boxMes = document.getElementById('cal-vista-mes');
       var boxAnio = document.getElementById('cal-vista-anio');
-
       if (vista === 'anio') {
         btnMes.className = 'btn btn-outline btn-sm';
         btnAnio.className = 'btn btn-primary btn-sm';
@@ -1566,11 +1161,8 @@
     }
 
     function tmCambiarMes(delta) {
-      if (vistaCalendario === 'anio') {
-        vistaFecha.setFullYear(vistaFecha.getFullYear() + delta);
-      } else {
-        vistaFecha.setMonth(vistaFecha.getMonth() + delta);
-      }
+      if (vistaCalendario === 'anio') vistaFecha.setFullYear(vistaFecha.getFullYear() + delta);
+      else vistaFecha.setMonth(vistaFecha.getMonth() + delta);
       tmRenderCalendario();
       tmRenderConfig();
     }
@@ -1581,46 +1173,36 @@
       var cont = document.getElementById('anio-grid');
       if (!cont) return;
       cont.innerHTML = '';
-
       var hoyStr = tmFmtFecha(new Date());
       var nombresDias = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-
       for (var m = 0; m < 12; m++) {
         (function (mesIdx) {
           var card = document.createElement('div');
           card.className = 'mini-mes';
-
           var titulo = document.createElement('div');
           titulo.className = 'mini-mes-titulo';
-          var fechaMes = new Date(y, mesIdx, 1);
-          titulo.textContent = fechaMes.toLocaleDateString('es-ES', { month: 'long' });
-          titulo.title = 'Pulsa para ver ' + titulo.textContent + ' en vista mensual';
+          titulo.textContent = new Date(y, mesIdx, 1).toLocaleDateString('es-ES', { month: 'long' });
           titulo.addEventListener('click', function () {
             vistaFecha = new Date(y, mesIdx, 1);
             tmCambiarVistaCalendario('mes');
             tmRenderConfig();
           });
           card.appendChild(titulo);
-
           var grid = document.createElement('div');
           grid.className = 'mini-grid';
-
           nombresDias.forEach(function (dn) {
             var wd = document.createElement('div');
             wd.className = 'mini-weekday';
             wd.textContent = dn;
             grid.appendChild(wd);
           });
-
-          var primerDia = new Date(y, mesIdx, 1);
-          var offset = primerDia.getDay() - 1;
+          var offset = new Date(y, mesIdx, 1).getDay() - 1;
           if (offset < 0) offset = 6;
           for (var i = 0; i < offset; i++) {
             var empty = document.createElement('div');
             empty.className = 'mini-day empty';
             grid.appendChild(empty);
           }
-
           var numDias = new Date(y, mesIdx + 1, 0).getDate();
           for (var d = 1; d <= numDias; d++) {
             (function (diaNum) {
@@ -1629,26 +1211,18 @@
               var cell = document.createElement('div');
               cell.className = 'mini-day' + (key === hoyStr ? ' today' : '');
               cell.textContent = diaNum;
-
               if (lista.length > 0) {
                 var primerTurno = state.turnos.find(function (t) { return t.code === lista[0].code; });
-                if (primerTurno) {
-                  cell.classList.add('has-shift');
-                  cell.style.background = primerTurno.color;
-                }
+                if (primerTurno) { cell.classList.add('has-shift'); cell.style.background = primerTurno.color; }
                 cell.title = lista.map(function (it) {
                   var tx = state.turnos.find(function (x) { return x.code === it.code; });
                   return (tx ? tx.code + ' · ' + tx.name : it.code);
                 }).join(' | ');
               }
-
-              cell.addEventListener('click', function () {
-                tmAbrirModalDia(key);
-              });
+              cell.addEventListener('click', function () { tmAbrirModalDia(key); });
               grid.appendChild(cell);
             })(d);
           }
-
           card.appendChild(grid);
           cont.appendChild(card);
         })(m);
@@ -1664,63 +1238,37 @@
       var cfg = tmGetConfigMes(mk);
       var hMes = tmCalcularHorasMes(mk);
       var dif = tmRound2(cfg.objetivoMes - hMes.horasEmpresa);
-
       tmGuardarHistoricoMes(mk);
-
       document.getElementById('resumen-mes-nombre').textContent = nombreMes;
       document.getElementById('resumen-objetivo-mes').textContent = cfg.objetivoMes + ' h';
       document.getElementById('resumen-anio-nombre').textContent = String(y);
       document.getElementById('resumen-horas-empresa').textContent = hMes.horasEmpresa + ' h';
       document.getElementById('resumen-horas-compradas').textContent = hMes.horasCompradas + ' h';
-
       var difFila = document.getElementById('resumen-dif-fila');
       var difVal = document.getElementById('resumen-diferencia-mes');
       difFila.classList.remove('dif-pos', 'dif-neg');
-      if (dif < 0) {
-        difFila.classList.add('dif-neg');
-        difVal.textContent = dif + ' h';
-      } else {
-        difFila.classList.add('dif-pos');
-        difVal.textContent = (dif > 0 ? '+' : '') + dif + ' h';
-      }
-
-      var horasAnioEmpresa = 0;
-      var horasAnioCompradas = 0;
+      if (dif < 0) { difFila.classList.add('dif-neg'); difVal.textContent = dif + ' h'; }
+      else { difFila.classList.add('dif-pos'); difVal.textContent = (dif > 0 ? '+' : '') + dif + ' h'; }
+      var horasAnioEmpresa = 0, horasAnioCompradas = 0;
       Object.keys(state.asignaciones).forEach(function (fecha) {
-        if (fecha.indexOf(prefixAnio) !== 0) {
-          return;
-        }
+        if (fecha.indexOf(prefixAnio) !== 0) return;
         var lista = state.asignaciones[fecha];
-        if (!Array.isArray(lista)) {
-          return;
-        }
+        if (!Array.isArray(lista)) return;
         lista.forEach(function (item) {
-          var t = state.turnos.find(function (x) {
-            return x.code === item.code;
-          });
+          var t = state.turnos.find(function (x) { return x.code === item.code; });
           var h = t ? (Number(t.hours) || 0) : 0;
-          if (item.origen === 'comprado') {
-            horasAnioCompradas += h;
-          } else {
-            horasAnioEmpresa += h;
-          }
+          if (item.origen === 'comprado') horasAnioCompradas += h;
+          else horasAnioEmpresa += h;
         });
       });
-
       document.getElementById('resumen-anio-empresa').textContent = tmRound2(horasAnioEmpresa) + ' h';
       document.getElementById('resumen-anio-compradas').textContent = tmRound2(horasAnioCompradas) + ' h';
     }
 
     function tmRenderCalendario() {
-      if (vistaCalendario === 'anio') {
-        tmRenderCalendarioAnual();
-        return;
-      }
-
-      var y = vistaFecha.getFullYear();
-      var m = vistaFecha.getMonth();
+      if (vistaCalendario === 'anio') { tmRenderCalendarioAnual(); return; }
+      var y = vistaFecha.getFullYear(), m = vistaFecha.getMonth();
       document.getElementById('mes-titulo').textContent = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-
       var grid = document.getElementById('cal-grid');
       grid.innerHTML = '';
       ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].forEach(function (d) {
@@ -1729,36 +1277,25 @@
         el.textContent = d;
         grid.appendChild(el);
       });
-
-      var primerDia = new Date(y, m, 1);
-      var offset = primerDia.getDay() - 1;
-      if (offset < 0) {
-        offset = 6;
-      }
+      var offset = new Date(y, m, 1).getDay() - 1;
+      if (offset < 0) offset = 6;
       for (var i = 0; i < offset; i++) {
         var empty = document.createElement('div');
         empty.className = 'cal-day empty';
         grid.appendChild(empty);
       }
-
       var hoyStr = tmFmtFecha(new Date());
       var numDias = new Date(y, m + 1, 0).getDate();
       for (var d = 1; d <= numDias; d++) {
         (function (diaNum) {
-          var fechaObj = new Date(y, m, diaNum);
-          var key = tmFmtFecha(fechaObj);
+          var key = tmFmtFecha(new Date(y, m, diaNum));
           var lista = state.asignaciones[key] || [];
           var cell = document.createElement('div');
           cell.className = 'cal-day' + (key === hoyStr ? ' today' : '');
           cell.innerHTML = '<div class="day-num"><span>' + diaNum + '</span></div>';
-
           lista.forEach(function (item) {
-            var turno = state.turnos.find(function (t) {
-              return t.code === item.code;
-            });
-            if (!turno) {
-              return;
-            }
+            var turno = state.turnos.find(function (t) { return t.code === item.code; });
+            if (!turno) return;
             var badge = document.createElement('div');
             badge.className = 'day-badge';
             badge.style.background = turno.color;
@@ -1774,10 +1311,7 @@
             }
             cell.appendChild(badge);
           });
-
-          cell.addEventListener('click', function () {
-            tmAbrirModalDia(key);
-          });
+          cell.addEventListener('click', function () { tmAbrirModalDia(key); });
           grid.appendChild(cell);
         })(d);
       }
@@ -1802,7 +1336,6 @@
       diaEditando = key;
       document.getElementById('modal-dia-titulo').textContent = 'Turnos del ' + key;
       document.getElementById('md-error').style.display = 'none';
-
       var sel = document.getElementById('md-turno');
       sel.innerHTML = '';
       state.turnos.forEach(function (t) {
@@ -1811,22 +1344,17 @@
         opt.textContent = t.code + ' · ' + t.name + ' (' + t.start + '-' + t.end + ', ' + t.hours + ' h)';
         sel.appendChild(opt);
       });
-
       document.getElementById('md-origen').value = 'empresa';
       document.getElementById('md-servicio').value = (state.centro && state.centro.servicio) ? state.centro.servicio : '';
       tmCancelarEdicionTurno();
-
       tmRenderListaTurnosDia();
       document.getElementById('modal-dia').style.display = 'flex';
     }
 
     function tmEditarTurnoDelDia(id) {
       var lista = state.asignaciones[diaEditando] || [];
-      var item = lista.find(function (i) {
-        return String(i.id) === String(id);
-      });
+      var item = lista.find(function (i) { return String(i.id) === String(id); });
       if (!item) return;
-
       itemEditandoId = item.id;
       document.getElementById('md-turno').value = item.code;
       document.getElementById('md-origen').value = item.origen || 'empresa';
@@ -1836,7 +1364,6 @@
       document.getElementById('md-festivo').checked = !!item.festivo;
       document.getElementById('md-festivo-especial').checked = !!item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando);
       document.getElementById('md-explicacion').value = item.explicacion || '';
-
       document.getElementById('btn-guardar-turno-dia').textContent = 'Guardar cambios del turno';
       document.getElementById('btn-cancelar-edicion').style.display = 'block';
       document.getElementById('md-error').style.display = 'none';
@@ -1846,25 +1373,19 @@
       var cont = document.getElementById('dia-turnos-lista');
       var lista = state.asignaciones[diaEditando] || [];
       var totalHoras = 0;
-
       if (!lista.length) {
         cont.innerHTML = '<div style="font-size:13px; color:var(--muted);">No hay turnos asignados este día.</div>';
         document.getElementById('modal-dia-horas').textContent = 'Total: 0 h';
         return;
       }
-
       cont.innerHTML = '';
       lista.forEach(function (item) {
-        var t = state.turnos.find(function (x) {
-          return x.code === item.code;
-        });
+        var t = state.turnos.find(function (x) { return x.code === item.code; });
         var h = t ? (Number(t.hours) || 0) : 0;
         totalHoras += h;
-
         var div = document.createElement('div');
         div.className = 'dia-item';
         div.style.borderLeftColor = t ? t.color : '#64748b';
-
         var head = document.createElement('div');
         head.className = 'dia-item-head';
         var title = document.createElement('strong');
@@ -1876,64 +1397,32 @@
         head.appendChild(title);
         head.appendChild(pill);
         div.appendChild(head);
-
         var meta = document.createElement('div');
         meta.className = 'dia-item-meta';
-        if (item.servicio) {
-          var s = document.createElement('div');
-          s.textContent = 'Servicio: ' + item.servicio;
-          meta.appendChild(s);
-        }
+        if (item.servicio) { var s = document.createElement('div'); s.textContent = 'Servicio: ' + item.servicio; meta.appendChild(s); }
         if (item.persona) {
-          var lblBalance = '';
-          if (item.tipoCambio === 'me_debe') lblBalance = ' (Me lo debe)';
-          else if (item.tipoCambio === 'le_debo') lblBalance = ' (Se lo debo)';
-          else if (item.tipoCambio === 'pagado') lblBalance = ' (Pagado)';
+          var lblBalance = item.tipoCambio === 'me_debe' ? ' (Me lo debe)' : (item.tipoCambio === 'le_debo' ? ' (Se lo debo)' : (item.tipoCambio === 'pagado' ? ' (Pagado)' : ''));
           var p = document.createElement('div');
           p.textContent = 'Por: ' + item.persona + lblBalance;
           meta.appendChild(p);
         }
-        if (item.explicacion) {
-          var ex = document.createElement('div');
-          ex.textContent = 'Nota: ' + item.explicacion;
-          meta.appendChild(ex);
-        }
+        if (item.explicacion) { var ex = document.createElement('div'); ex.textContent = 'Nota: ' + item.explicacion; meta.appendChild(ex); }
         div.appendChild(meta);
-
         var actions = document.createElement('div');
         actions.className = 'dia-item-actions';
-
         var btnEdit = document.createElement('button');
-        btnEdit.type = 'button';
-        btnEdit.className = 'btn btn-outline btn-sm';
-        btnEdit.textContent = '✏️ Editar';
-        btnEdit.addEventListener('click', function () {
-          tmEditarTurnoDelDia(item.id);
-        });
-
+        btnEdit.type = 'button'; btnEdit.className = 'btn btn-outline btn-sm'; btnEdit.textContent = '✏️ Editar';
+        btnEdit.addEventListener('click', function () { tmEditarTurnoDelDia(item.id); });
         var btnCal = document.createElement('button');
-        btnCal.type = 'button';
-        btnCal.className = 'btn btn-outline btn-sm';
-        btnCal.textContent = '📅 Google Calendar';
-        btnCal.addEventListener('click', function () {
-          tmEnviarItemAGoogle(item.id);
-        });
-
+        btnCal.type = 'button'; btnCal.className = 'btn btn-outline btn-sm'; btnCal.textContent = '📅 Google Calendar';
+        btnCal.addEventListener('click', function () { tmEnviarItemAGoogle(item.id); });
         var btnDel = document.createElement('button');
-        btnDel.type = 'button';
-        btnDel.className = 'btn btn-danger btn-sm';
-        btnDel.textContent = '🗑️ Quitar';
-        btnDel.addEventListener('click', function () {
-          tmEliminarTurnoDelDia(item.id);
-        });
-
-        actions.appendChild(btnEdit);
-        actions.appendChild(btnCal);
-        actions.appendChild(btnDel);
+        btnDel.type = 'button'; btnDel.className = 'btn btn-danger btn-sm'; btnDel.textContent = '🗑️ Quitar';
+        btnDel.addEventListener('click', function () { tmEliminarTurnoDelDia(item.id); });
+        actions.appendChild(btnEdit); actions.appendChild(btnCal); actions.appendChild(btnDel);
         div.appendChild(actions);
         cont.appendChild(div);
       });
-
       document.getElementById('modal-dia-horas').textContent = 'Total: ' + tmRound2(totalHoras) + ' h';
     }
 
@@ -1941,31 +1430,20 @@
       var errBox = document.getElementById('md-error');
       errBox.style.display = 'none';
       var code = document.getElementById('md-turno').value;
-      var turnoNuevo = state.turnos.find(function (t) {
-        return t.code === code;
-      });
-      if (!turnoNuevo) {
-        return;
-      }
-
+      var turnoNuevo = state.turnos.find(function (t) { return t.code === code; });
+      if (!turnoNuevo) return;
       var listaActual = state.asignaciones[diaEditando] || [];
       var horasActuales = listaActual.reduce(function (acc, item) {
-        if (itemEditandoId && String(item.id) === String(itemEditandoId)) {
-          return acc;
-        }
-        var t = state.turnos.find(function (x) {
-          return x.code === item.code;
-        });
+        if (itemEditandoId && String(item.id) === String(itemEditandoId)) return acc;
+        var t = state.turnos.find(function (x) { return x.code === item.code; });
         return acc + (t ? (Number(t.hours) || 0) : 0);
       }, 0);
-
       var horasTotales = horasActuales + (Number(turnoNuevo.hours) || 0);
       if (horasTotales >= 24 && !tmEsGuardia(turnoNuevo)) {
         errBox.textContent = 'No se puede guardar: sumarías ' + horasTotales + ' h en este día (el límite es menos de 24 h, excepto para el turno de Guardia).';
         errBox.style.display = 'block';
         return;
       }
-
       var datosTurno = {
         id: itemEditandoId ? itemEditandoId : String(Date.now() + Math.floor(Math.random() * 1000)),
         code: code,
@@ -1977,24 +1455,14 @@
         festivoEspecial: document.getElementById('md-festivo-especial').checked,
         explicacion: document.getElementById('md-explicacion').value.trim()
       };
-
-      if (!state.asignaciones[diaEditando]) {
-        state.asignaciones[diaEditando] = [];
-      }
-
+      if (!state.asignaciones[diaEditando]) state.asignaciones[diaEditando] = [];
       if (itemEditandoId) {
-        var idx = state.asignaciones[diaEditando].findIndex(function (i) {
-          return String(i.id) === String(itemEditandoId);
-        });
-        if (idx >= 0) {
-          state.asignaciones[diaEditando][idx] = datosTurno;
-        } else {
-          state.asignaciones[diaEditando].push(datosTurno);
-        }
+        var idx = state.asignaciones[diaEditando].findIndex(function (i) { return String(i.id) === String(itemEditandoId); });
+        if (idx >= 0) state.asignaciones[diaEditando][idx] = datosTurno;
+        else state.asignaciones[diaEditando].push(datosTurno);
       } else {
         state.asignaciones[diaEditando].push(datosTurno);
       }
-
       tmGuardarEstado();
       tmCancelarEdicionTurno();
       tmRenderListaTurnosDia();
@@ -2003,15 +1471,9 @@
 
     function tmEliminarTurnoDelDia(id) {
       var lista = state.asignaciones[diaEditando] || [];
-      state.asignaciones[diaEditando] = lista.filter(function (i) {
-        return String(i.id) !== String(id);
-      });
-      if (!state.asignaciones[diaEditando].length) {
-        delete state.asignaciones[diaEditando];
-      }
-      if (itemEditandoId && String(itemEditandoId) === String(id)) {
-        tmCancelarEdicionTurno();
-      }
+      state.asignaciones[diaEditando] = lista.filter(function (i) { return String(i.id) !== String(id); });
+      if (!state.asignaciones[diaEditando].length) delete state.asignaciones[diaEditando];
+      if (itemEditandoId && String(itemEditandoId) === String(id)) tmCancelarEdicionTurno();
       tmGuardarEstado();
       tmRenderListaTurnosDia();
       tmRenderCalendario();
@@ -2019,20 +1481,12 @@
 
     function tmEnviarItemAGoogle(id) {
       var lista = state.asignaciones[diaEditando] || [];
-      var item = lista.find(function (i) {
-        return String(i.id) === String(id);
-      });
-      if (!item) {
-        return;
-      }
-      var turno = state.turnos.find(function (t) {
-        return t.code === item.code;
-      });
+      var item = lista.find(function (i) { return String(i.id) === String(id); });
+      if (!item) return;
+      var turno = state.turnos.find(function (t) { return t.code === item.code; });
       var centroNombre = (state.centro && state.centro.nombre) ? ' (' + state.centro.nombre + ')' : '';
       var serv = item.servicio ? ' - ' + item.servicio : '';
-      document.getElementById('tm-cal-titulo').value = turno
-        ? (turno.name + serv + centroNombre)
-        : ('Turno' + centroNombre);
+      document.getElementById('tm-cal-titulo').value = turno ? (turno.name + serv + centroNombre) : ('Turno' + centroNombre);
       document.getElementById('tm-cal-fecha').value = diaEditando;
       document.getElementById('tm-cal-inicio').value = turno ? turno.start : '08:00';
       document.getElementById('tm-cal-fin').value = turno ? turno.end : '15:00';
@@ -2049,25 +1503,11 @@
       var start = document.getElementById('t-start').value;
       var end = document.getElementById('t-end').value;
       var hours = parseFloat(document.getElementById('t-hours').value) || 0;
-      if (!code || !name) {
-        return alert('Introduce un código y un nombre.');
-      }
-      var idx = state.turnos.findIndex(function (t) {
-        return t.code === code;
-      });
-      var nuevo = {
-        code: code,
-        name: name,
-        color: color,
-        start: start,
-        end: end,
-        hours: hours
-      };
-      if (idx >= 0) {
-        state.turnos[idx] = nuevo;
-      } else {
-        state.turnos.push(nuevo);
-      }
+      if (!code || !name) return alert('Introduce un código y un nombre.');
+      var idx = state.turnos.findIndex(function (t) { return t.code === code; });
+      var nuevo = { code: code, name: name, color: color, start: start, end: end, hours: hours };
+      if (idx >= 0) state.turnos[idx] = nuevo;
+      else state.turnos.push(nuevo);
       tmGuardarEstado();
       tmRenderTurnosTabla();
       tmRenderCalendario();
@@ -2076,12 +1516,8 @@
     }
 
     function tmEliminarTurnoTipo(code) {
-      if (!confirm('¿Eliminar el turno ' + code + '?')) {
-        return;
-      }
-      state.turnos = state.turnos.filter(function (t) {
-        return t.code !== code;
-      });
+      if (!confirm('¿Eliminar el turno ' + code + '?')) return;
+      state.turnos = state.turnos.filter(function (t) { return t.code !== code; });
       tmGuardarEstado();
       tmRenderTurnosTabla();
       tmRenderCalendario();
@@ -2092,44 +1528,26 @@
       tb.innerHTML = '';
       state.turnos.forEach(function (t) {
         var tr = document.createElement('tr');
-        var td1 = document.createElement('td');
-        td1.innerHTML = '<span class="shift-chip" style="background:' + t.color + ';">' + t.code + '</span>';
-        var td2 = document.createElement('td');
-        td2.textContent = t.name;
-        var td3 = document.createElement('td');
-        td3.textContent = t.start + ' - ' + t.end;
-        var td4 = document.createElement('td');
-        td4.textContent = t.hours + ' h';
+        tr.innerHTML =
+          '<td><span class="shift-chip" style="background:' + t.color + ';">' + t.code + '</span></td>' +
+          '<td>' + t.name + '</td>' +
+          '<td>' + t.start + ' - ' + t.end + '</td>' +
+          '<td>' + t.hours + ' h</td>';
         var td5 = document.createElement('td');
         var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn btn-danger btn-sm';
-        btn.textContent = 'Borrar';
-        btn.addEventListener('click', function () {
-          tmEliminarTurnoTipo(t.code);
-        });
+        btn.type = 'button'; btn.className = 'btn btn-danger btn-sm'; btn.textContent = 'Borrar';
+        btn.addEventListener('click', function () { tmEliminarTurnoTipo(t.code); });
         td5.appendChild(btn);
-        tr.appendChild(td1);
-        tr.appendChild(td2);
-        tr.appendChild(td3);
-        tr.appendChild(td4);
         tr.appendChild(td5);
         tb.appendChild(tr);
       });
     }
 
     function tmAplicarRueda() {
-      var seq = document.getElementById('r-seq').value
-        .split(',')
-        .map(function (s) {
-          return s.trim().toUpperCase();
-        })
-        .filter(Boolean);
+      var seq = document.getElementById('r-seq').value.split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
       var startVal = document.getElementById('r-start').value;
       var days = parseInt(document.getElementById('r-days').value, 10) || 0;
-      if (!seq.length || !startVal || days < 1) {
-        return alert('Revisa la secuencia, la fecha de inicio y el número de días.');
-      }
+      if (!seq.length || !startVal || days < 1) return alert('Revisa la secuencia, la fecha de inicio y el número de días.');
       var d = new Date(startVal + 'T00:00:00');
       for (var i = 0; i < days; i++) {
         var key = tmFmtFecha(d);
@@ -2153,72 +1571,31 @@
     }
 
     function tmRenderEstadisticas() {
-      var mk = tmMesKey(vistaFecha);
-      var prefix = mk + '-';
+      var mk = tmMesKey(vistaFecha), prefix = mk + '-';
       document.getElementById('stats-mes-label').textContent = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-      var conteo = {};
-      var horasEmpresa = 0;
-      var horasCompradas = 0;
-
-      var noches = 0;
-      var sabados = 0;
-      var domingos = 0;
-      var festivos = 0;
-      var festivosEspeciales = 0;
-
+      var conteo = {}, horasEmpresa = 0, horasCompradas = 0;
+      var noches = 0, sabados = 0, domingos = 0, festivos = 0, festivosEspeciales = 0;
       Object.keys(state.asignaciones).forEach(function (fecha) {
         var lista = state.asignaciones[fecha];
-        if (fecha.indexOf(prefix) !== 0 || !Array.isArray(lista)) {
-          return;
-        }
-        var dObj = new Date(fecha + 'T00:00:00');
-        var diaSem = dObj.getDay(); // 0 = Dom, 6 = Sáb
+        if (fecha.indexOf(prefix) !== 0 || !Array.isArray(lista)) return;
+        var diaSem = new Date(fecha + 'T00:00:00').getDay();
         lista.forEach(function (item) {
           conteo[item.code] = (conteo[item.code] || 0) + 1;
-          var t = state.turnos.find(function (x) {
-            return x.code === item.code;
-          });
+          var t = state.turnos.find(function (x) { return x.code === item.code; });
           var h = t ? (Number(t.hours) || 0) : 0;
-          if (item.origen === 'comprado') {
-            horasCompradas += h;
-          } else {
-            horasEmpresa += h;
-          }
-          if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) {
-            noches++;
-          }
-          if (diaSem === 6) {
-            sabados++;
-          }
-          if (diaSem === 0) {
-            domingos++;
-          }
-          if (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) {
-            festivosEspeciales++;
-          } else if (item.festivo) {
-            festivos++;
-          }
+          if (item.origen === 'comprado') horasCompradas += h;
+          else horasEmpresa += h;
+          if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) noches++;
+          if (diaSem === 6) sabados++;
+          if (diaSem === 0) domingos++;
+          if (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) festivosEspeciales++;
+          else if (item.festivo) festivos++;
         });
       });
-
-      var cards = document.getElementById('stats-cards');
-      cards.innerHTML =
-        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'empresa\')">' +
-          '<div class="value">' + tmRound2(horasEmpresa) + ' h</div>' +
-          '<div class="label">Horas empresa</div>' +
-          '<div class="hint">Ver días y turnos</div>' +
-        '</div>' +
-        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'comprado\')">' +
-          '<div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + ' h</div>' +
-          '<div class="label">Horas compradas</div>' +
-          '<div class="hint">Ver días y turnos</div>' +
-        '</div>' +
-        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'todos\')">' +
-          '<div class="value" style="color:#0f172a;">' + tmRound2(horasEmpresa + horasCompradas) + ' h</div>' +
-          '<div class="label">Total del mes</div>' +
-          '<div class="hint">Ver días y turnos</div>' +
-        '</div>';
-
+      document.getElementById('stats-cards').innerHTML =
+        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'empresa\')"><div class="value">' + tmRound2(horasEmpresa) + ' h</div><div class="label">Horas empresa</div><div class="hint">Ver días y turnos</div></div>' +
+        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'comprado\')"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + ' h</div><div class="label">Horas compradas</div><div class="hint">Ver días y turnos</div></div>' +
+        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'todos\')"><div class="value" style="color:#0f172a;">' + tmRound2(horasEmpresa + horasCompradas) + ' h</div><div class="label">Total del mes</div><div class="hint">Ver días y turnos</div></div>';
       var extrasEl = document.getElementById('stats-extras');
       if (extrasEl) {
         extrasEl.innerHTML =
@@ -2228,43 +1605,30 @@
           '<div class="stat-card"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Festivos</div></div>' +
           '<div class="stat-card"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Fest. Especiales</div></div>';
       }
-
       var tb = document.getElementById('stats-tbody');
       tb.innerHTML = '';
       state.turnos.forEach(function (t) {
         var n = conteo[t.code] || 0;
-        if (!n) {
-          return;
-        }
+        if (!n) return;
         var tr = document.createElement('tr');
         tr.innerHTML = '<td>' + t.code + ' · ' + t.name + '</td><td>' + n + '</td><td>' + tmRound2(n * t.hours) + ' h</td>';
         tb.appendChild(tr);
       });
-
       var saldo = {};
       Object.keys(state.asignaciones).forEach(function (fecha) {
         var lista = state.asignaciones[fecha];
         if (!Array.isArray(lista)) return;
         lista.forEach(function (item) {
           var nombre = (item.persona || '').trim();
-          if (!nombre) return;
-          if (item.tipoCambio !== 'me_debe' && item.tipoCambio !== 'le_debo') return;
+          if (!nombre || (item.tipoCambio !== 'me_debe' && item.tipoCambio !== 'le_debo')) return;
           var key = nombre.toLowerCase();
-          if (!saldo[key]) {
-            saldo[key] = { nombre: nombre, turnos: 0, horas: 0 };
-          }
+          if (!saldo[key]) saldo[key] = { nombre: nombre, turnos: 0, horas: 0 };
           var t = state.turnos.find(function (x) { return x.code === item.code; });
           var h = t ? (Number(t.hours) || 0) : 0;
-          if (item.tipoCambio === 'me_debe') {
-            saldo[key].turnos += 1;
-            saldo[key].horas += h;
-          } else {
-            saldo[key].turnos -= 1;
-            saldo[key].horas -= h;
-          }
+          if (item.tipoCambio === 'me_debe') { saldo[key].turnos += 1; saldo[key].horas += h; }
+          else { saldo[key].turnos -= 1; saldo[key].horas -= h; }
         });
       });
-
       var saldoTb = document.getElementById('saldo-companeros-tbody');
       if (saldoTb) {
         saldoTb.innerHTML = '';
@@ -2275,14 +1639,10 @@
           compKeys.forEach(function (k) {
             var r = saldo[k];
             var cls = r.turnos < 0 ? 'badge-neg' : 'badge-pos';
-            var signoT = r.turnos > 0 ? '+' : '';
-            var signoH = r.horas > 0 ? '+' : '';
+            var signoT = r.turnos > 0 ? '+' : '', signoH = r.horas > 0 ? '+' : '';
             var estado = r.turnos > 0 ? ' (te debe)' : (r.turnos < 0 ? ' (le debes)' : ' (en paz)');
             var tr = document.createElement('tr');
-            tr.innerHTML =
-              '<td><strong>' + r.nombre + '</strong></td>' +
-              '<td class="' + cls + '">' + signoT + r.turnos + estado + '</td>' +
-              '<td class="' + cls + '">' + signoH + tmRound2(r.horas) + ' h</td>';
+            tr.innerHTML = '<td><strong>' + r.nombre + '</strong></td><td class="' + cls + '">' + signoT + r.turnos + estado + '</td><td class="' + cls + '">' + signoH + tmRound2(r.horas) + ' h</td>';
             saldoTb.appendChild(tr);
           });
         }
@@ -2290,67 +1650,37 @@
     }
 
     function tmAbrirDesgloseMes(filtro) {
-      var mk = tmMesKey(vistaFecha);
-      var prefix = mk + '-';
+      var mk = tmMesKey(vistaFecha), prefix = mk + '-';
       var nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-      var titulos = {
-        empresa: 'Desglose Horas Empresa — ' + nombreMes,
-        comprado: 'Desglose Horas Compradas — ' + nombreMes,
-        todos: 'Desglose Total del Mes — ' + nombreMes
-      };
+      var titulos = { empresa: 'Desglose Horas Empresa — ' + nombreMes, comprado: 'Desglose Horas Compradas — ' + nombreMes, todos: 'Desglose Total del Mes — ' + nombreMes };
       document.getElementById('desglose-titulo').textContent = titulos[filtro] || titulos.todos;
       var tbody = document.getElementById('desglose-tbody');
       tbody.innerHTML = '';
-
-      var fechasOrdenadas = Object.keys(state.asignaciones)
-        .filter(function (f) {
-          return f.indexOf(prefix) === 0;
-        })
-        .sort();
-
       var hayFilas = false;
-      fechasOrdenadas.forEach(function (fecha) {
+      Object.keys(state.asignaciones).filter(function (f) { return f.indexOf(prefix) === 0; }).sort().forEach(function (fecha) {
         var lista = state.asignaciones[fecha];
-        if (!Array.isArray(lista)) {
-          return;
-        }
+        if (!Array.isArray(lista)) return;
         lista.forEach(function (item) {
-          if (filtro === 'empresa' && item.origen === 'comprado') {
-            return;
-          }
-          if (filtro === 'comprado' && item.origen !== 'comprado') {
-            return;
-          }
-          var t = state.turnos.find(function (x) {
-            return x.code === item.code;
-          });
+          if (filtro === 'empresa' && item.origen === 'comprado') return;
+          if (filtro === 'comprado' && item.origen !== 'comprado') return;
+          var t = state.turnos.find(function (x) { return x.code === item.code; });
           var h = t ? (Number(t.hours) || 0) : 0;
-          var tr = document.createElement('tr');
           var badgeFest = (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) ? ' ⭐' : (item.festivo ? ' 🚩' : '');
           var detalle = [item.servicio, item.persona ? 'Por: ' + item.persona : ''].filter(Boolean).join(' · ') || '—';
-          tr.innerHTML =
-            '<td>' + fecha + '</td>' +
-            '<td>' + (t ? t.code + ' · ' + t.name : item.code) + badgeFest + '</td>' +
-            '<td>' + (item.origen === 'comprado' ? 'Comprado' : 'Empresa') + '</td>' +
-            '<td>' + detalle + '</td>' +
-            '<td>' + h + ' h</td>';
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<td>' + fecha + '</td><td>' + (t ? t.code + ' · ' + t.name : item.code) + badgeFest + '</td><td>' + (item.origen === 'comprado' ? 'Comprado' : 'Empresa') + '</td><td>' + detalle + '</td><td>' + h + ' h</td>';
           tbody.appendChild(tr);
           hayFilas = true;
         });
       });
-
-      if (!hayFilas) {
-        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted); text-align:center;">No hay turnos registrados para este filtro.</td></tr>';
-      }
+      if (!hayFilas) tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted); text-align:center;">No hay turnos registrados para este filtro.</td></tr>';
       document.getElementById('stats-desglose').classList.add('open');
     }
 
     function tmImprimirDesglose() {
       document.body.classList.add('printing-desglose');
       window.print();
-      setTimeout(function () {
-        document.body.classList.remove('printing-desglose');
-      }, 300);
+      setTimeout(function () { document.body.classList.remove('printing-desglose'); }, 300);
     }
 
     function tmCalcularAcumuladoRango(silencioso) {
@@ -2362,57 +1692,35 @@
       var tb = document.getElementById('rango-tbody');
       errBox.style.display = 'none';
       if (!inicio || !fin) {
-        if (!silencioso) {
-          errBox.textContent = 'Por favor, selecciona tanto la fecha de inicio como la fecha final.';
-          errBox.style.display = 'block';
-        }
+        if (!silencioso) { errBox.textContent = 'Por favor, selecciona tanto la fecha de inicio como la fecha final.'; errBox.style.display = 'block'; }
         return;
       }
       if (inicio > fin) {
-        if (!silencioso) {
-          errBox.textContent = 'La fecha de inicio no puede ser posterior a la fecha final.';
-          errBox.style.display = 'block';
-        }
+        if (!silencioso) { errBox.textContent = 'La fecha de inicio no puede ser posterior a la fecha final.'; errBox.style.display = 'block'; }
         return;
       }
-
-      var conteo = {};
-      var horasEmpresa = 0;
-      var horasCompradas = 0;
+      var conteo = {}, horasEmpresa = 0, horasCompradas = 0;
       Object.keys(state.asignaciones).forEach(function (fecha) {
-        if (fecha < inicio || fecha > fin) {
-          return;
-        }
+        if (fecha < inicio || fecha > fin) return;
         var lista = state.asignaciones[fecha];
-        if (!Array.isArray(lista)) {
-          return;
-        }
+        if (!Array.isArray(lista)) return;
         lista.forEach(function (item) {
           conteo[item.code] = (conteo[item.code] || 0) + 1;
-          var t = state.turnos.find(function (x) {
-            return x.code === item.code;
-          });
+          var t = state.turnos.find(function (x) { return x.code === item.code; });
           var h = t ? (Number(t.hours) || 0) : 0;
-          if (item.origen === 'comprado') {
-            horasCompradas += h;
-          } else {
-            horasEmpresa += h;
-          }
+          if (item.origen === 'comprado') horasCompradas += h;
+          else horasEmpresa += h;
         });
       });
-
       cards.innerHTML =
         '<div class="stat-card"><div class="value">' + tmRound2(horasEmpresa) + ' h</div><div class="label">Horas empresa</div></div>' +
         '<div class="stat-card"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + ' h</div><div class="label">Horas compradas</div></div>' +
         '<div class="stat-card"><div class="value" style="color:#0f172a;">' + tmRound2(horasEmpresa + horasCompradas) + ' h</div><div class="label">Total periodo</div></div>';
-
       tb.innerHTML = '';
       var hayFilas = false;
       state.turnos.forEach(function (t) {
         var n = conteo[t.code] || 0;
-        if (!n) {
-          return;
-        }
+        if (!n) return;
         hayFilas = true;
         var tr = document.createElement('tr');
         tr.innerHTML = '<td>' + t.code + ' · ' + t.name + '</td><td>' + n + '</td><td>' + tmRound2(n * t.hours) + ' h</td>';
@@ -2427,12 +1735,8 @@
       var tb = document.getElementById('hist-tbody');
       tb.innerHTML = '';
       var keys = Object.keys(state.historico || {}).sort().reverse().filter(function (k) {
-        if (desde && k < desde) {
-          return false;
-        }
-        if (hasta && k > hasta) {
-          return false;
-        }
+        if (desde && k < desde) return false;
+        if (hasta && k > hasta) return false;
         return true;
       });
       if (!keys.length) {
@@ -2444,49 +1748,50 @@
         var cls = r.diferencia < 0 ? 'badge-neg' : 'badge-pos';
         var signo = r.diferencia > 0 ? '+' : '';
         var tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td><strong>' + r.mes + '</strong></td>' +
-          '<td>' + r.porcentaje + ' %</td>' +
-          '<td>' + r.objetivoMes + ' h</td>' +
-          '<td>' + r.horasEmpresa + ' h</td>' +
-          '<td>' + r.horasCompradas + ' h</td>' +
-          '<td class="' + cls + '">' + signo + r.diferencia + ' h</td>';
+        tr.innerHTML = '<td><strong>' + r.mes + '</strong></td><td>' + r.porcentaje + ' %</td><td>' + r.objetivoMes + ' h</td><td>' + r.horasEmpresa + ' h</td><td>' + r.horasCompradas + ' h</td><td class="' + cls + '">' + signo + r.diferencia + ' h</td>';
         tb.appendChild(tr);
       });
     }
 
-    function tmExportarJSON() {
-      var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    async function tmExportarJSON() {
+      var jsonStr = JSON.stringify(state, null, 2);
+      var nombreArchivo = 'saniturn-backup-' + tmFmtFecha(new Date()) + '.json';
+      if (window.showSaveFilePicker) {
+        try {
+          var handle = await window.showSaveFilePicker({
+            suggestedName: nombreArchivo,
+            types: [{ description: 'Copia de seguridad JSON de SaniTurn', accept: { 'application/json': ['.json'] } }]
+          });
+          var writable = await handle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          alert('Copia de seguridad guardada correctamente en la ubicación elegida.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      var blob = new Blob([jsonStr], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'saniturn-backup-' + tmFmtFecha(new Date()) + '.json';
+      a.download = nombreArchivo;
       a.click();
       URL.revokeObjectURL(a.href);
     }
 
     function tmImportarJSON(e) {
       var file = e.target.files[0];
-      if (!file) {
-        return;
-      }
+      if (!file) return;
       var reader = new FileReader();
       reader.onload = function (ev) {
         try {
           var parsed = JSON.parse(ev.target.result);
           if (parsed && parsed.turnos && parsed.asignaciones) {
             state = parsed;
-            if (!state.config) {
-              state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
-            }
-            if (typeof state.config.usuario !== 'string') {
-              state.config.usuario = '';
-            }
-            if (!state.config.porMes) {
-              state.config.porMes = {};
-            }
-            if (!state.historico) {
-              state.historico = {};
-            }
+            if (!state.config) state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
+            if (typeof state.config.usuario !== 'string') state.config.usuario = '';
+            if (!state.config.porMes) state.config.porMes = {};
+            if (!state.historico) state.historico = {};
             tmGuardarEstado();
             tmRenderCentro();
             tmRenderCalendario();
@@ -2506,38 +1811,21 @@
 
     function tmCambiarModoGcal() {
       var modo = document.getElementById('tm-cal-modo').value;
-      var boxRango = document.getElementById('tm-cal-box-rango');
-      var boxUnico = document.getElementById('tm-cal-box-unico');
-      var btnOpen = document.getElementById('btn-gcal-open');
-      if (modo === 'rango') {
-        boxRango.style.display = 'block';
-        boxUnico.style.display = 'none';
-        btnOpen.style.display = 'none';
-      } else {
-        boxRango.style.display = 'none';
-        boxUnico.style.display = 'block';
-        btnOpen.style.display = 'block';
-      }
+      document.getElementById('tm-cal-box-rango').style.display = modo === 'rango' ? 'block' : 'none';
+      document.getElementById('tm-cal-box-unico').style.display = modo === 'rango' ? 'none' : 'block';
+      document.getElementById('btn-gcal-open').style.display = modo === 'rango' ? 'none' : 'block';
     }
 
     function tmAbrirModalGcal() {
       var hoy = new Date();
       var primerDiaMes = new Date(vistaFecha.getFullYear(), vistaFecha.getMonth(), 1);
       var ultimoDiaMes = new Date(vistaFecha.getFullYear(), vistaFecha.getMonth() + 1, 0);
-
       var fechaInput = document.getElementById('tm-cal-fecha');
-      if (!fechaInput.value) {
-        fechaInput.value = tmFmtFecha(hoy);
-      }
+      if (!fechaInput.value) fechaInput.value = tmFmtFecha(hoy);
       var rIni = document.getElementById('tm-cal-rango-inicio');
       var rFin = document.getElementById('tm-cal-rango-fin');
-      if (rIni && !rIni.value) {
-        rIni.value = tmFmtFecha(primerDiaMes);
-      }
-      if (rFin && !rFin.value) {
-        rFin.value = tmFmtFecha(ultimoDiaMes);
-      }
-
+      if (rIni && !rIni.value) rIni.value = tmFmtFecha(primerDiaMes);
+      if (rFin && !rFin.value) rFin.value = tmFmtFecha(ultimoDiaMes);
       document.getElementById('tm-cal-modo').value = 'rango';
       tmCambiarModoGcal();
       document.getElementById('modal-gcal').style.display = 'flex';
@@ -2545,47 +1833,32 @@
 
     function tmCerrarModal(id) {
       var el = document.getElementById(id);
-      if (el) {
-        el.style.display = 'none';
-      }
+      if (el) el.style.display = 'none';
     }
 
-    function tmFormatearFechaHora(fecha, hora) {
-      return fecha.replace(/-/g, '') + 'T' + hora.replace(':', '') + '00';
-    }
+    function tmFormatearFechaHora(fecha, hora) { return fecha.replace(/-/g, '') + 'T' + hora.replace(':', '') + '00'; }
 
     function tmObtenerDatosTurno() {
       var titulo = document.getElementById('tm-cal-titulo').value.trim() || 'Turno de Hospital';
       var fecha = document.getElementById('tm-cal-fecha').value;
       var inicio = document.getElementById('tm-cal-inicio').value;
       var fin = document.getElementById('tm-cal-fin').value;
-      if (!fecha || !inicio || !fin) {
-        alert('Por favor, selecciona la fecha y las horas de inicio y fin.');
-        return null;
-      }
+      if (!fecha || !inicio || !fin) { alert('Por favor, selecciona la fecha y las horas de inicio y fin.'); return null; }
       var fechaFin = fecha;
       if (fin <= inicio) {
         var d = new Date(fecha + 'T00:00:00');
         d.setDate(d.getDate() + 1);
         fechaFin = tmFmtFecha(d);
       }
-      return {
-        titulo: titulo,
-        dtStart: tmFormatearFechaHora(fecha, inicio),
-        dtEnd: tmFormatearFechaHora(fechaFin, fin)
-      };
+      return { titulo: titulo, dtStart: tmFormatearFechaHora(fecha, inicio), dtEnd: tmFormatearFechaHora(fechaFin, fin) };
     }
 
     function tmAbrirGoogleCalendar() {
       var d = tmObtenerDatosTurno();
-      if (!d) {
-        return;
-      }
+      if (!d) return;
       window.open(
-        'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-        '&text=' + encodeURIComponent(d.titulo) +
-        '&dates=' + d.dtStart + '/' + d.dtEnd +
-        '&details=' + encodeURIComponent('Añadido desde SaniTurn'),
+        'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(d.titulo) +
+        '&dates=' + d.dtStart + '/' + d.dtEnd + '&details=' + encodeURIComponent('Añadido desde SaniTurn'),
         '_blank'
       );
       tmCerrarModal('modal-gcal');
@@ -2594,79 +1867,40 @@
     function tmDescargarICS() {
       var modo = document.getElementById('tm-cal-modo').value;
       var eventos = [];
-
       if (modo === 'rango') {
         var inicio = document.getElementById('tm-cal-rango-inicio').value;
         var fin = document.getElementById('tm-cal-rango-fin').value;
-        if (!inicio || !fin) {
-          return alert('Selecciona la fecha de inicio y la fecha final.');
-        }
-        if (inicio > fin) {
-          return alert('La fecha de inicio no puede ser posterior a la fecha final.');
-        }
-
+        if (!inicio || !fin) return alert('Selecciona la fecha de inicio y la fecha final.');
+        if (inicio > fin) return alert('La fecha de inicio no puede ser posterior a la fecha final.');
         var centroNombre = (state.centro && state.centro.nombre) ? ' (' + state.centro.nombre + ')' : '';
-        var fechas = Object.keys(state.asignaciones)
-          .filter(function (f) { return f >= inicio && f <= fin; })
-          .sort();
-
-        fechas.forEach(function (fecha) {
+        Object.keys(state.asignaciones).filter(function (f) { return f >= inicio && f <= fin; }).sort().forEach(function (fecha) {
           var lista = state.asignaciones[fecha];
           if (!Array.isArray(lista)) return;
           lista.forEach(function (item) {
             var t = state.turnos.find(function (x) { return x.code === item.code; });
             if (!t) return;
-            var hIni = t.start || '08:00';
-            var hFin = t.end || '15:00';
-            var fFin = fecha;
+            var hIni = t.start || '08:00', hFin = t.end || '15:00', fFin = fecha;
             if (hFin <= hIni) {
               var df = new Date(fecha + 'T00:00:00');
               df.setDate(df.getDate() + 1);
               fFin = tmFmtFecha(df);
             }
             var serv = item.servicio ? ' - ' + item.servicio : '';
-            var titulo = t.name + serv + centroNombre;
-            var desc = 'Añadido desde SaniTurn';
-            if (item.persona) desc += ' | Por: ' + item.persona;
-            if (item.explicacion) desc += ' | Nota: ' + item.explicacion;
-
-            eventos.push([
-              'BEGIN:VEVENT',
-              'DTSTART:' + tmFormatearFechaHora(fecha, hIni),
-              'DTEND:' + tmFormatearFechaHora(fFin, hFin),
-              'SUMMARY:' + titulo,
-              'DESCRIPTION:' + desc,
-              'END:VEVENT'
-            ].join('\r\n'));
+            var desc = 'Añadido desde SaniTurn' + (item.persona ? ' | Por: ' + item.persona : '') + (item.explicacion ? ' | Nota: ' + item.explicacion : '');
+            eventos.push(['BEGIN:VEVENT', 'DTSTART:' + tmFormatearFechaHora(fecha, hIni), 'DTEND:' + tmFormatearFechaHora(fFin, hFin), 'SUMMARY:' + (t.name + serv + centroNombre), 'DESCRIPTION:' + desc, 'END:VEVENT'].join('\r\n'));
           });
         });
-
-        if (!eventos.length) {
-          return alert('No hay turnos asignados entre ' + inicio + ' y ' + fin + '.');
-        }
+        if (!eventos.length) return alert('No hay turnos asignados entre ' + inicio + ' y ' + fin + '.');
       } else {
         var d = tmObtenerDatosTurno();
         if (!d) return;
-        eventos.push([
-          'BEGIN:VEVENT',
-          'DTSTART:' + d.dtStart,
-          'DTEND:' + d.dtEnd,
-          'SUMMARY:' + d.titulo,
-          'DESCRIPTION:Añadido desde SaniTurn',
-          'END:VEVENT'
-        ].join('\r\n'));
+        eventos.push(['BEGIN:VEVENT', 'DTSTART:' + d.dtStart, 'DTEND:' + d.dtEnd, 'SUMMARY:' + d.titulo, 'DESCRIPTION:Añadido desde SaniTurn', 'END:VEVENT'].join('\r\n'));
       }
-
-      var ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//SaniTurn//ES'
-      ].concat(eventos).concat(['END:VCALENDAR']).join('\r\n');
-
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SaniTurn//ES'].concat(eventos).concat(['END:VCALENDAR']).join('\r\n');
       var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       var enlace = document.createElement('a');
       enlace.href = URL.createObjectURL(blob);
-      enlace.download = (modo === 'rango') ? 'turnos-intervalo.ics' : 'turno.ics';
+      enlace.download = modo === 'rango' ? 'turnos-intervalo.ics' : 'turno.ics';
       enlace.click();
       URL.revokeObjectURL(enlace.href);
       tmCerrarModal('modal-gcal');
@@ -2674,11 +1908,7 @@
 
     function tmCerrarAvisoInicial() {
       var cb = document.getElementById('tm-aviso-checkbox');
-      if (cb && cb.checked) {
-        try {
-          localStorage.setItem(AVISO_HIDE_KEY, '1');
-        } catch (e) {}
-      }
+      if (cb && cb.checked) { try { localStorage.setItem(AVISO_HIDE_KEY, '1'); } catch (e) {} }
       tmCerrarModal('tm-aviso-overlay');
     }
 
@@ -2691,32 +1921,17 @@
         document.getElementById('hist-inicio').value = hoy.getFullYear() + '-01';
         document.getElementById('hist-fin').value = tmMesKey(hoy);
       } catch (e) {}
-
+      try { tmRenderCentro(); } catch (e) {}
+      try { tmRenderConfig(); } catch (e) {}
+      try { tmRenderCalendario(); } catch (e) {}
+      try { tmRenderTurnosTabla(); } catch (e) {}
       try {
-        tmRenderCentro();
-      } catch (e) {}
-      try {
-        tmRenderConfig();
-      } catch (e) {}
-      try {
-        tmRenderCalendario();
-      } catch (e) {}
-      try {
-        tmRenderTurnosTabla();
-      } catch (e) {}
-
-      try {
-        if (localStorage.getItem(AVISO_HIDE_KEY) !== '1') {
-          document.getElementById('tm-aviso-overlay').style.display = 'flex';
-        }
+        if (localStorage.getItem(AVISO_HIDE_KEY) !== '1') document.getElementById('tm-aviso-overlay').style.display = 'flex';
       } catch (e) {}
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', tmIniciarApp);
-    } else {
-      tmIniciarApp();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tmIniciarApp);
+    else tmIniciarApp();
   </script>
 </body>
 </html>
