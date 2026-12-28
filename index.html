@@ -112,9 +112,30 @@
     .resumen-divider { border: none; border-top: 1px dashed var(--border); margin: 2px 0; }
     .resumen-divider-solid { border: none; border-top: 1px solid var(--border); margin: 6px 0 4px; }
 
-    nav.tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
-    nav.tabs button { background: var(--card); border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
-    nav.tabs button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    /* Botonera de mando: todos los botones visibles a la vez */
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    nav.tabs button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 8px;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.25;
+      min-height: 44px;
+    }
+
+    nav.tabs button.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
 
     .panel {
       display: none;
@@ -327,11 +348,17 @@
       text-align: center;
     }
 
+    /* Impresión contextual: imprime exactamente la pestaña activa */
     @media print {
       nav.tabs, .header-actions, .gcal-bar, footer.backup-notice, .no-print { display: none !important; }
       body { background: #fff; }
-      body:not(.printing-desglose) .panel { display: none !important; border: none; box-shadow: none; }
-      body:not(.printing-desglose) #panel-calendario { display: block !important; }
+      body:not(.printing-desglose) .panel { display: none !important; }
+      body:not(.printing-desglose) .panel.active {
+        display: block !important;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
       body.printing-desglose .resumen-mes-box, body.printing-desglose .panel { display: none !important; }
       body.printing-desglose #panel-estadisticas { display: block !important; border: none; box-shadow: none; }
       body.printing-desglose #panel-estadisticas > *:not(#stats-desglose) { display: none !important; }
@@ -345,9 +372,8 @@
       .brand h1 { justify-content: center; }
       .header-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
       .header-actions button { width: 100%; padding: 10px 8px; font-size: 13px; }
-      nav.tabs { -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding-bottom: 6px; }
-      nav.tabs::-webkit-scrollbar { display: none; }
-      nav.tabs button { padding: 10px 14px; font-size: 13px; flex: 0 0 auto; }
+      nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      nav.tabs button { padding: 8px 6px; font-size: 12px; }
       .panel { padding: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .anio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -363,6 +389,7 @@
       .container { padding: 8px 8px calc(16px + env(safe-area-inset-bottom)); }
       header { padding: 12px; border-radius: 10px; }
       .brand h1 { font-size: 20px; }
+      nav.tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; }
       input, select, textarea { font-size: 16px; padding: 10px 12px; }
       button, .btn { min-height: 40px; }
       .btn-sm { min-height: 34px; }
@@ -414,6 +441,7 @@
       <button type="button" data-tab="rueda" onclick="tmActivarTab('rueda')">🔁 Rueda / Patrón</button>
       <button type="button" data-tab="estadisticas" onclick="tmActivarTab('estadisticas')">📊 Informes</button>
       <button type="button" data-tab="config" onclick="tmActivarTab('config')">⚙️ Configuraciones</button>
+      <button type="button" data-tab="acerca" onclick="tmActivarTab('acerca')">ℹ️ Acerca de..</button>
     </nav>
 
     <section id="panel-calendario" class="panel active">
@@ -599,6 +627,18 @@
       </div>
       <div id="config-backup-status" class="backup-status-box warn">
         💾 Última copia de seguridad: <strong>ninguna registrada en este dispositivo</strong>.
+      </div>
+    </section>
+
+    <section id="panel-acerca" class="panel">
+      <h3>ℹ️ Acerca de SaniTurn</h3>
+      <div style="background:#f8fafc; border:1px solid var(--border); border-left:5px solid var(--primary); border-radius:10px; padding:18px; line-height:1.6;">
+        <p style="margin-top:0; font-size:15px;">
+          <strong>SaniTurn</strong> ha sido creado por <strong>J. Blas Sánchez</strong>, diseñado y programado para facilitar la gestión de turnos al personal sanitario.
+        </p>
+        <p style="margin-bottom:0; font-size:14px; color:var(--muted);">
+          Permite organizar calendarios mensuales y anuales, controlar horas de empresa y turnos comprados, llevar el saldo de cambios con compañeros, aplicar ruedas automáticas y exportar copias de seguridad privadas directamente en tu dispositivo.
+        </p>
       </div>
     </section>
 
