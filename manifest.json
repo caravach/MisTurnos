@@ -1,6 +1,6 @@
 {
-  "name": "TurnosMed",
-  "short_name": "TurnosMed",
+  "name": "SaniTurn",
+  "short_name": "SaniTurn",
   "start_url": "./index.html",
   "display": "standalone",
   "icons": [
