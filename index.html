@@ -318,17 +318,32 @@
     }
 
     .modal h3 { margin: 0 0 12px; font-size: 18px; }
-    .dia-lista { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .dia-lista { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; max-height: 22vh; overflow-y: auto; }
 
-    .dia-item { border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 8px; padding: 10px 12px; background: #f8fafc; font-size: 13px; }
-    .dia-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .dia-item-meta { color: var(--muted); font-size: 12px; line-height: 1.4; }
-    .dia-item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .pill-origen { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .dia-item { border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 8px; padding: 7px 10px; background: #f8fafc; font-size: 12px; }
+    .dia-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+    .dia-item-meta { color: var(--muted); font-size: 11px; line-height: 1.3; }
+    .dia-item-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .pill-origen { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
     .pill-empresa { background: #e0f2fe; color: #0369a1; }
     .pill-comprado { background: #f3e8ff; color: #6d28d9; }
 
-    .error-msg { display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 8px 10px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; }
+    /* Diseño compacto para el modal de día (#modal-dia) */
+    .md-modal { padding: 14px 16px; }
+    .md-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .md-header h3 { margin: 0; font-size: 16px; }
+    .md-sep { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+    .md-subtitle { margin: 0 0 6px; font-size: 13px; color: var(--text); }
+    .md-field { margin-bottom: 6px; }
+    .md-field label { font-size: 11px; margin-bottom: 2px; }
+    .md-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    .md-row-2 label { font-size: 11px; margin-bottom: 2px; }
+    .md-checks { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; }
+    .md-checks .checkbox-row { margin-bottom: 0; font-size: 12px; gap: 6px; line-height: 1.25; }
+    .md-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 8px; }
+    .md-actions #btn-cancelar-edicion { grid-column: 1 / -1; }
+
+    .error-msg { display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 6px 8px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
     .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: var(--text); cursor: pointer; }
     .checkbox-row input { width: auto; margin: 0; cursor: pointer; }
 
@@ -384,7 +399,6 @@
       .backup-actions-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 10px; }
       .backup-actions-bar button { width: 100%; padding: 8px; font-size: 12px; }
 
-      /* Botonera compacta: 3 columnas x 2 filas */
       nav.tabs {
         grid-template-columns: repeat(3, 1fr);
         gap: 4px;
@@ -421,7 +435,6 @@
       .usuario-info { font-size: 12px; margin-top: 2px; }
       .centro-info { font-size: 11px; margin-top: 1px; }
 
-      /* Botonera a la mitad de tamaño en vertical (3×2 muy compacta) */
       nav.tabs {
         grid-template-columns: repeat(3, 1fr);
         gap: 3px;
@@ -447,7 +460,6 @@
       .cal-header h2 { font-size: 14px; margin: 0; }
       .cal-nav-group button, #btn-mes-sig { padding: 4px 4px; font-size: 11px; min-height: 26px; }
 
-      /* Mes completo visible en pantalla vertical */
       .cal-grid { gap: 2px; }
       .cal-weekday { font-size: 9px; padding: 2px 0; }
       .cal-day { min-height: 46px; padding: 2px; border-radius: 5px; gap: 1px; }
@@ -461,9 +473,32 @@
       .resumen-fila strong { font-size: 15px; }
       .gcal-bar { flex-direction: column; align-items: stretch; text-align: center; padding: 10px; }
       .gcal-bar button { width: 100%; }
-      .overlay { padding: 8px; align-items: flex-end; }
-      .modal { max-width: 100%; border-radius: 16px 16px 10px 10px; padding: 14px 12px calc(16px + env(safe-area-inset-bottom)); max-height: 92vh; }
+      .overlay { padding: 6px; align-items: center; }
+      .modal { max-width: 100%; border-radius: 14px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); max-height: 96vh; }
       .form-grid { grid-template-columns: 1fr; gap: 8px; }
+
+      /* Ajuste ultra-compacto del modal de día para que quepa entero en vertical */
+      .md-modal { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); max-height: 96dvh; }
+      .md-modal input,
+      .md-modal select,
+      .md-modal textarea {
+        font-size: 14px;
+        padding: 6px 8px;
+        min-height: 34px;
+        border-radius: 6px;
+      }
+      .md-modal textarea { height: 34px; resize: none; }
+      .md-header { margin-bottom: 4px; }
+      .md-header h3 { font-size: 15px; }
+      .md-sep { margin: 6px 0; }
+      .md-subtitle { font-size: 12px; margin-bottom: 4px; }
+      .md-field { margin-bottom: 5px; }
+      .md-row-2 { gap: 6px; margin-bottom: 5px; }
+      .md-checks .checkbox-row { font-size: 11.5px; }
+      .md-actions button { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+      .dia-lista { max-height: 18vh; margin-bottom: 4px; }
+      .dia-item { padding: 5px 8px; }
+      .dia-item-actions .btn-sm { min-height: 24px; padding: 2px 6px; font-size: 11px; }
     }
 
     @media (max-width: 400px) {
@@ -729,44 +764,56 @@
 
   <!-- MODAL: GESTIÓN DE TURNOS DEL DÍA -->
   <div id="modal-dia" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-dia')">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 id="modal-dia-titulo" style="margin:0;">Día</h3>
-        <span id="modal-dia-horas" style="font-size:13px; font-weight:700; color:var(--primary);">0 h</span>
+    <div class="modal md-modal">
+      <div class="md-header">
+        <h3 id="modal-dia-titulo">Día</h3>
+        <span id="modal-dia-horas" style="font-size:12px; font-weight:700; color:var(--primary);">0 h</span>
       </div>
       <div id="dia-turnos-lista" class="dia-lista"></div>
-      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
-      <h4 style="margin:0 0 10px; font-size:15px;">➕ Añadir / Editar turno en este día</h4>
+      <hr class="md-sep">
+      <h4 class="md-subtitle">➕ Añadir / Editar turno</h4>
       <div id="md-error" class="error-msg"></div>
-      <label for="md-turno">Turno</label>
-      <select id="md-turno" style="margin-bottom:10px;"></select>
-      <div class="form-grid" style="margin-bottom:10px;">
-        <div>
-          <label for="md-origen">Origen del turno</label>
-          <select id="md-origen"><option value="empresa">Puesto por la empresa</option><option value="comprado">Turno comprado</option></select>
-        </div>
-        <div><label for="md-servicio">Servicio a realizar</label><input type="text" id="md-servicio" placeholder="Ej: Urgencias, Planta 2..."></div>
+      <div class="md-field">
+        <label for="md-turno">Turno</label>
+        <select id="md-turno"></select>
       </div>
-      <div class="form-grid" style="margin-bottom:10px;">
-        <div><label for="md-persona">Persona por la que realizas el turno (opcional)</label><input type="text" id="md-persona" placeholder="Nombre del compañero/a"></div>
+      <div class="md-row-2">
         <div>
-          <label for="md-tipo-cambio">Balance del cambio</label>
+          <label for="md-origen">Origen</label>
+          <select id="md-origen"><option value="empresa">Empresa</option><option value="comprado">Comprado</option></select>
+        </div>
+        <div>
+          <label for="md-servicio">Servicio</label>
+          <input type="text" id="md-servicio" placeholder="Urgencias, Planta...">
+        </div>
+      </div>
+      <div class="md-row-2">
+        <div>
+          <label for="md-persona">Compañero/a (opc.)</label>
+          <input type="text" id="md-persona" placeholder="Nombre">
+        </div>
+        <div>
+          <label for="md-tipo-cambio">Balance cambio</label>
           <select id="md-tipo-cambio">
-            <option value="ninguno">Sin deuda / Normal</option>
+            <option value="ninguno">Normal / Sin deuda</option>
             <option value="me_debe">Me lo debe</option>
             <option value="le_debo">Se lo debo</option>
-            <option value="pagado">Comprado / Pagado</option>
+            <option value="pagado">Pagado</option>
           </select>
         </div>
       </div>
-      <label class="checkbox-row" style="margin-bottom:6px;"><input type="checkbox" id="md-festivo"><span>🚩 Marcar este turno como <strong>Festivo ordinario</strong></span></label>
-      <label class="checkbox-row" style="margin-bottom:10px;"><input type="checkbox" id="md-festivo-especial"><span>⭐ Marcar como <strong>Festivo Especial SAS</strong> (Nochebuena, Navidad, Nochevieja, Año Nuevo, Reyes)</span></label>
-      <label for="md-explicacion">Explicación adicional (opcional)</label>
-      <textarea id="md-explicacion" rows="2" placeholder="Observaciones, motivo del cambio, etc." style="margin-bottom:14px;"></textarea>
-      <div style="display:flex; flex-direction:column; gap:8px;">
+      <div class="md-checks">
+        <label class="checkbox-row"><input type="checkbox" id="md-festivo"><span>🚩 <strong>Festivo ordinario</strong></span></label>
+        <label class="checkbox-row"><input type="checkbox" id="md-festivo-especial"><span>⭐ <strong>Festivo Especial SAS</strong> (24/25/31 dic, 1/6 ene)</span></label>
+      </div>
+      <div class="md-field">
+        <label for="md-explicacion">Nota adicional (opcional)</label>
+        <textarea id="md-explicacion" rows="1" placeholder="Observaciones, motivo del cambio..."></textarea>
+      </div>
+      <div class="md-actions">
         <button type="button" class="btn btn-primary" id="btn-guardar-turno-dia" onclick="tmGuardarNuevoTurnoDia()">Añadir turno al día</button>
-        <button type="button" class="btn btn-outline" id="btn-cancelar-edicion" onclick="tmCancelarEdicionTurno()" style="display:none;">Cancelar edición</button>
         <button type="button" class="btn btn-outline" id="btn-cerrar-dia" onclick="tmCerrarModal('modal-dia')">Cerrar</button>
+        <button type="button" class="btn btn-outline" id="btn-cancelar-edicion" onclick="tmCancelarEdicionTurno()" style="display:none;">Cancelar edición</button>
       </div>
     </div>
   </div>
@@ -1213,14 +1260,14 @@
       document.getElementById('md-festivo').checked = !!item.festivo;
       document.getElementById('md-festivo-especial').checked = !!item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando);
       document.getElementById('md-explicacion').value = item.explicacion || '';
-      document.getElementById('btn-guardar-turno-dia').textContent = 'Guardar cambios del turno';
+      document.getElementById('btn-guardar-turno-dia').textContent = 'Guardar cambios';
       document.getElementById('btn-cancelar-edicion').style.display = 'block';
       document.getElementById('md-error').style.display = 'none';
     }
 
     function tmRenderListaTurnosDia() {
       var cont = document.getElementById('dia-turnos-lista'), lista = state.asignaciones[diaEditando] || [], totalHoras = 0;
-      if (!lista.length) { cont.innerHTML = '<div style="font-size:13px; color:var(--muted);">No hay turnos asignados este día.</div>'; document.getElementById('modal-dia-horas').textContent = 'Total: 0 h'; return; }
+      if (!lista.length) { cont.innerHTML = '<div style="font-size:12px; color:var(--muted);">No hay turnos asignados este día.</div>'; document.getElementById('modal-dia-horas').textContent = 'Total: 0 h'; return; }
       cont.innerHTML = '';
       lista.forEach(function (item) {
         var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0;
