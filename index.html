@@ -377,54 +377,100 @@
     }
 
     @media (max-width: 900px) {
-      .container { padding: 12px; }
-      header { padding: 14px 16px; flex-direction: column; align-items: stretch; text-align: center; }
-      .brand h1 { justify-content: center; }
-      .backup-actions-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .backup-actions-bar button { width: 100%; padding: 10px 8px; font-size: 13px; }
-      nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-      nav.tabs button { padding: 8px 6px; font-size: 12px; }
-      .panel { padding: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .anio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .cal-header { gap: 8px; }
-      .cal-header h2 { order: -1; width: 100%; flex: none; font-size: 18px; margin-bottom: 4px; }
-      .cal-nav-group { flex: 1; }
-      .cal-nav-group button, #btn-mes-sig { flex: 1; padding: 9px 10px; }
+      .container { padding: 8px; }
+      header { padding: 8px 12px; margin-bottom: 8px; flex-direction: column; align-items: stretch; text-align: center; gap: 4px; }
+      .brand h1 { justify-content: center; font-size: 18px; }
+      .centro-info { margin-top: 2px; font-size: 12px; }
+      .backup-actions-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 10px; }
+      .backup-actions-bar button { width: 100%; padding: 8px; font-size: 12px; }
+
+      /* Botonera compacta: 3 columnas x 2 filas */
+      nav.tabs {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      nav.tabs button {
+        padding: 4px 4px;
+        font-size: 11px;
+        min-height: 28px;
+        line-height: 1.1;
+        border-radius: 6px;
+      }
+
+      .panel { padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .anio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+      .vista-switch { margin-bottom: 6px; gap: 4px; }
+      .vista-switch button { padding: 4px 8px; font-size: 11px; min-height: 28px; }
+
+      .cal-header { gap: 4px; margin-bottom: 6px; }
+      .cal-header h2 { order: -1; width: 100%; flex: none; font-size: 15px; margin: 0 0 2px; }
+      .cal-nav-group { flex: 1; gap: 4px; }
+      .cal-nav-group button, #btn-mes-sig { flex: 1; padding: 5px 6px; font-size: 11px; min-height: 28px; }
+
       .rango-box, .desglose-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       table { min-width: 460px; }
     }
 
     @media (max-width: 600px) {
-      .container { padding: 8px 8px calc(16px + env(safe-area-inset-bottom)); }
-      header { padding: 12px; border-radius: 10px; }
-      .brand h1 { font-size: 20px; }
-      nav.tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-      input, select, textarea { font-size: 16px; padding: 10px 12px; }
-      button, .btn { min-height: 40px; }
-      .btn-sm { min-height: 34px; }
-      .vista-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-      .vista-switch button { width: 100%; }
-      .cal-grid { gap: 3px; }
-      .cal-weekday { font-size: 10px; padding: 4px 0; }
-      .cal-day { min-height: 60px; padding: 3px; border-radius: 6px; gap: 2px; }
-      .day-num { font-size: 11px; }
-      .day-badge { font-size: 9px; padding: 2px 3px; border-radius: 4px; }
-      .tag-mini { font-size: 8px; padding: 0 2px; }
+      .container { padding: 4px 4px calc(12px + env(safe-area-inset-bottom)); }
+      header { padding: 6px 10px; margin-bottom: 6px; border-radius: 8px; }
+      .brand h1 { font-size: 16px; }
+      .usuario-info { font-size: 12px; margin-top: 2px; }
+      .centro-info { font-size: 11px; margin-top: 1px; }
+
+      /* Botonera a la mitad de tamaño en vertical (3×2 muy compacta) */
+      nav.tabs {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3px;
+        margin-bottom: 6px;
+      }
+      nav.tabs button {
+        padding: 4px 2px;
+        font-size: 10px;
+        min-height: 28px;
+        line-height: 1.05;
+        border-radius: 6px;
+      }
+
+      input, select, textarea { font-size: 16px; padding: 8px 10px; }
+      button, .btn { min-height: 36px; }
+      .btn-sm { min-height: 28px; }
+
+      #panel-calendario { padding: 6px; }
+      .vista-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; }
+      .vista-switch button { width: 100%; padding: 4px 6px; font-size: 11px; min-height: 26px; }
+
+      .cal-header { gap: 4px; margin-bottom: 5px; }
+      .cal-header h2 { font-size: 14px; margin: 0; }
+      .cal-nav-group button, #btn-mes-sig { padding: 4px 4px; font-size: 11px; min-height: 26px; }
+
+      /* Mes completo visible en pantalla vertical */
+      .cal-grid { gap: 2px; }
+      .cal-weekday { font-size: 9px; padding: 2px 0; }
+      .cal-day { min-height: 46px; padding: 2px; border-radius: 5px; gap: 1px; }
+      .day-num { font-size: 10px; line-height: 1.1; }
+      .day-badge { font-size: 8.5px; padding: 1px 2px; border-radius: 3px; line-height: 1.15; }
+      .tag-mini { font-size: 7px; padding: 0 2px; }
+
       .anio-grid { grid-template-columns: 1fr; }
-      .mini-day { min-height: 28px; font-size: 11px; }
-      .resumen-fila { font-size: 14px; }
-      .resumen-fila strong { font-size: 16px; }
-      .gcal-bar { flex-direction: column; align-items: stretch; text-align: center; }
+      .mini-day { min-height: 26px; font-size: 10px; }
+      .resumen-fila { font-size: 13px; }
+      .resumen-fila strong { font-size: 15px; }
+      .gcal-bar { flex-direction: column; align-items: stretch; text-align: center; padding: 10px; }
       .gcal-bar button { width: 100%; }
       .overlay { padding: 8px; align-items: flex-end; }
-      .modal { max-width: 100%; border-radius: 16px 16px 10px 10px; padding: 16px 14px calc(18px + env(safe-area-inset-bottom)); max-height: 92vh; }
-      .form-grid { grid-template-columns: 1fr; gap: 10px; }
+      .modal { max-width: 100%; border-radius: 16px 16px 10px 10px; padding: 14px 12px calc(16px + env(safe-area-inset-bottom)); max-height: 92vh; }
+      .form-grid { grid-template-columns: 1fr; gap: 8px; }
     }
 
     @media (max-width: 400px) {
       .stats-grid { grid-template-columns: 1fr; }
       .backup-actions-bar { grid-template-columns: 1fr; }
+      nav.tabs button { font-size: 9.5px; min-height: 26px; padding: 3px 2px; }
+      .cal-day { min-height: 42px; }
     }
   </style>
 </head>
