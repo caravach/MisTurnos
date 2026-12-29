@@ -345,7 +345,16 @@
     .vista-switch { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
 
     .cal-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-    .cal-header h2 { margin: 0; font-size: 18px; text-transform: capitalize; text-align: center; flex: 1; }
+    .cal-header h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: capitalize;
+      text-align: center;
+      flex: 1;
+      letter-spacing: 0.02em;
+    }
     .cal-nav-group { display: flex; gap: 6px; align-items: center; }
 
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
@@ -667,7 +676,7 @@
       .vista-switch button { padding: 4px 8px; font-size: 11px; min-height: 28px; }
 
       .cal-header { gap: 4px; margin-bottom: 6px; }
-      .cal-header h2 { order: -1; width: 100%; flex: none; font-size: 15px; margin: 0 0 2px; }
+      .cal-header h2 { order: -1; width: 100%; flex: none; font-size: 20px; font-weight: 800; color: var(--primary); margin: 0 0 4px; }
       .cal-nav-group { flex: 1; gap: 4px; }
       .cal-nav-group button, #btn-mes-sig { flex: 1; padding: 5px 6px; font-size: 11px; min-height: 28px; }
 
@@ -705,7 +714,7 @@
       .vista-switch button { width: 100%; padding: 4px 6px; font-size: 11px; min-height: 26px; }
 
       .cal-header { gap: 4px; margin-bottom: 5px; }
-      .cal-header h2 { font-size: 14px; margin: 0; }
+      .cal-header h2 { font-size: 19px; font-weight: 800; color: var(--primary); margin: 2px 0; }
       .cal-nav-group button, #btn-mes-sig { padding: 4px 4px; font-size: 11px; min-height: 26px; }
 
       .cal-grid { gap: 2px; }
