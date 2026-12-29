@@ -159,7 +159,6 @@
     }
     .panel.active { display: block; }
 
-    /* Sub-botoneras (Turnos y Centro, Rueda / Patrón, Informes) */
     .sub-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -186,7 +185,6 @@
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
 
-    /* Histórico mensual: sin scroll horizontal, sombreado alterno y sumatoria */
     .hist-table {
       width: 100%;
       min-width: 0 !important;
@@ -225,7 +223,6 @@
 
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 
-    /* Vista "Año completo": 4 columnas x 3 filas compacta para caber en 1 pantalla */
     .anio-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -411,7 +408,6 @@
     .pill-empresa { background: #e0f2fe; color: #0369a1; }
     .pill-comprado { background: #f3e8ff; color: #6d28d9; }
 
-    /* Diseño compacto compartido (Modal de día + Turnos y Centro + Rueda + Informes) */
     .md-modal { padding: 14px 16px; }
     .md-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .md-header h3 { margin: 0; font-size: 16px; }
@@ -592,7 +588,6 @@
       .day-badge { font-size: 8.5px; padding: 1px 2px; border-radius: 3px; line-height: 1.15; }
       .tag-mini { font-size: 7px; padding: 0 2px; }
 
-      /* Vista anual en móvil vertical: 3 columnas x 4 filas sin scroll */
       .anio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
       .mini-mes { padding: 2px 3px; border-radius: 6px; }
       .mini-mes-titulo { font-size: 9px; margin-bottom: 1px; }
@@ -635,7 +630,6 @@
       .stat-card { padding: 8px; }
       .stat-card .value { font-size: 18px; }
 
-      /* Histórico compacto en móvil para ver todo sin scroll horizontal */
       .hist-table { font-size: 10.5px; }
       .hist-table th, .hist-table td { padding: 5px 2px; }
       .hist-total-row td { font-size: 11px; }
@@ -989,7 +983,7 @@
       <div class="resumen-subtitulo">Acumulado del año <span id="resumen-anio-nombre"></span></div>
       <div class="resumen-fila"><span>🏢 Total año para la <strong>empresa</strong></span><strong id="resumen-anio-empresa">0 h</strong></div>
       <hr class="resumen-divider">
-      <div class="resumen-fila" id="resumen-anio-dif-fila"><span>⚖️ Diferencia acumulada año vs. Total Horas</span><strong id="resumen-anio-diferencia">0 h</strong></div>
+      <div class="resumen-fila" id="resumen-anio-dif-fila"><span>⚖️ <strong>Total vs. horas año</strong> (objetivo: <span id="resumen-anio-objetivo">0 h</span>)</span><strong id="resumen-anio-diferencia">0 h</strong></div>
       <hr class="resumen-divider">
       <div class="resumen-fila compradas"><span>🤝 Total año <strong>compradas</strong></span><strong id="resumen-anio-compradas">0 h</strong></div>
     </div>
@@ -1514,6 +1508,9 @@
         objetivoAnio += tmGetConfigMes(mkIter).objetivoMes;
       }
       var difAnio = tmRound2(objetivoAnio - horasAnioEmpresa);
+
+      var objAnioEl = document.getElementById('resumen-anio-objetivo');
+      if (objAnioEl) objAnioEl.textContent = tmRound2(objetivoAnio) + ' h';
 
       document.getElementById('resumen-anio-empresa').textContent = tmRound2(horasAnioEmpresa) + ' h';
       document.getElementById('resumen-anio-compradas').textContent = tmRound2(horasAnioCompradas) + ' h';
