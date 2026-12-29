@@ -224,57 +224,81 @@
     .cal-nav-group { display: flex; gap: 6px; align-items: center; }
 
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .anio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+    /* Vista "Año completo": 4 columnas x 3 filas compacta para caber en 1 pantalla */
+    .anio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
 
     .mini-mes {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 8px;
+      padding: 4px;
       background: #f8fafc;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
 
-    .mini-mes-titulo { font-size: 13px; font-weight: 700; color: var(--primary); text-transform: capitalize; text-align: center; margin-bottom: 6px; cursor: pointer; }
+    .mini-mes-titulo {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: capitalize;
+      text-align: center;
+      margin-bottom: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.15;
+    }
+
     .mini-mes-titulo:hover { text-decoration: underline; }
-    .mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-    .mini-weekday { text-align: center; font-size: 9px; font-weight: 700; color: var(--muted); }
+    .mini-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; }
+    .mini-weekday { text-align: center; font-size: 7.5px; font-weight: 700; color: var(--muted); line-height: 1; padding-bottom: 1px; }
 
     .mini-day {
       position: relative;
-      font-size: 10px;
+      font-size: 8.5px;
       font-weight: 600;
       text-align: center;
-      padding: 4px 1px;
-      border-radius: 4px;
+      padding: 1px 0;
+      border-radius: 3px;
       background: #fff;
       border: 1px solid var(--border);
       cursor: pointer;
-      min-height: 24px;
+      min-height: 16px;
+      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .mini-day.empty { background: transparent; border-color: transparent; cursor: default; }
-    .mini-day.today { outline: 2px solid var(--primary); outline-offset: -1px; }
+    .mini-day.today { outline: 1.5px solid var(--primary); outline-offset: -1px; }
     .mini-day.has-shift { color: #fff; border-color: transparent; }
-    .mini-day.festivo-especial { border: 2px solid #f59e0b !important; box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
-    .mini-star { position: absolute; top: -4px; right: -3px; font-size: 8px; line-height: 1; pointer-events: none; }
+    .mini-day.festivo-especial { border: 1.5px solid #f59e0b !important; box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+    .mini-star { position: absolute; top: -3px; right: -2px; font-size: 6px; line-height: 1; pointer-events: none; }
 
     .mini-mes-footer {
-      margin-top: 8px;
-      padding-top: 6px;
+      margin-top: 2px;
+      padding-top: 2px;
       border-top: 1px dashed var(--border);
-      font-size: 11px;
+      font-size: 8.5px;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
     }
-    .mini-mes-footer strong { color: var(--text); }
+    .mini-mes-footer strong { color: var(--text); font-size: 8.5px; }
 
     .cal-weekday { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 6px 0; }
 
@@ -513,7 +537,7 @@
       }
 
       .panel { padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .anio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .anio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
       .vista-switch { margin-bottom: 6px; gap: 4px; }
@@ -568,8 +592,16 @@
       .day-badge { font-size: 8.5px; padding: 1px 2px; border-radius: 3px; line-height: 1.15; }
       .tag-mini { font-size: 7px; padding: 0 2px; }
 
-      .anio-grid { grid-template-columns: 1fr; }
-      .mini-day { min-height: 26px; font-size: 10px; }
+      /* Vista anual en móvil vertical: 3 columnas x 4 filas sin scroll */
+      .anio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+      .mini-mes { padding: 2px 3px; border-radius: 6px; }
+      .mini-mes-titulo { font-size: 9px; margin-bottom: 1px; }
+      .mini-weekday { font-size: 6.5px; }
+      .mini-day { min-height: 14px; font-size: 7.5px; border-radius: 2px; padding: 0; }
+      .mini-mes-footer { font-size: 7px; margin-top: 1px; padding-top: 1px; }
+      .mini-mes-footer strong { font-size: 7px; }
+      .mini-star { font-size: 5px; top: -2px; right: -1px; }
+
       .resumen-fila { font-size: 13px; }
       .resumen-fila strong { font-size: 15px; }
       .gcal-bar { flex-direction: column; align-items: stretch; text-align: center; padding: 10px; }
@@ -615,6 +647,7 @@
       nav.tabs button { font-size: 9.5px; min-height: 26px; padding: 3px 2px; }
       .cal-day { min-height: 42px; }
       .hist-table { font-size: 9.5px; }
+      .mini-day { min-height: 13px; font-size: 7px; }
     }
   </style>
 </head>
@@ -652,8 +685,8 @@
       </div>
       <div id="cal-vista-mes"><div class="cal-grid" id="cal-grid"></div></div>
       <div id="cal-vista-anio" style="display:none;"><div class="anio-grid" id="anio-grid"></div></div>
-      <p style="font-size:12px; color:var(--muted); margin-top:10px;" class="no-print">
-        Pulsa sobre cualquier día (en vista mensual o anual) para abrir el desplegable y añadir o editar <strong>uno o varios turnos</strong>. En vista anual, los festivos especiales SAS llevan <strong>borde dorado y ⭐</strong>; pulsa el nombre de un mes para abrirlo en grande.
+      <p style="font-size:11px; color:var(--muted); margin:6px 0 0;" class="no-print">
+        Pulsa sobre cualquier día para añadir o editar <strong>uno o varios turnos</strong>. En vista anual, los festivos especiales SAS llevan <strong>borde dorado y ⭐</strong>; pulsa el nombre de un mes para abrirlo en grande.
       </p>
     </section>
 
@@ -955,6 +988,8 @@
       <hr class="resumen-divider-solid">
       <div class="resumen-subtitulo">Acumulado del año <span id="resumen-anio-nombre"></span></div>
       <div class="resumen-fila"><span>🏢 Total año para la <strong>empresa</strong></span><strong id="resumen-anio-empresa">0 h</strong></div>
+      <hr class="resumen-divider">
+      <div class="resumen-fila" id="resumen-anio-dif-fila"><span>⚖️ Diferencia acumulada año vs. Total Horas</span><strong id="resumen-anio-diferencia">0 h</strong></div>
       <hr class="resumen-divider">
       <div class="resumen-fila compradas"><span>🤝 Total año <strong>compradas</strong></span><strong id="resumen-anio-compradas">0 h</strong></div>
     </div>
@@ -1436,8 +1471,8 @@
           card.appendChild(grid);
           var mkMes = y + '-' + String(mesIdx + 1).padStart(2, '0'), hMes = tmCalcularHorasMes(mkMes);
           var foot = document.createElement('div'); foot.className = 'mini-mes-footer';
-          var txtCompradas = hMes.horasCompradas > 0 ? (' <span style="color:#7c3aed;">+' + hMes.horasCompradas + 'h C</span>') : '';
-          foot.innerHTML = '<span>Total mes:</span><strong>' + hMes.horasEmpresa + ' h' + txtCompradas + '</strong>';
+          var txtCompradas = hMes.horasCompradas > 0 ? (' <span style="color:#7c3aed;">+' + hMes.horasCompradas + 'h</span>') : '';
+          foot.innerHTML = '<span>Tot:</span><strong>' + hMes.horasEmpresa + 'h' + txtCompradas + '</strong>';
           card.appendChild(foot);
           cont.appendChild(card);
         })(m);
@@ -1459,6 +1494,7 @@
       difFila.classList.remove('dif-pos', 'dif-neg');
       if (dif < 0) { difFila.classList.add('dif-neg'); difVal.textContent = dif + ' h'; }
       else { difFila.classList.add('dif-pos'); difVal.textContent = (dif > 0 ? '+' : '') + dif + ' h'; }
+
       var horasAnioEmpresa = 0, horasAnioCompradas = 0;
       Object.keys(state.asignaciones).forEach(function (fecha) {
         if (fecha.indexOf(prefixAnio) !== 0) return;
@@ -1471,8 +1507,29 @@
           else horasAnioEmpresa += h;
         });
       });
+
+      var objetivoAnio = 0;
+      for (var m = 1; m <= 12; m++) {
+        var mkIter = y + '-' + String(m).padStart(2, '0');
+        objetivoAnio += tmGetConfigMes(mkIter).objetivoMes;
+      }
+      var difAnio = tmRound2(objetivoAnio - horasAnioEmpresa);
+
       document.getElementById('resumen-anio-empresa').textContent = tmRound2(horasAnioEmpresa) + ' h';
       document.getElementById('resumen-anio-compradas').textContent = tmRound2(horasAnioCompradas) + ' h';
+
+      var difAnioFila = document.getElementById('resumen-anio-dif-fila');
+      var difAnioVal = document.getElementById('resumen-anio-diferencia');
+      if (difAnioFila && difAnioVal) {
+        difAnioFila.classList.remove('dif-pos', 'dif-neg');
+        if (difAnio < 0) {
+          difAnioFila.classList.add('dif-neg');
+          difAnioVal.textContent = difAnio + ' h';
+        } else {
+          difAnioFila.classList.add('dif-pos');
+          difAnioVal.textContent = (difAnio > 0 ? '+' : '') + difAnio + ' h';
+        }
+      }
     }
 
     function tmRenderCalendario() {
