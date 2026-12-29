@@ -321,6 +321,7 @@
     .dia-lista { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; max-height: 22vh; overflow-y: auto; }
 
     .dia-item { border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 8px; padding: 7px 10px; background: #f8fafc; font-size: 12px; }
+    .dia-item.editando { background: #fffbeb; outline: 2px solid #f59e0b; outline-offset: -1px; }
     .dia-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
     .dia-item-meta { color: var(--muted); font-size: 11px; line-height: 1.3; }
     .dia-item-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
@@ -332,8 +333,6 @@
     .md-modal { padding: 14px 16px; }
     .md-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .md-header h3 { margin: 0; font-size: 16px; }
-    .md-sep { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
-    .md-subtitle { margin: 0 0 6px; font-size: 13px; color: var(--text); }
     .md-field { margin-bottom: 6px; }
     .md-field label { font-size: 11px; margin-bottom: 2px; }
     .md-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
@@ -342,6 +341,47 @@
     .md-checks .checkbox-row { margin-bottom: 0; font-size: 12px; gap: 6px; line-height: 1.25; }
     .md-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 8px; }
     .md-actions #btn-cancelar-edicion { grid-column: 1 / -1; }
+
+    /* Diferenciación visual: Modo Crear (azul) vs. Modo Editar (ámbar) */
+    .md-form-box {
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      border: 2px solid #bae6fd;
+      background: #f0f9ff;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .md-form-box.modo-editar {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .md-mode-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .md-form-box.modo-editar .md-mode-badge {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .md-form-box.modo-editar #btn-guardar-turno-dia {
+      background: #d97706;
+    }
+
+    .md-form-box.modo-editar #btn-guardar-turno-dia:hover {
+      background: #b45309;
+    }
 
     .error-msg { display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 6px 8px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
     .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: var(--text); cursor: pointer; }
@@ -477,7 +517,6 @@
       .modal { max-width: 100%; border-radius: 14px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); max-height: 96vh; }
       .form-grid { grid-template-columns: 1fr; gap: 8px; }
 
-      /* Ajuste ultra-compacto del modal de día para que quepa entero en vertical */
       .md-modal { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); max-height: 96dvh; }
       .md-modal input,
       .md-modal select,
@@ -490,8 +529,7 @@
       .md-modal textarea { height: 34px; resize: none; }
       .md-header { margin-bottom: 4px; }
       .md-header h3 { font-size: 15px; }
-      .md-sep { margin: 6px 0; }
-      .md-subtitle { font-size: 12px; margin-bottom: 4px; }
+      .md-form-box { padding: 6px 8px; margin-top: 4px; }
       .md-field { margin-bottom: 5px; }
       .md-row-2 { gap: 6px; margin-bottom: 5px; }
       .md-checks .checkbox-row { font-size: 11.5px; }
@@ -770,50 +808,51 @@
         <span id="modal-dia-horas" style="font-size:12px; font-weight:700; color:var(--primary);">0 h</span>
       </div>
       <div id="dia-turnos-lista" class="dia-lista"></div>
-      <hr class="md-sep">
-      <h4 class="md-subtitle">➕ Añadir / Editar turno</h4>
-      <div id="md-error" class="error-msg"></div>
-      <div class="md-field">
-        <label for="md-turno">Turno</label>
-        <select id="md-turno"></select>
-      </div>
-      <div class="md-row-2">
-        <div>
-          <label for="md-origen">Origen</label>
-          <select id="md-origen"><option value="empresa">Empresa</option><option value="comprado">Comprado</option></select>
+      <div id="md-form-box" class="md-form-box">
+        <div id="md-mode-badge" class="md-mode-badge">➕ Nuevo turno</div>
+        <div id="md-error" class="error-msg"></div>
+        <div class="md-field">
+          <label for="md-turno">Turno</label>
+          <select id="md-turno"></select>
         </div>
-        <div>
-          <label for="md-servicio">Servicio</label>
-          <input type="text" id="md-servicio" placeholder="Urgencias, Planta...">
+        <div class="md-row-2">
+          <div>
+            <label for="md-origen">Origen</label>
+            <select id="md-origen"><option value="empresa">Empresa</option><option value="comprado">Comprado</option></select>
+          </div>
+          <div>
+            <label for="md-servicio">Servicio</label>
+            <input type="text" id="md-servicio" placeholder="Urgencias, Planta...">
+          </div>
         </div>
-      </div>
-      <div class="md-row-2">
-        <div>
-          <label for="md-persona">Compañero/a (opc.)</label>
-          <input type="text" id="md-persona" placeholder="Nombre">
+        <div class="md-row-2">
+          <div>
+            <label for="md-persona">Compañero/a (opc.)</label>
+            <input type="text" id="md-persona" placeholder="Nombre">
+          </div>
+          <div>
+            <label for="md-tipo-cambio">Balance cambio</label>
+            <select id="md-tipo-cambio">
+              <option value="ninguno">Normal / Sin deuda</option>
+              <option value="me_debe">Me lo debe</option>
+              <option value="le_debo">Se lo debo</option>
+              <option value="pagado">Pagado</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label for="md-tipo-cambio">Balance cambio</label>
-          <select id="md-tipo-cambio">
-            <option value="ninguno">Normal / Sin deuda</option>
-            <option value="me_debe">Me lo debe</option>
-            <option value="le_debo">Se lo debo</option>
-            <option value="pagado">Pagado</option>
-          </select>
+        <div class="md-checks">
+          <label class="checkbox-row"><input type="checkbox" id="md-festivo"><span>🚩 <strong>Festivo ordinario</strong></span></label>
+          <label class="checkbox-row"><input type="checkbox" id="md-festivo-especial"><span>⭐ <strong>Festivo Especial SAS</strong> (24/25/31 dic, 1/6 ene)</span></label>
         </div>
-      </div>
-      <div class="md-checks">
-        <label class="checkbox-row"><input type="checkbox" id="md-festivo"><span>🚩 <strong>Festivo ordinario</strong></span></label>
-        <label class="checkbox-row"><input type="checkbox" id="md-festivo-especial"><span>⭐ <strong>Festivo Especial SAS</strong> (24/25/31 dic, 1/6 ene)</span></label>
-      </div>
-      <div class="md-field">
-        <label for="md-explicacion">Nota adicional (opcional)</label>
-        <textarea id="md-explicacion" rows="1" placeholder="Observaciones, motivo del cambio..."></textarea>
-      </div>
-      <div class="md-actions">
-        <button type="button" class="btn btn-primary" id="btn-guardar-turno-dia" onclick="tmGuardarNuevoTurnoDia()">Añadir turno al día</button>
-        <button type="button" class="btn btn-outline" id="btn-cerrar-dia" onclick="tmCerrarModal('modal-dia')">Cerrar</button>
-        <button type="button" class="btn btn-outline" id="btn-cancelar-edicion" onclick="tmCancelarEdicionTurno()" style="display:none;">Cancelar edición</button>
+        <div class="md-field">
+          <label for="md-explicacion">Nota adicional (opcional)</label>
+          <textarea id="md-explicacion" rows="1" placeholder="Observaciones, motivo del cambio..."></textarea>
+        </div>
+        <div class="md-actions">
+          <button type="button" class="btn btn-primary" id="btn-guardar-turno-dia" onclick="tmGuardarNuevoTurnoDia()">Añadir turno al día</button>
+          <button type="button" class="btn btn-outline" id="btn-cerrar-dia" onclick="tmCerrarModal('modal-dia')">Cerrar</button>
+          <button type="button" class="btn btn-outline" id="btn-cancelar-edicion" onclick="tmCancelarEdicionTurno()" style="display:none;">Cancelar edición</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1221,15 +1260,23 @@
 
     function tmCancelarEdicionTurno() {
       itemEditandoId = null;
-      var btnGuardar = document.getElementById('btn-guardar-turno-dia'), btnCancelar = document.getElementById('btn-cancelar-edicion');
+      var formBox = document.getElementById('md-form-box');
+      var badge = document.getElementById('md-mode-badge');
+      var btnGuardar = document.getElementById('btn-guardar-turno-dia');
+      var btnCancelar = document.getElementById('btn-cancelar-edicion');
+
+      if (formBox) formBox.classList.remove('modo-editar');
+      if (badge) badge.textContent = '➕ Nuevo turno';
       if (btnGuardar) btnGuardar.textContent = 'Añadir turno al día';
       if (btnCancelar) btnCancelar.style.display = 'none';
+
       document.getElementById('md-persona').value = '';
       document.getElementById('md-tipo-cambio').value = 'ninguno';
       document.getElementById('md-festivo').checked = false;
       document.getElementById('md-festivo-especial').checked = tmEsFestivoEspecialSAS(diaEditando);
       document.getElementById('md-explicacion').value = '';
       document.getElementById('md-error').style.display = 'none';
+      tmRenderListaTurnosDia();
     }
 
     function tmAbrirModalDia(key) {
@@ -1244,7 +1291,7 @@
       });
       document.getElementById('md-origen').value = 'empresa';
       document.getElementById('md-servicio').value = (state.centro && state.centro.servicio) ? state.centro.servicio : '';
-      tmCancelarEdicionTurno(); tmRenderListaTurnosDia();
+      tmCancelarEdicionTurno();
       document.getElementById('modal-dia').style.display = 'flex';
     }
 
@@ -1260,9 +1307,15 @@
       document.getElementById('md-festivo').checked = !!item.festivo;
       document.getElementById('md-festivo-especial').checked = !!item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando);
       document.getElementById('md-explicacion').value = item.explicacion || '';
+
+      var formBox = document.getElementById('md-form-box');
+      var badge = document.getElementById('md-mode-badge');
+      if (formBox) formBox.classList.add('modo-editar');
+      if (badge) badge.textContent = '✏️ Editando turno';
       document.getElementById('btn-guardar-turno-dia').textContent = 'Guardar cambios';
       document.getElementById('btn-cancelar-edicion').style.display = 'block';
       document.getElementById('md-error').style.display = 'none';
+      tmRenderListaTurnosDia();
     }
 
     function tmRenderListaTurnosDia() {
@@ -1272,7 +1325,9 @@
       lista.forEach(function (item) {
         var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0;
         totalHoras += h;
-        var div = document.createElement('div'); div.className = 'dia-item'; div.style.borderLeftColor = t ? t.color : '#64748b';
+        var div = document.createElement('div');
+        div.className = 'dia-item' + (itemEditandoId && String(item.id) === String(itemEditandoId) ? ' editando' : '');
+        div.style.borderLeftColor = t ? t.color : '#64748b';
         var head = document.createElement('div'); head.className = 'dia-item-head';
         var title = document.createElement('strong');
         title.textContent = (t ? t.code + ' · ' + t.name : item.code) + ' (' + h + ' h)' + ((item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando)) ? ' ⭐' : (item.festivo ? ' 🚩' : ''));
@@ -1324,7 +1379,7 @@
         if (idx >= 0) state.asignaciones[diaEditando][idx] = datosTurno;
         else state.asignaciones[diaEditando].push(datosTurno);
       } else state.asignaciones[diaEditando].push(datosTurno);
-      tmGuardarEstado(); tmCancelarEdicionTurno(); tmRenderListaTurnosDia(); tmRenderCalendario();
+      tmGuardarEstado(); tmCancelarEdicionTurno(); tmRenderCalendario();
       if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); }
     }
 
@@ -1333,7 +1388,8 @@
       state.asignaciones[diaEditando] = lista.filter(function (i) { return String(i.id) !== String(id); });
       if (!state.asignaciones[diaEditando].length) delete state.asignaciones[diaEditando];
       if (itemEditandoId && String(itemEditandoId) === String(id)) tmCancelarEdicionTurno();
-      tmGuardarEstado(); tmRenderListaTurnosDia(); tmRenderCalendario();
+      else tmRenderListaTurnosDia();
+      tmGuardarEstado(); tmRenderCalendario();
       if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); }
     }
 
