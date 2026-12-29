@@ -1072,23 +1072,45 @@
       </div>
 
       <div id="subpanel-cfg-jornada" class="sub-panel active">
-        <h3 style="margin:0 0 6px;">⚙️ Configuraciones de jornada — <span id="config-mes-label" style="text-transform:capitalize;"></span></h3>
-        <p style="font-size:13px; color:var(--muted); margin-top:0;">Estos valores se aplican al mes que tienes visible en el calendario. Al cambiar de mes en el calendario, estos campos se actualizarán automáticamente para ese mes.</p>
-        <div class="form-grid">
-          <div><label for="cfg-nombre-usuario">Nombre del usuario</label><input type="text" id="cfg-nombre-usuario" placeholder="Ej: Juan Pérez"></div>
-          <div><label for="cfg-horas-anuales">1. Total Horas Anuales</label><input type="number" id="cfg-horas-anuales" step="0.5" min="0" value="1600" oninput="tmPrevisualizarHorasMesAuto()"></div>
-          <div>
-            <label for="cfg-horas-mes">2. Total Horas Mes (editable mes a mes)</label>
-            <input type="number" id="cfg-horas-mes" step="0.01" min="0">
-            <div style="font-size:11px; color:var(--muted); margin-top:3px;" id="cfg-horas-mes-nota">Calculado automáticamente (Anuales / 12 × % contrato)</div>
+        <!-- Grupo 1: Usuario y Convenio Anual -->
+        <div class="md-form-box" style="margin-top:0;">
+          <div class="md-mode-badge">👤 Grupo 1 · Usuario y Convenio</div>
+          <div class="md-row-2">
+            <div>
+              <label for="cfg-nombre-usuario">Nombre del usuario</label>
+              <input type="text" id="cfg-nombre-usuario" placeholder="Ej: Juan Pérez">
+            </div>
+            <div>
+              <label for="cfg-horas-anuales">Total Horas Anuales Convenio</label>
+              <input type="number" id="cfg-horas-anuales" step="0.5" min="0" value="1600" oninput="tmPrevisualizarHorasMesAuto()">
+            </div>
           </div>
-          <div><label for="cfg-porcentaje">3. Porcentaje Contratado (%)</label><input type="number" id="cfg-porcentaje" step="1" min="1" max="200" value="100" oninput="tmPrevisualizarHorasMesAuto()"></div>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" class="btn btn-primary" id="btn-guardar-config" onclick="tmGuardarConfig()">Guardar configuración de este mes</button>
-          <button type="button" class="btn btn-outline" id="btn-reset-horas-mes" onclick="tmResetHorasMesAuto()">Restablecer cálculo automático (Anuales / 12)</button>
+
+        <!-- Grupo 2: Porcentaje y Objetivo Mensual -->
+        <div class="md-form-box">
+          <div class="md-mode-badge">📊 Grupo 2 · <span id="config-mes-label" style="text-transform:capitalize;"></span></div>
+          <div class="md-row-2">
+            <div>
+              <label for="cfg-porcentaje">Porcentaje contratado (%)</label>
+              <input type="number" id="cfg-porcentaje" step="1" min="1" max="200" value="100" oninput="tmPrevisualizarHorasMesAuto(true)">
+            </div>
+            <div>
+              <label for="cfg-horas-mes">Total Horas Mes (editable)</label>
+              <input type="number" id="cfg-horas-mes" step="0.01" min="0">
+            </div>
+          </div>
+          <div style="font-size:11px; color:var(--muted); margin:-2px 0 6px;" id="cfg-horas-mes-nota">Calculado automáticamente (Anuales / 12 × % contrato)</div>
+          <div class="md-row-2" style="margin-bottom:4px;">
+            <button type="button" class="btn btn-primary" id="btn-guardar-config-mes" onclick="tmGuardarConfig('mes')">Guardar: mes en curso</button>
+            <button type="button" class="btn btn-primary" id="btn-guardar-config-resto" onclick="tmGuardarConfig('resto')" style="background:#0369a1;">Guardar: resto año</button>
+          </div>
+          <div class="md-actions" style="grid-template-columns:1fr; margin-top:4px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-reset-horas-mes" onclick="tmResetHorasMesAuto()">↺ Restablecer cálculo automático (Anuales / 12)</button>
+          </div>
         </div>
-        <div id="config-backup-status" class="backup-status-box warn">
+
+        <div id="config-backup-status" class="backup-status-box warn" style="margin-top:8px; padding:7px 10px; font-size:12px;">
           💾 Última copia de seguridad: <strong>ninguna registrada en este dispositivo</strong>.
         </div>
       </div>
@@ -1571,31 +1593,56 @@
       tmRenderEstadoBackup();
     }
 
-    function tmPrevisualizarHorasMesAuto() {
+    function tmPrevisualizarHorasMesAuto(forzar) {
       var mk = tmMesKey(vistaFecha);
-      if (tmGetConfigMes(mk).hasManual) return;
+      if (!forzar && tmGetConfigMes(mk).hasManual) return;
       var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value) || 0;
       var porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value) || 0;
       document.getElementById('cfg-horas-mes').value = tmRound2((anuales / 12) * (porcentaje / 100));
     }
 
-    function tmGuardarConfig() {
+    function tmGuardarConfig(alcance) {
       var mk = tmMesKey(vistaFecha);
+      var y = vistaFecha.getFullYear();
+      var mesInicio = vistaFecha.getMonth() + 1;
       var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value);
       var horasMesInput = parseFloat(document.getElementById('cfg-horas-mes').value);
       var porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value);
-      if (isNaN(anuales) || anuales < 0) return alert('Introduce un valor válido en Total Horas Anuales.');
+
+      if (isNaN(anuales) || anuales < 0) return alert('Introduce un valor válido en Total Horas Anuales Convenio.');
       if (isNaN(porcentaje) || porcentaje <= 0) return alert('Introduce un Porcentaje Contratado válido.');
+
       if (!state.config || typeof state.config !== 'object') state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
       if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {};
+
       var inputUserSave = document.getElementById('cfg-nombre-usuario');
       if (inputUserSave) state.config.usuario = inputUserSave.value.trim();
       state.config.horasAnuales = tmRound2(anuales);
+
       var autoMes = tmRound2((anuales / 12) * (porcentaje / 100));
       var esManual = !isNaN(horasMesInput) && Math.abs(horasMesInput - autoMes) > 0.001;
-      state.config.porMes[mk] = { porcentaje: tmRound2(porcentaje), horasMesManual: esManual ? tmRound2(horasMesInput) : null };
-      tmGuardarEstado(); tmGuardarHistoricoMes(mk); tmRenderCentro(); tmRenderConfig(); tmActualizarResumenPrincipal();
-      alert('Configuración guardada para ' + mk + '.');
+      var valorManual = esManual ? tmRound2(horasMesInput) : null;
+
+      if (alcance === 'resto') {
+        for (var m = mesInicio; m <= 12; m++) {
+          var mkIter = y + '-' + String(m).padStart(2, '0');
+          state.config.porMes[mkIter] = { porcentaje: tmRound2(porcentaje), horasMesManual: valorManual };
+          tmGuardarHistoricoMes(mkIter);
+        }
+        tmGuardarEstado();
+        tmRenderCentro();
+        tmRenderConfig();
+        tmActualizarResumenPrincipal();
+        alert('Configuración guardada desde ' + mk + ' hasta diciembre de ' + y + '.');
+      } else {
+        state.config.porMes[mk] = { porcentaje: tmRound2(porcentaje), horasMesManual: valorManual };
+        tmGuardarEstado();
+        tmGuardarHistoricoMes(mk);
+        tmRenderCentro();
+        tmRenderConfig();
+        tmActualizarResumenPrincipal();
+        alert('Configuración guardada para el mes en curso (' + mk + ').');
+      }
     }
 
     function tmResetHorasMesAuto() {
