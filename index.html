@@ -22,6 +22,121 @@
       --radius: 12px;
     }
 
+    /* Variables y estilos para Modo Oscuro */
+    body.dark-mode {
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --danger: #f87171;
+      --success: #4ade80;
+    }
+
+    body.dark-mode .btn-outline {
+      background: #1e293b;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    body.dark-mode .btn-outline:hover { background: #334155; }
+    body.dark-mode .btn-danger { background: #450a0a; color: #fca5a5; border-color: #7f1d1d; }
+    body.dark-mode .btn-danger:hover { background: #7f1d1d; }
+
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background: #0f172a;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    body.dark-mode .cal-day,
+    body.dark-mode .mini-day {
+      background: #0f172a;
+      border-color: #334155;
+      color: var(--text);
+    }
+    body.dark-mode .cal-day.empty,
+    body.dark-mode .mini-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+    body.dark-mode .mini-mes,
+    body.dark-mode .stat-card,
+    body.dark-mode .desglose-box,
+    body.dark-mode .rango-box,
+    body.dark-mode .dia-item,
+    body.dark-mode .modal {
+      background: #1e293b;
+      color: var(--text);
+    }
+    body.dark-mode .md-form-box {
+      background: #0c2235;
+      border-color: #0369a1;
+    }
+    body.dark-mode .md-mode-badge {
+      background: #0369a1;
+      color: #e0f2fe;
+    }
+    body.dark-mode .md-form-box.modo-editar {
+      background: #2b1d07;
+      border-color: #d97706;
+    }
+    body.dark-mode .md-form-box.modo-editar .md-mode-badge {
+      background: #92400e;
+      color: #fef3c7;
+    }
+    body.dark-mode .dia-item.editando {
+      background: #2b1d07;
+      outline-color: #f59e0b;
+    }
+    body.dark-mode #hist-tbody tr:nth-child(even) {
+      background: #0f172a;
+    }
+    body.dark-mode .hist-total-row td {
+      background: #0c2235 !important;
+      color: var(--text);
+    }
+    body.dark-mode .gcal-bar {
+      background: #0c2235;
+      border-color: #0369a1;
+      color: #bae6fd;
+    }
+    body.dark-mode footer.backup-notice {
+      background: #2b1d07;
+      border-color: #78350f;
+      color: #fde68a;
+    }
+    body.dark-mode .backup-status-box {
+      background: #052e16;
+      border-color: #166534;
+      color: #bbf7d0;
+    }
+    body.dark-mode .backup-status-box.warn {
+      background: #2b1d07;
+      border-color: #78350f;
+      color: #fde68a;
+    }
+    body.dark-mode .centro-info { color: #4ade80; }
+    body.dark-mode .centro-info:hover { color: #86efac; }
+    body.dark-mode .pill-empresa { background: #0c4a6e; color: #bae6fd; }
+    body.dark-mode .pill-comprado { background: #4c1d95; color: #ddd6fe; }
+    body.dark-mode .error-msg { background: #450a0a; border-color: #7f1d1d; color: #fca5a5; }
+    body.dark-mode .resumen-fila.compradas strong { color: #c4b5fd; }
+    body.dark-mode #subpanel-limpiar-rueda .md-form-box {
+      background: #2a0a0a;
+      border-color: #7f1d1d;
+    }
+    body.dark-mode #subpanel-limpiar-rueda .md-mode-badge {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+    body.dark-mode #subpanel-limpiar-rueda p {
+      color: #fca5a5;
+    }
+
     * { box-sizing: border-box; }
 
     body {
@@ -30,6 +145,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+      transition: background 0.2s, color 0.2s;
     }
 
     .container { max-width: 1024px; margin: 0 auto; padding: 16px; }
@@ -167,6 +283,17 @@
     }
     .sub-tabs button {
       padding: 9px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .sub-tabs-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 8px;
+    }
+    .sub-tabs-3 button {
+      padding: 10px 6px;
       font-size: 13px;
       border-radius: 8px;
     }
@@ -495,7 +622,7 @@
 
     @media print {
       nav.tabs, .backup-actions-bar, .gcal-bar, footer.backup-notice, .no-print { display: none !important; }
-      body { background: #fff; }
+      body, body.dark-mode { background: #fff !important; color: #000 !important; --card: #fff; --text: #000; --border: #cbd5e1; }
       body:not(.printing-desglose) .panel { display: none !important; }
       body:not(.printing-desglose) .panel.active {
         display: block !important;
@@ -939,24 +1066,46 @@
     </section>
 
     <section id="panel-config" class="panel">
-      <h3>⚙️ Configuraciones de jornada — <span id="config-mes-label" style="text-transform:capitalize;"></span></h3>
-      <p style="font-size:13px; color:var(--muted); margin-top:0;">Estos valores se aplican al mes que tienes visible en el calendario. Al cambiar de mes en el calendario, estos campos se actualizarán automáticamente para ese mes.</p>
-      <div class="form-grid">
-        <div><label for="cfg-nombre-usuario">Nombre del usuario</label><input type="text" id="cfg-nombre-usuario" placeholder="Ej: Juan Pérez"></div>
-        <div><label for="cfg-horas-anuales">1. Total Horas Anuales</label><input type="number" id="cfg-horas-anuales" step="0.5" min="0" value="1600" oninput="tmPrevisualizarHorasMesAuto()"></div>
-        <div>
-          <label for="cfg-horas-mes">2. Total Horas Mes (editable mes a mes)</label>
-          <input type="number" id="cfg-horas-mes" step="0.01" min="0">
-          <div style="font-size:11px; color:var(--muted); margin-top:3px;" id="cfg-horas-mes-nota">Calculado automáticamente (Anuales / 12 × % contrato)</div>
+      <div class="sub-tabs no-print">
+        <button type="button" class="btn btn-primary" id="btn-cfg-jornada" onclick="tmCambiarSubTabConfig('jornada')">⚙️ Jornada y Usuario</button>
+        <button type="button" class="btn btn-outline" id="btn-cfg-oscuro" onclick="tmCambiarSubTabConfig('oscuro')">🌙 Modo Oscuro</button>
+      </div>
+
+      <div id="subpanel-cfg-jornada" class="sub-panel active">
+        <h3 style="margin:0 0 6px;">⚙️ Configuraciones de jornada — <span id="config-mes-label" style="text-transform:capitalize;"></span></h3>
+        <p style="font-size:13px; color:var(--muted); margin-top:0;">Estos valores se aplican al mes que tienes visible en el calendario. Al cambiar de mes en el calendario, estos campos se actualizarán automáticamente para ese mes.</p>
+        <div class="form-grid">
+          <div><label for="cfg-nombre-usuario">Nombre del usuario</label><input type="text" id="cfg-nombre-usuario" placeholder="Ej: Juan Pérez"></div>
+          <div><label for="cfg-horas-anuales">1. Total Horas Anuales</label><input type="number" id="cfg-horas-anuales" step="0.5" min="0" value="1600" oninput="tmPrevisualizarHorasMesAuto()"></div>
+          <div>
+            <label for="cfg-horas-mes">2. Total Horas Mes (editable mes a mes)</label>
+            <input type="number" id="cfg-horas-mes" step="0.01" min="0">
+            <div style="font-size:11px; color:var(--muted); margin-top:3px;" id="cfg-horas-mes-nota">Calculado automáticamente (Anuales / 12 × % contrato)</div>
+          </div>
+          <div><label for="cfg-porcentaje">3. Porcentaje Contratado (%)</label><input type="number" id="cfg-porcentaje" step="1" min="1" max="200" value="100" oninput="tmPrevisualizarHorasMesAuto()"></div>
         </div>
-        <div><label for="cfg-porcentaje">3. Porcentaje Contratado (%)</label><input type="number" id="cfg-porcentaje" step="1" min="1" max="200" value="100" oninput="tmPrevisualizarHorasMesAuto()"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-primary" id="btn-guardar-config" onclick="tmGuardarConfig()">Guardar configuración de este mes</button>
+          <button type="button" class="btn btn-outline" id="btn-reset-horas-mes" onclick="tmResetHorasMesAuto()">Restablecer cálculo automático (Anuales / 12)</button>
+        </div>
+        <div id="config-backup-status" class="backup-status-box warn">
+          💾 Última copia de seguridad: <strong>ninguna registrada en este dispositivo</strong>.
+        </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="btn btn-primary" id="btn-guardar-config" onclick="tmGuardarConfig()">Guardar configuración de este mes</button>
-        <button type="button" class="btn btn-outline" id="btn-reset-horas-mes" onclick="tmResetHorasMesAuto()">Restablecer cálculo automático (Anuales / 12)</button>
-      </div>
-      <div id="config-backup-status" class="backup-status-box warn">
-        💾 Última copia de seguridad: <strong>ninguna registrada en este dispositivo</strong>.
+
+      <div id="subpanel-cfg-oscuro" class="sub-panel">
+        <div class="md-form-box">
+          <div class="md-mode-badge">🌙 Modo Oscuro</div>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 8px;">
+            Elige cómo quieres visualizar <strong>SaniTurn</strong>. En <strong>Automático</strong> seguirá la configuración de tu dispositivo.
+          </p>
+          <div class="sub-tabs-3">
+            <button type="button" class="btn btn-outline" id="btn-dark-auto" onclick="tmSetModoOscuro('auto')">🔄 Automático</button>
+            <button type="button" class="btn btn-outline" id="btn-dark-si" onclick="tmSetModoOscuro('si')">🌙 Sí</button>
+            <button type="button" class="btn btn-outline" id="btn-dark-no" onclick="tmSetModoOscuro('no')">☀️ No</button>
+          </div>
+          <div id="dark-mode-status" style="font-size:12px; color:var(--muted); text-align:center; margin-top:6px;"></div>
+        </div>
       </div>
     </section>
 
@@ -1118,6 +1267,7 @@
     var STORAGE_KEY = 'turnosmed_data_v2';
     var AVISO_HIDE_KEY = 'turnosmed_ocultar_aviso_backup';
     var LAST_BACKUP_KEY = 'saniturn_ultima_copia_json';
+    var DARK_MODE_KEY = 'saniturn_modo_oscuro';
     var DEFAULT_STATE = {
       centro: { tipo: 'Hospital', nombre: '', servicio: '' },
       turnos: [
@@ -1140,6 +1290,69 @@
     var vistaCalendario = 'mes';
     var volverAHistorico = false;
     window._saldoCompanerosData = {};
+
+    function tmAplicarModoOscuro(modo) {
+      var pref = modo;
+      if (!pref) {
+        try { pref = localStorage.getItem(DARK_MODE_KEY) || 'auto'; } catch (e) { pref = 'auto'; }
+      }
+      var usarOscuro = false;
+      if (pref === 'si') usarOscuro = true;
+      else if (pref === 'no') usarOscuro = false;
+      else {
+        usarOscuro = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+      document.body.classList.toggle('dark-mode', usarOscuro);
+
+      var bAuto = document.getElementById('btn-dark-auto');
+      var bSi = document.getElementById('btn-dark-si');
+      var bNo = document.getElementById('btn-dark-no');
+      if (bAuto) bAuto.className = (pref === 'auto') ? 'btn btn-primary' : 'btn btn-outline';
+      if (bSi) bSi.className = (pref === 'si') ? 'btn btn-primary' : 'btn btn-outline';
+      if (bNo) bNo.className = (pref === 'no') ? 'btn btn-primary' : 'btn btn-outline';
+
+      var st = document.getElementById('dark-mode-status');
+      if (st) {
+        var txt = pref === 'auto'
+          ? ('Modo actual: Automático (ahora ' + (usarOscuro ? 'oscuro' : 'claro') + ' según tu dispositivo).')
+          : (pref === 'si' ? 'Modo actual: Oscuro activado manualmente.' : 'Modo actual: Claro activado manualmente.');
+        st.textContent = txt;
+      }
+    }
+
+    function tmSetModoOscuro(modo) {
+      try { localStorage.setItem(DARK_MODE_KEY, modo); } catch (e) {}
+      tmAplicarModoOscuro(modo);
+    }
+
+    if (window.matchMedia) {
+      try {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          var pref = 'auto';
+          try { pref = localStorage.getItem(DARK_MODE_KEY) || 'auto'; } catch (e) {}
+          if (pref === 'auto') tmAplicarModoOscuro('auto');
+        });
+      } catch (e) {}
+    }
+
+    function tmCambiarSubTabConfig(sub) {
+      var btnJ = document.getElementById('btn-cfg-jornada');
+      var btnO = document.getElementById('btn-cfg-oscuro');
+      var pJ = document.getElementById('subpanel-cfg-jornada');
+      var pO = document.getElementById('subpanel-cfg-oscuro');
+      if (sub === 'oscuro') {
+        btnJ.className = 'btn btn-outline';
+        btnO.className = 'btn btn-primary';
+        pJ.classList.remove('active');
+        pO.classList.add('active');
+        tmAplicarModoOscuro();
+      } else {
+        btnJ.className = 'btn btn-primary';
+        btnO.className = 'btn btn-outline';
+        pO.classList.remove('active');
+        pJ.classList.add('active');
+      }
+    }
 
     function tmRound2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
     function tmMesKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
@@ -2119,6 +2332,7 @@
     }
 
     function tmIniciarApp() {
+      tmAplicarModoOscuro();
       var hoy = new Date();
       try {
         document.getElementById('r-start').value = tmFmtFecha(hoy);
