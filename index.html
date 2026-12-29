@@ -158,7 +158,7 @@
     }
     .panel.active { display: block; }
 
-    /* Sub-botonera dentro de "Turnos y Centro" */
+    /* Sub-botoneras (Turnos y Centro, Rueda / Patrón, Informes) */
     .sub-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -170,8 +170,31 @@
       font-size: 13px;
       border-radius: 8px;
     }
+    .sub-tabs-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sub-tabs-4 button {
+      padding: 7px 6px;
+      font-size: 11.5px;
+      min-height: 36px;
+      line-height: 1.15;
+    }
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
+
+    /* Sombreado alterno (cebra) y fila de sumatoria en Histórico mensual */
+    #hist-tbody tr:nth-child(even) {
+      background: #f1f5f9;
+    }
+    .hist-total-row td {
+      background: #e0f2fe !important;
+      border-top: 2px solid var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+    }
 
     .shift-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
     .vista-switch { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
@@ -344,7 +367,7 @@
     .pill-empresa { background: #e0f2fe; color: #0369a1; }
     .pill-comprado { background: #f3e8ff; color: #6d28d9; }
 
-    /* Diseño compacto compartido (Modal de día + Turnos y Centro) */
+    /* Diseño compacto compartido (Modal de día + Turnos y Centro + Rueda + Informes) */
     .md-modal { padding: 14px 16px; }
     .md-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .md-header h3 { margin: 0; font-size: 16px; }
@@ -359,7 +382,6 @@
     .md-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 8px; }
     .md-actions #btn-cancelar-edicion { grid-column: 1 / -1; }
 
-    /* Diferenciación visual: Modo Crear (azul) vs. Modo Editar (ámbar) */
     .md-form-box {
       border-radius: 10px;
       padding: 10px 12px;
@@ -443,7 +465,8 @@
       }
       body.printing-desglose .resumen-mes-box, body.printing-desglose .panel { display: none !important; }
       body.printing-desglose #panel-estadisticas { display: block !important; border: none; box-shadow: none; }
-      body.printing-desglose #panel-estadisticas > *:not(#stats-desglose) { display: none !important; }
+      body.printing-desglose #panel-estadisticas > *:not(#subpanel-inf-mes) { display: none !important; }
+      body.printing-desglose #subpanel-inf-mes > *:not(#stats-desglose) { display: none !important; }
       body.printing-desglose #stats-desglose { display: block !important; border: none; background: #fff; }
       .cal-day { min-height: 85px; break-inside: avoid; }
     }
@@ -555,6 +578,9 @@
       .dia-lista { max-height: 18vh; margin-bottom: 4px; }
       .dia-item { padding: 5px 8px; }
       .dia-item-actions .btn-sm { min-height: 24px; padding: 2px 6px; font-size: 11px; }
+      .stats-grid { gap: 6px; }
+      .stat-card { padding: 8px; }
+      .stat-card .value { font-size: 18px; }
     }
 
     @media (max-width: 400px) {
@@ -686,107 +712,159 @@
     </section>
 
     <section id="panel-rueda" class="panel">
-      <h3>🔁 Aplicar rueda o patrón automático</h3>
-      <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid var(--primary); border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:13px; color:#0c4a6e;">
-        <strong>ℹ️ ¿Cómo funciona?</strong>
-        <ul style="margin:6px 0 0 18px; padding:0;">
-          <li>Separa cada <strong>día</strong> con una <strong>coma (,)</strong> — por ejemplo: <code>M, T, N, L, L</code>.</li>
-          <li>Si un mismo día haces <strong>varios turnos</strong>, únelos con un signo <strong>+</strong> — por ejemplo: <code>M+N, L, T, M+T, L</code>.</li>
-          <li>Al llegar al final de la secuencia, el patrón se repite automáticamente durante el número de días que elijas.</li>
-        </ul>
+      <div class="sub-tabs no-print">
+        <button type="button" class="btn btn-primary" id="btn-sub-crear-rueda" onclick="tmCambiarSubTabRueda('crear')">🔁 Crear Rueda / Patrón</button>
+        <button type="button" class="btn btn-outline" id="btn-sub-limpiar-rueda" onclick="tmCambiarSubTabRueda('limpiar')">🧹 Limpiar mes o rango</button>
       </div>
-      <div class="form-grid">
-        <div><label for="r-seq">Secuencia de códigos</label><input type="text" id="r-seq" placeholder="Ej: M+N, L, T, M+T, L"></div>
-        <div><label for="r-start">Fecha de inicio</label><input type="date" id="r-start"></div>
-        <div><label for="r-days">Número de días a rellenar</label><input type="number" id="r-days" min="1" max="366" value="30"></div>
-      </div>
-      <button type="button" class="btn btn-primary" id="btn-aplicar-rueda" onclick="tmAplicarRueda()">Aplicar patrón al calendario</button>
 
-      <div class="rango-box" style="margin-top:20px; border-left:4px solid var(--danger);">
-        <h3 style="margin-top:0; color:var(--danger);">🧹 Limpiar turnos de un mes o rango</h3>
-        <p style="font-size:13px; color:var(--muted); margin-top:0;">
-          Útil si te has equivocado al aplicar una rueda o patrón y quieres borrar varios días de golpe sin ir uno por uno.
-        </p>
-        <div class="form-grid" style="align-items:end;">
-          <div><label for="clr-inicio">Desde fecha</label><input type="date" id="clr-inicio"></div>
-          <div><label for="clr-fin">Hasta fecha</label><input type="date" id="clr-fin"></div>
-          <div><button type="button" class="btn btn-danger" onclick="tmLimpiarRango()" style="width:100%;">🗑️ Borrar rango</button></div>
+      <div id="subpanel-crear-rueda" class="sub-panel active">
+        <div class="md-form-box">
+          <div class="md-mode-badge">🔁 Crear rueda o patrón automático</div>
+          <div style="background:#e0f2fe; border-left:3px solid var(--primary); border-radius:6px; padding:6px 10px; margin-bottom:8px; font-size:11.5px; color:#0c4a6e; line-height:1.35;">
+            <strong>ℹ️ ¿Cómo funciona?</strong> Separa cada día con <strong>coma (,)</strong> (ej: <code>M, T, N, L, L</code>). Para varios turnos en un día, únelos con <strong>+</strong> (ej: <code>M+N, L, T</code>). Se repite automáticamente.
+          </div>
+          <div class="md-field">
+            <label for="r-seq">Secuencia de códigos</label>
+            <input type="text" id="r-seq" placeholder="Ej: M+N, L, T, M+T, L">
+          </div>
+          <div class="md-row-2">
+            <div>
+              <label for="r-start">Fecha de inicio</label>
+              <input type="date" id="r-start">
+            </div>
+            <div>
+              <label for="r-days">N.º de días</label>
+              <input type="number" id="r-days" min="1" max="366" value="30">
+            </div>
+          </div>
+          <div class="md-actions" style="grid-template-columns:1fr;">
+            <button type="button" class="btn btn-primary" id="btn-aplicar-rueda" onclick="tmAplicarRueda()">Aplicar patrón al calendario</button>
+          </div>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="tmLimpiarMesVisible()">Borrar todo el mes visible en el calendario</button>
+      </div>
+
+      <div id="subpanel-limpiar-rueda" class="sub-panel">
+        <div class="md-form-box" style="border-color:#fecaca; background:#fef2f2;">
+          <div class="md-mode-badge" style="background:#fee2e2; color:#991b1b;">🧹 Limpiar turnos</div>
+          <p style="font-size:12px; color:#7f1d1d; margin:0 0 8px;">
+            Borra varios días de golpe si te has equivocado al aplicar una rueda o patrón.
+          </p>
+          <div class="md-row-2">
+            <div>
+              <label for="clr-inicio">Desde fecha</label>
+              <input type="date" id="clr-inicio">
+            </div>
+            <div>
+              <label for="clr-fin">Hasta fecha</label>
+              <input type="date" id="clr-fin">
+            </div>
+          </div>
+          <div class="md-actions" style="grid-template-columns:1fr;">
+            <button type="button" class="btn btn-danger" onclick="tmLimpiarRango()">🗑️ Borrar rango seleccionado</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="tmLimpiarMesVisible()">Borrar todo el mes visible en el calendario</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="panel-estadisticas" class="panel">
-      <h3>📊 Informes — Resumen del mes visible (<span id="stats-mes-label"></span>)</h3>
-      <div class="stats-grid" id="stats-cards"></div>
-      <div class="stats-grid" id="stats-extras" style="margin-top:8px;"></div>
-
-      <div id="stats-desglose" class="desglose-box">
-        <div class="desglose-header">
-          <h4 id="desglose-titulo" style="margin:0; font-size:15px;">Detalle de turnos</h4>
-          <div class="no-print" style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-outline btn-sm" id="btn-print-desglose" onclick="tmImprimirDesglose()">🖨️ Imprimir / PDF</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-cerrar-desglose" onclick="document.getElementById('stats-desglose').classList.remove('open')">Cerrar</button>
-          </div>
-        </div>
-        <table>
-          <thead><tr><th>Fecha</th><th>Turno</th><th>Origen</th><th>Servicio / Persona</th><th>Horas</th></tr></thead>
-          <tbody id="desglose-tbody"></tbody>
-        </table>
+      <div class="sub-tabs-4 no-print">
+        <button type="button" class="btn btn-primary" id="btn-inf-mes" onclick="tmCambiarSubTabInformes('mes')">📅 Resumen del mes</button>
+        <button type="button" class="btn btn-outline" id="btn-inf-saldo" onclick="tmCambiarSubTabInformes('saldo')">🤝 Saldo compañeros</button>
+        <button type="button" class="btn btn-outline" id="btn-inf-rango" onclick="tmCambiarSubTabInformes('rango')">📆 Entre fechas</button>
+        <button type="button" class="btn btn-outline" id="btn-inf-hist" onclick="tmCambiarSubTabInformes('hist')">📜 Histórico mensual</button>
       </div>
 
-      <table>
-        <thead><tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr></thead>
-        <tbody id="stats-tbody"></tbody>
-      </table>
+      <div id="subpanel-inf-mes" class="sub-panel active">
+        <h3 style="margin:0 0 8px; font-size:15px;">📊 Resumen de <span id="stats-mes-label"></span></h3>
+        <div class="stats-grid" id="stats-cards" style="margin-bottom:8px;"></div>
+        <div class="stats-grid" id="stats-extras" style="margin-top:4px; margin-bottom:10px;"></div>
 
-      <div class="rango-box" style="margin-top:18px;">
-        <h3 style="margin-top:0;">🤝 Saldo de cambios con compañeros (acumulado)</h3>
-        <p style="font-size:12px; color:var(--muted); margin-top:0;">Pulsa sobre el nombre de un compañero/a para ver los días exactos a los que corresponden los cambios.</p>
-        <table>
-          <thead><tr><th>Compañero/a</th><th>Balance de turnos</th><th>Balance de horas</th></tr></thead>
-          <tbody id="saldo-companeros-tbody"></tbody>
-        </table>
-        <div id="saldo-detalle-box" class="desglose-box" style="margin-top:12px;">
+        <div id="stats-desglose" class="desglose-box">
           <div class="desglose-header">
-            <h4 id="saldo-detalle-titulo" style="margin:0; font-size:14px;">Detalle de cambios</h4>
-            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('saldo-detalle-box').classList.remove('open')">Cerrar</button>
+            <h4 id="desglose-titulo" style="margin:0; font-size:14px;">Detalle de turnos</h4>
+            <div class="no-print" style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-print-desglose" onclick="tmImprimirDesglose()">🖨️ Imprimir / PDF</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-cerrar-desglose" onclick="document.getElementById('stats-desglose').classList.remove('open')">Cerrar</button>
+            </div>
           </div>
           <table>
-            <thead><tr><th>Fecha</th><th>Turno</th><th>Balance</th><th>Horas</th></tr></thead>
-            <tbody id="saldo-detalle-tbody"></tbody>
+            <thead><tr><th>Fecha</th><th>Turno</th><th>Origen</th><th>Servicio / Persona</th><th>Horas</th></tr></thead>
+            <tbody id="desglose-tbody"></tbody>
+          </table>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr></thead>
+            <tbody id="stats-tbody"></tbody>
           </table>
         </div>
       </div>
 
-      <div class="rango-box">
-        <h3 style="margin-top:0;">📆 Acumulado entre fechas</h3>
-        <div class="form-grid" style="align-items:end;">
-          <div><label for="est-fecha-inicio">Fecha inicio</label><input type="date" id="est-fecha-inicio"></div>
-          <div><label for="est-fecha-fin">Fecha final</label><input type="date" id="est-fecha-fin"></div>
-          <div><button type="button" class="btn btn-primary" id="btn-calc-rango" onclick="tmCalcularAcumuladoRango(false)" style="width:100%;">Calcular acumulado</button></div>
+      <div id="subpanel-inf-saldo" class="sub-panel">
+        <div class="md-form-box">
+          <div class="md-mode-badge">🤝 Saldo de cambios con compañeros</div>
+          <p style="font-size:11.5px; color:var(--muted); margin:0 0 6px;">Pulsa sobre un nombre para ver los días exactos.</p>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Compañero/a</th><th>Balance de turnos</th><th>Balance de horas</th></tr></thead>
+              <tbody id="saldo-companeros-tbody"></tbody>
+            </table>
+          </div>
+          <div id="saldo-detalle-box" class="desglose-box" style="margin-top:10px; margin-bottom:0;">
+            <div class="desglose-header">
+              <h4 id="saldo-detalle-titulo" style="margin:0; font-size:13px;">Detalle de cambios</h4>
+              <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('saldo-detalle-box').classList.remove('open')">Cerrar</button>
+            </div>
+            <table>
+              <thead><tr><th>Fecha</th><th>Turno</th><th>Balance</th><th>Horas</th></tr></thead>
+              <tbody id="saldo-detalle-tbody"></tbody>
+            </table>
+          </div>
         </div>
-        <div id="rango-error" class="error-msg"></div>
-        <div class="stats-grid" id="rango-cards" style="margin-bottom:10px;"></div>
-        <div class="stats-grid" id="rango-extras" style="margin-top:8px;"></div>
-        <table id="rango-tabla" style="display:none;">
-          <thead><tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr></thead>
-          <tbody id="rango-tbody"></tbody>
-        </table>
       </div>
 
-      <div class="rango-box">
-        <h3 style="margin-top:0;">📜 Histórico mensual (Diferencia vs. Horas Mes)</h3>
-        <p style="font-size:13px; color:var(--muted); margin-top:0;">Se guarda automáticamente el cierre de cada mes con el objetivo, horas trabajadas y la diferencia en verde o rojo.</p>
-        <div class="form-grid" style="align-items:end;">
-          <div><label for="hist-inicio">Desde (Mes/Año)</label><input type="month" id="hist-inicio"></div>
-          <div><label for="hist-fin">Hasta (Mes/Año)</label><input type="month" id="hist-fin"></div>
-          <div><button type="button" class="btn btn-primary" id="btn-calc-hist" onclick="tmRenderHistorico()" style="width:100%;">Consultar histórico</button></div>
+      <div id="subpanel-inf-rango" class="sub-panel">
+        <div class="md-form-box">
+          <div class="md-mode-badge">📆 Acumulado entre fechas</div>
+          <div class="md-row-2">
+            <div><label for="est-fecha-inicio">Fecha inicio</label><input type="date" id="est-fecha-inicio"></div>
+            <div><label for="est-fecha-fin">Fecha final</label><input type="date" id="est-fecha-fin"></div>
+          </div>
+          <div class="md-actions" style="grid-template-columns:1fr; margin-bottom:8px;">
+            <button type="button" class="btn btn-primary" id="btn-calc-rango" onclick="tmCalcularAcumuladoRango(false)">Calcular acumulado</button>
+          </div>
+          <div id="rango-error" class="error-msg"></div>
+          <div class="stats-grid" id="rango-cards" style="margin-bottom:8px;"></div>
+          <div class="stats-grid" id="rango-extras" style="margin-top:4px; margin-bottom:8px;"></div>
+          <div style="overflow-x:auto;">
+            <table id="rango-tabla" style="display:none;">
+              <thead><tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr></thead>
+              <tbody id="rango-tbody"></tbody>
+            </table>
+          </div>
         </div>
-        <table>
-          <thead><tr><th>Mes</th><th>% Contrato</th><th>Objetivo Mes</th><th>H. Empresa</th><th>H. Compradas</th><th>Diferencia</th></tr></thead>
-          <tbody id="hist-tbody"></tbody>
-        </table>
+      </div>
+
+      <div id="subpanel-inf-hist" class="sub-panel">
+        <div class="md-form-box">
+          <div class="md-mode-badge">📜 Histórico mensual</div>
+          <div class="md-row-2">
+            <div><label for="hist-inicio">Desde (Mes/Año)</label><input type="month" id="hist-inicio"></div>
+            <div><label for="hist-fin">Hasta (Mes/Año)</label><input type="month" id="hist-fin"></div>
+          </div>
+          <div class="md-actions" style="grid-template-columns:1fr; margin-bottom:8px;">
+            <button type="button" class="btn btn-primary" id="btn-calc-hist" onclick="tmRenderHistorico()">Consultar histórico</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Mes</th><th>% Contr.</th><th>Objetivo</th><th>H. Empr.</th><th>H. Comp.</th><th>Diferencia</th></tr></thead>
+              <tbody id="hist-tbody"></tbody>
+              <tfoot id="hist-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1125,6 +1203,41 @@
       }
     }
 
+    function tmCambiarSubTabRueda(sub) {
+      var btnCrear = document.getElementById('btn-sub-crear-rueda');
+      var btnLimpiar = document.getElementById('btn-sub-limpiar-rueda');
+      var pCrear = document.getElementById('subpanel-crear-rueda');
+      var pLimpiar = document.getElementById('subpanel-limpiar-rueda');
+      if (sub === 'limpiar') {
+        btnCrear.className = 'btn btn-outline';
+        btnLimpiar.className = 'btn btn-danger';
+        pCrear.classList.remove('active');
+        pLimpiar.classList.add('active');
+      } else {
+        btnCrear.className = 'btn btn-primary';
+        btnLimpiar.className = 'btn btn-outline';
+        pLimpiar.classList.remove('active');
+        pCrear.classList.add('active');
+      }
+    }
+
+    function tmCambiarSubTabInformes(sub) {
+      var mapa = {
+        mes: { btn: 'btn-inf-mes', panel: 'subpanel-inf-mes' },
+        saldo: { btn: 'btn-inf-saldo', panel: 'subpanel-inf-saldo' },
+        rango: { btn: 'btn-inf-rango', panel: 'subpanel-inf-rango' },
+        hist: { btn: 'btn-inf-hist', panel: 'subpanel-inf-hist' }
+      };
+      Object.keys(mapa).forEach(function (k) {
+        var b = document.getElementById(mapa[k].btn);
+        var p = document.getElementById(mapa[k].panel);
+        if (b) b.className = (k === sub) ? 'btn btn-primary' : 'btn btn-outline';
+        if (p) p.classList.toggle('active', k === sub);
+      });
+      if (sub === 'rango') tmCalcularAcumuladoRango(true);
+      if (sub === 'hist') tmRenderHistorico();
+    }
+
     function tmRenderCentro() {
       var c = state.centro || { tipo: 'Hospital', nombre: '', servicio: '' };
       var el = document.getElementById('centro-header');
@@ -1459,7 +1572,7 @@
         else state.asignaciones[diaEditando].push(datosTurno);
       } else state.asignaciones[diaEditando].push(datosTurno);
       tmGuardarEstado(); tmCancelarEdicionTurno(); tmRenderCalendario();
-      if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); }
+      if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); }
     }
 
     function tmEliminarTurnoDelDia(id) {
@@ -1469,7 +1582,7 @@
       if (itemEditandoId && String(itemEditandoId) === String(id)) tmCancelarEdicionTurno();
       else tmRenderListaTurnosDia();
       tmGuardarEstado(); tmRenderCalendario();
-      if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); }
+      if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); }
     }
 
     function tmEnviarItemAGoogle(id) {
@@ -1711,16 +1824,50 @@
     }
 
     function tmRenderHistorico() {
-      var desde = document.getElementById('hist-inicio').value, hasta = document.getElementById('hist-fin').value, tb = document.getElementById('hist-tbody');
+      var desde = document.getElementById('hist-inicio').value;
+      var hasta = document.getElementById('hist-fin').value;
+      var tb = document.getElementById('hist-tbody');
+      var tf = document.getElementById('hist-tfoot');
       tb.innerHTML = '';
-      var keys = Object.keys(state.historico || {}).sort().reverse().filter(function (k) { return (!desde || k >= desde) && (!hasta || k <= hasta); });
-      if (!keys.length) { tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted); text-align:center;">No hay registros históricos para ese periodo.</td></tr>'; return; }
+      if (tf) tf.innerHTML = '';
+
+      var keys = Object.keys(state.historico || {}).sort().reverse().filter(function (k) {
+        return (!desde || k >= desde) && (!hasta || k <= hasta);
+      });
+
+      if (!keys.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted); text-align:center;">No hay registros históricos para ese periodo.</td></tr>';
+        return;
+      }
+
+      var sumaDif = 0;
       keys.forEach(function (k) {
-        var r = state.historico[k], cls = r.diferencia < 0 ? 'badge-neg' : 'badge-pos', signo = r.diferencia > 0 ? '+' : '';
+        var r = state.historico[k];
+        var dif = Number(r.diferencia) || 0;
+        sumaDif += dif;
+        var cls = dif < 0 ? 'badge-neg' : 'badge-pos';
+        var signo = dif > 0 ? '+' : '';
         var tr = document.createElement('tr');
-        tr.innerHTML = '<td><strong>' + r.mes + '</strong></td><td>' + r.porcentaje + ' %</td><td>' + r.objetivoMes + ' h</td><td>' + r.horasEmpresa + ' h</td><td>' + r.horasCompradas + ' h</td><td class="' + cls + '">' + signo + r.diferencia + ' h</td>';
+        tr.innerHTML =
+          '<td><strong>' + r.mes + '</strong></td>' +
+          '<td>' + r.porcentaje + '%</td>' +
+          '<td>' + r.objetivoMes + 'h</td>' +
+          '<td>' + r.horasEmpresa + 'h</td>' +
+          '<td>' + r.horasCompradas + 'h</td>' +
+          '<td class="' + cls + '">' + signo + tmRound2(dif) + 'h</td>';
         tb.appendChild(tr);
       });
+
+      if (tf) {
+        var totalRound = tmRound2(sumaDif);
+        var clsTotal = totalRound < 0 ? 'badge-neg' : 'badge-pos';
+        var signoTotal = totalRound > 0 ? '+' : '';
+        tf.innerHTML =
+          '<tr class="hist-total-row">' +
+          '<td colspan="5" style="text-align:right;">SUMATORIA DE DIFERENCIAS:</td>' +
+          '<td class="' + clsTotal + '">' + signoTotal + totalRound + 'h</td>' +
+          '</tr>';
+      }
     }
 
     async function tmCompartirJSON() {
