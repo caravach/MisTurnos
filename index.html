@@ -116,6 +116,7 @@
     }
 
     .resumen-subtitulo { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-top: 2px; }
+    .resumen-subtitulo.resumen-mes-alerta { color: #dc2626; font-weight: 800; }
     .resumen-fila { display: flex; justify-content: space-between; align-items: center; font-size: 15px; gap: 8px; }
     .resumen-fila strong { font-size: 18px; color: var(--primary); }
     .resumen-fila.compradas strong { color: #7c3aed; }
@@ -185,15 +186,34 @@
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
 
-    /* Sombreado alterno (cebra) y fila de sumatoria en Histórico mensual */
-    #hist-tbody tr:nth-child(even) {
-      background: #f1f5f9;
+    /* Histórico mensual: sin scroll horizontal, sombreado alterno y sumatoria */
+    .hist-table {
+      width: 100%;
+      min-width: 0 !important;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 12px;
     }
+    .hist-table th, .hist-table td {
+      padding: 6px 3px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hist-table th:first-child, .hist-table td:first-child { text-align: left; }
+    .hist-table th:last-child, .hist-table td:last-child { text-align: right; }
+    .hist-mes-link {
+      color: var(--primary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    #hist-tbody tr:nth-child(even) { background: #f1f5f9; }
     .hist-total-row td {
       background: #e0f2fe !important;
       border-top: 2px solid var(--primary);
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .shift-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
@@ -506,6 +526,7 @@
 
       .rango-box, .desglose-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       table { min-width: 460px; }
+      .hist-table { min-width: 0 !important; }
     }
 
     @media (max-width: 600px) {
@@ -581,6 +602,11 @@
       .stats-grid { gap: 6px; }
       .stat-card { padding: 8px; }
       .stat-card .value { font-size: 18px; }
+
+      /* Histórico compacto en móvil para ver todo sin scroll horizontal */
+      .hist-table { font-size: 10.5px; }
+      .hist-table th, .hist-table td { padding: 5px 2px; }
+      .hist-total-row td { font-size: 11px; }
     }
 
     @media (max-width: 400px) {
@@ -588,6 +614,7 @@
       .backup-actions-bar { grid-template-columns: 1fr; }
       nav.tabs button { font-size: 9.5px; min-height: 26px; padding: 3px 2px; }
       .cal-day { min-height: 42px; }
+      .hist-table { font-size: 9.5px; }
     }
   </style>
 </head>
@@ -850,6 +877,7 @@
       <div id="subpanel-inf-hist" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📜 Histórico mensual</div>
+          <p style="font-size:11px; color:var(--muted); margin:0 0 6px;">Pulsa sobre un <strong>mes</strong> para abrir su introducción de datos; al cerrar volverás aquí.</p>
           <div class="md-row-2">
             <div><label for="hist-inicio">Desde (Mes/Año)</label><input type="month" id="hist-inicio"></div>
             <div><label for="hist-fin">Hasta (Mes/Año)</label><input type="month" id="hist-fin"></div>
@@ -857,13 +885,28 @@
           <div class="md-actions" style="grid-template-columns:1fr; margin-bottom:8px;">
             <button type="button" class="btn btn-primary" id="btn-calc-hist" onclick="tmRenderHistorico()">Consultar histórico</button>
           </div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead><tr><th>Mes</th><th>% Contr.</th><th>Objetivo</th><th>H. Empr.</th><th>H. Comp.</th><th>Diferencia</th></tr></thead>
-              <tbody id="hist-tbody"></tbody>
-              <tfoot id="hist-tfoot"></tfoot>
-            </table>
-          </div>
+          <table class="hist-table">
+            <colgroup>
+              <col style="width:22%;">
+              <col style="width:12%;">
+              <col style="width:16%;">
+              <col style="width:16%;">
+              <col style="width:15%;">
+              <col style="width:19%;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th>%</th>
+                <th>Obj.</th>
+                <th>Emp.</th>
+                <th>Cmp.</th>
+                <th>Dif.</th>
+              </tr>
+            </thead>
+            <tbody id="hist-tbody"></tbody>
+            <tfoot id="hist-tfoot"></tfoot>
+          </table>
         </div>
       </div>
     </section>
@@ -902,8 +945,8 @@
       </div>
     </section>
 
-    <div class="resumen-mes-box">
-      <div class="resumen-subtitulo">Resumen de <span id="resumen-mes-nombre">este mes</span> (objetivo: <span id="resumen-objetivo-mes">0 h</span>)</div>
+    <div class="resumen-mes-box" id="resumen-mes-box">
+      <div class="resumen-subtitulo resumen-mes-alerta">Resumen de <span id="resumen-mes-nombre">este mes</span> (objetivo: <span id="resumen-objetivo-mes">0 h</span>)</div>
       <div class="resumen-fila"><span>🏢 Horas realizadas para la <strong>empresa</strong></span><strong id="resumen-horas-empresa">0 h</strong></div>
       <hr class="resumen-divider">
       <div class="resumen-fila" id="resumen-dif-fila"><span>⚖️ Diferencia vs. Total Horas Mes</span><strong id="resumen-diferencia-mes">0 h</strong></div>
@@ -1066,6 +1109,7 @@
     var diaEditando = null;
     var itemEditandoId = null;
     var vistaCalendario = 'mes';
+    var volverAHistorico = false;
     window._saldoCompanerosData = {};
 
     function tmRound2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
@@ -1238,6 +1282,20 @@
       if (sub === 'hist') tmRenderHistorico();
     }
 
+    function tmAbrirMesDesdeHistorico(mk) {
+      var parts = String(mk).split('-');
+      if (parts.length !== 2) return;
+      var y = parseInt(parts[0], 10);
+      var m = parseInt(parts[1], 10) - 1;
+      if (isNaN(y) || isNaN(m)) return;
+      vistaFecha = new Date(y, m, 1);
+      vistaCalendario = 'mes';
+      volverAHistorico = true;
+      tmActivarTab('calendario');
+      tmRenderCalendario();
+      tmAbrirModalDia(mk + '-01');
+    }
+
     function tmRenderCentro() {
       var c = state.centro || { tipo: 'Hospital', nombre: '', servicio: '' };
       var el = document.getElementById('centro-header');
@@ -1307,6 +1365,8 @@
     function tmActivarTab(tab) {
       document.querySelectorAll('nav.tabs button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
       document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); });
+      var resumenBox = document.getElementById('resumen-mes-box');
+      if (resumenBox) resumenBox.style.display = (tab === 'calendario') ? 'flex' : 'none';
       if (tab === 'estadisticas') { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); }
       if (tab === 'turnos') tmRenderTurnosTabla();
       if (tab === 'config') tmRenderConfig();
@@ -1595,6 +1655,7 @@
       document.getElementById('tm-cal-fecha').value = diaEditando;
       document.getElementById('tm-cal-inicio').value = turno ? turno.start : '08:00';
       document.getElementById('tm-cal-fin').value = turno ? turno.end : '15:00';
+      volverAHistorico = false;
       tmCerrarModal('modal-dia'); document.getElementById('tm-cal-modo').value = 'unico'; tmCambiarModoGcal();
       document.getElementById('modal-gcal').style.display = 'flex';
     }
@@ -1849,7 +1910,7 @@
         var signo = dif > 0 ? '+' : '';
         var tr = document.createElement('tr');
         tr.innerHTML =
-          '<td><strong>' + r.mes + '</strong></td>' +
+          '<td><strong class="hist-mes-link" onclick="tmAbrirMesDesdeHistorico(\'' + r.mes + '\')" title="Pulsa para editar turnos de ' + r.mes + '">' + r.mes + '</strong></td>' +
           '<td>' + r.porcentaje + '%</td>' +
           '<td>' + r.objetivoMes + 'h</td>' +
           '<td>' + r.horasEmpresa + 'h</td>' +
@@ -1864,7 +1925,7 @@
         var signoTotal = totalRound > 0 ? '+' : '';
         tf.innerHTML =
           '<tr class="hist-total-row">' +
-          '<td colspan="5" style="text-align:right;">SUMATORIA DE DIFERENCIAS:</td>' +
+          '<td colspan="5" style="text-align:right;">SUMATORIA DIF.:</td>' +
           '<td class="' + clsTotal + '">' + signoTotal + totalRound + 'h</td>' +
           '</tr>';
       }
@@ -1937,7 +1998,16 @@
       document.getElementById('modal-gcal').style.display = 'flex';
     }
 
-    function tmCerrarModal(id) { var el = document.getElementById(id); if (el) el.style.display = 'none'; }
+    function tmCerrarModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+      if (id === 'modal-dia' && volverAHistorico) {
+        volverAHistorico = false;
+        tmActivarTab('estadisticas');
+        tmCambiarSubTabInformes('hist');
+      }
+    }
+
     function tmFormatearFechaHora(fecha, hora) { return fecha.replace(/-/g, '') + 'T' + hora.replace(':', '') + '00'; }
 
     function tmObtenerDatosTurno() {
