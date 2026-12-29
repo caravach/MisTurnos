@@ -69,7 +69,19 @@
     .usuario-info { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--text); }
     .centro-info { margin-top: 4px; font-size: 13px; font-weight: 600; color: #007932; cursor: pointer; }
     .centro-info:hover { color: #005a25; text-decoration: underline; }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .backup-actions-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin: 16px auto 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
 
     button, .btn {
       font-family: inherit;
@@ -112,7 +124,6 @@
     .resumen-divider { border: none; border-top: 1px dashed var(--border); margin: 2px 0; }
     .resumen-divider-solid { border: none; border-top: 1px solid var(--border); margin: 6px 0 4px; }
 
-    /* Botonera de mando: todos los botones visibles a la vez */
     nav.tabs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
@@ -337,7 +348,7 @@
     }
 
     footer.backup-notice {
-      margin: 12px auto 24px;
+      margin: 0 auto 24px;
       padding: 12px 16px;
       border-radius: 10px;
       background: #fff8e1;
@@ -348,9 +359,8 @@
       text-align: center;
     }
 
-    /* Impresión contextual: imprime exactamente la pestaña activa */
     @media print {
-      nav.tabs, .header-actions, .gcal-bar, footer.backup-notice, .no-print { display: none !important; }
+      nav.tabs, .backup-actions-bar, .gcal-bar, footer.backup-notice, .no-print { display: none !important; }
       body { background: #fff; }
       body:not(.printing-desglose) .panel { display: none !important; }
       body:not(.printing-desglose) .panel.active {
@@ -370,8 +380,8 @@
       .container { padding: 12px; }
       header { padding: 14px 16px; flex-direction: column; align-items: stretch; text-align: center; }
       .brand h1 { justify-content: center; }
-      .header-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
-      .header-actions button { width: 100%; padding: 10px 8px; font-size: 13px; }
+      .backup-actions-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .backup-actions-bar button { width: 100%; padding: 10px 8px; font-size: 13px; }
       nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 6px; }
       nav.tabs button { padding: 8px 6px; font-size: 12px; }
       .panel { padding: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -414,7 +424,7 @@
 
     @media (max-width: 400px) {
       .stats-grid { grid-template-columns: 1fr; }
-      .header-actions { grid-template-columns: 1fr; }
+      .backup-actions-bar { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -425,13 +435,6 @@
         <h1>🏥 SaniTurn <span class="brand-autor">por J. CARAVACH</span></h1>
         <div class="usuario-info" id="usuario-header" style="display:none;"></div>
         <div class="centro-info" id="centro-header" onclick="tmActivarTab('turnos')" title="Haz clic para editar el centro">Configurar centro sanitario</div>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn btn-outline" id="btn-exportar" onclick="tmExportarJSON()">💾 Exportar JSON</button>
-        <button type="button" class="btn btn-outline" id="btn-compartir" onclick="tmCompartirJSON()">📤 Compartir JSON</button>
-        <button type="button" class="btn btn-outline" id="btn-importar" onclick="document.getElementById('import-file').click()">📂 Importar JSON</button>
-        <input type="file" id="import-file" accept=".json" style="display:none" onchange="tmImportarJSON(event)">
-        <button type="button" class="btn btn-outline" id="btn-imprimir" onclick="window.print()">🖨️ Imprimir / PDF</button>
       </div>
     </header>
 
@@ -659,6 +662,14 @@
     <div class="gcal-bar">
       <span><strong>📅 Llevar al calendario:</strong> añade tus turnos directamente a Google Calendar o a tu móvil.</span>
       <button type="button" class="btn btn-primary" id="btn-abrir-gcal" onclick="tmAbrirModalGcal()">+ Añadir a Google Calendar</button>
+    </div>
+
+    <div class="backup-actions-bar no-print">
+      <button type="button" class="btn btn-outline" id="btn-exportar" onclick="tmExportarJSON()">💾 Exportar JSON</button>
+      <button type="button" class="btn btn-outline" id="btn-compartir" onclick="tmCompartirJSON()">📤 Compartir JSON</button>
+      <button type="button" class="btn btn-outline" id="btn-importar" onclick="document.getElementById('import-file').click()">📂 Importar JSON</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="tmImportarJSON(event)">
+      <button type="button" class="btn btn-outline" id="btn-imprimir" onclick="window.print()">🖨️ Imprimir / PDF</button>
     </div>
 
     <footer class="backup-notice">
