@@ -158,6 +158,21 @@
     }
     .panel.active { display: block; }
 
+    /* Sub-botonera dentro de "Turnos y Centro" */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sub-tabs button {
+      padding: 9px 10px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
     .shift-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
     .vista-switch { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
 
@@ -329,7 +344,7 @@
     .pill-empresa { background: #e0f2fe; color: #0369a1; }
     .pill-comprado { background: #f3e8ff; color: #6d28d9; }
 
-    /* Diseño compacto para el modal de día (#modal-dia) */
+    /* Diseño compacto compartido (Modal de día + Turnos y Centro) */
     .md-modal { padding: 14px 16px; }
     .md-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .md-header h3 { margin: 0; font-size: 16px; }
@@ -337,6 +352,8 @@
     .md-field label { font-size: 11px; margin-bottom: 2px; }
     .md-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
     .md-row-2 label { font-size: 11px; margin-bottom: 2px; }
+    .md-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+    .md-row-3 label { font-size: 11px; margin-bottom: 2px; }
     .md-checks { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; }
     .md-checks .checkbox-row { margin-bottom: 0; font-size: 12px; gap: 6px; line-height: 1.25; }
     .md-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 8px; }
@@ -345,7 +362,7 @@
     /* Diferenciación visual: Modo Crear (azul) vs. Modo Editar (ámbar) */
     .md-form-box {
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 10px 12px;
       margin-top: 6px;
       border: 2px solid #bae6fd;
       background: #f0f9ff;
@@ -365,7 +382,7 @@
       text-transform: uppercase;
       padding: 2px 8px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       background: #e0f2fe;
       color: #0369a1;
     }
@@ -518,9 +535,9 @@
       .form-grid { grid-template-columns: 1fr; gap: 8px; }
 
       .md-modal { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); max-height: 96dvh; }
-      .md-modal input,
-      .md-modal select,
-      .md-modal textarea {
+      .md-form-box input,
+      .md-form-box select,
+      .md-form-box textarea {
         font-size: 14px;
         padding: 6px 8px;
         min-height: 34px;
@@ -529,9 +546,10 @@
       .md-modal textarea { height: 34px; resize: none; }
       .md-header { margin-bottom: 4px; }
       .md-header h3 { font-size: 15px; }
-      .md-form-box { padding: 6px 8px; margin-top: 4px; }
+      .md-form-box { padding: 8px; margin-top: 4px; }
       .md-field { margin-bottom: 5px; }
       .md-row-2 { gap: 6px; margin-bottom: 5px; }
+      .md-row-3 { gap: 6px; margin-bottom: 5px; }
       .md-checks .checkbox-row { font-size: 11.5px; }
       .md-actions button { min-height: 36px; padding: 6px 10px; font-size: 13px; }
       .dia-lista { max-height: 18vh; margin-bottom: 4px; }
@@ -553,7 +571,7 @@
       <div class="brand">
         <h1>🏥 SaniTurn <span class="brand-autor">por J. CARAVACH</span></h1>
         <div class="usuario-info" id="usuario-header" style="display:none;"></div>
-        <div class="centro-info" id="centro-header" onclick="tmActivarTab('turnos')" title="Haz clic para editar el centro">Configurar centro sanitario</div>
+        <div class="centro-info" id="centro-header" onclick="tmActivarTab('turnos'); tmCambiarSubTabTurnos('centro');" title="Haz clic para editar el centro">Configurar centro sanitario</div>
       </div>
     </header>
 
@@ -587,42 +605,84 @@
     </section>
 
     <section id="panel-turnos" class="panel">
-      <h3>🏢 Datos de tu centro</h3>
-      <div class="form-grid">
-        <div>
-          <label for="cfg-tipo-centro">Tipo de centro</label>
-          <select id="cfg-tipo-centro">
-            <option value="Hospital">Hospital</option>
-            <option value="Centro de Salud">Centro de Salud</option>
-            <option value="Residencia">Residencia</option>
-            <option value="Centro de Día">Centro de Día</option>
-          </select>
-        </div>
-        <div>
-          <label for="cfg-nombre-centro">Nombre del centro</label>
-          <input type="text" id="cfg-nombre-centro" placeholder="Ej: Hospital Universitario...">
-        </div>
-        <div>
-          <label for="cfg-servicio">Servicio / Unidad / Planta (opcional)</label>
-          <input type="text" id="cfg-servicio" placeholder="Ej: Urgencias, Planta 4...">
+      <div class="sub-tabs no-print">
+        <button type="button" class="btn btn-primary" id="btn-sub-centro" onclick="tmCambiarSubTabTurnos('centro')">🏢 Datos de tu centro</button>
+        <button type="button" class="btn btn-outline" id="btn-sub-config" onclick="tmCambiarSubTabTurnos('config')">🎨 Configurar Turnos</button>
+      </div>
+
+      <div id="subpanel-centro" class="sub-panel active">
+        <div class="md-form-box">
+          <div class="md-mode-badge">🏢 Datos de tu centro</div>
+          <div class="md-row-2">
+            <div>
+              <label for="cfg-tipo-centro">Tipo de centro</label>
+              <select id="cfg-tipo-centro">
+                <option value="Hospital">Hospital</option>
+                <option value="Centro de Salud">Centro de Salud</option>
+                <option value="Residencia">Residencia</option>
+                <option value="Centro de Día">Centro de Día</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfg-servicio">Servicio / Unidad (opc.)</label>
+              <input type="text" id="cfg-servicio" placeholder="Urgencias, Planta 4...">
+            </div>
+          </div>
+          <div class="md-field">
+            <label for="cfg-nombre-centro">Nombre del centro</label>
+            <input type="text" id="cfg-nombre-centro" placeholder="Ej: Hospital Universitario...">
+          </div>
+          <div class="md-actions" style="grid-template-columns: 1fr;">
+            <button type="button" class="btn btn-primary" id="btn-guardar-centro" onclick="tmGuardarCentro()">Guardar datos del centro</button>
+          </div>
         </div>
       </div>
-      <button type="button" class="btn btn-primary" id="btn-guardar-centro" onclick="tmGuardarCentro()">Guardar datos del centro</button>
-      <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;">
-      <h3>🎨 Configurar tipos de turno</h3>
-      <div class="form-grid">
-        <div><label for="t-code">Código corto (ej: M, T, N, G)</label><input type="text" id="t-code" maxlength="6" placeholder="M"></div>
-        <div><label for="t-name">Nombre</label><input type="text" id="t-name" placeholder="Mañana"></div>
-        <div><label for="t-color">Color</label><input type="color" id="t-color" value="#0284c7" style="height:38px; padding:2px;"></div>
-        <div><label for="t-start">Inicio</label><input type="time" id="t-start" value="08:00"></div>
-        <div><label for="t-end">Fin</label><input type="time" id="t-end" value="15:00"></div>
-        <div><label for="t-hours">Horas</label><input type="number" id="t-hours" step="0.5" min="0" value="7"></div>
+
+      <div id="subpanel-config-turnos" class="sub-panel">
+        <div class="md-form-box">
+          <div class="md-mode-badge">🎨 Configurar tipos de turno</div>
+          <div class="md-row-2">
+            <div>
+              <label for="t-code">Código corto (M, T, N, G)</label>
+              <input type="text" id="t-code" maxlength="6" placeholder="M">
+            </div>
+            <div>
+              <label for="t-name">Nombre</label>
+              <input type="text" id="t-name" placeholder="Mañana">
+            </div>
+          </div>
+          <div class="md-row-3">
+            <div>
+              <label for="t-color">Color</label>
+              <input type="color" id="t-color" value="#0284c7" style="height:34px; padding:2px;">
+            </div>
+            <div>
+              <label for="t-start">Inicio</label>
+              <input type="time" id="t-start" value="08:00">
+            </div>
+            <div>
+              <label for="t-end">Fin</label>
+              <input type="time" id="t-end" value="15:00">
+            </div>
+          </div>
+          <div class="md-row-2" style="align-items:end;">
+            <div>
+              <label for="t-hours">Horas</label>
+              <input type="number" id="t-hours" step="0.5" min="0" value="7">
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" id="btn-add-turno" onclick="tmAgregarTurnoTipo()" style="width:100%;">+ Añadir / actualizar</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Horas</th><th></th></tr></thead>
+            <tbody id="turnos-tbody"></tbody>
+          </table>
+        </div>
       </div>
-      <button type="button" class="btn btn-primary" id="btn-add-turno" onclick="tmAgregarTurnoTipo()">+ Añadir o actualizar turno</button>
-      <table>
-        <thead><tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Horas</th><th></th></tr></thead>
-        <tbody id="turnos-tbody"></tbody>
-      </table>
     </section>
 
     <section id="panel-rueda" class="panel">
@@ -1044,6 +1104,25 @@
       var cfg = tmGetConfigMes(mk), h = tmCalcularHorasMes(mk);
       state.historico[mk] = { mes: mk, porcentaje: cfg.porcentaje, objetivoMes: cfg.objetivoMes, horasEmpresa: h.horasEmpresa, horasCompradas: h.horasCompradas, diferencia: tmRound2(cfg.objetivoMes - h.horasEmpresa) };
       tmGuardarEstado();
+    }
+
+    function tmCambiarSubTabTurnos(sub) {
+      var btnCentro = document.getElementById('btn-sub-centro');
+      var btnConfig = document.getElementById('btn-sub-config');
+      var pCentro = document.getElementById('subpanel-centro');
+      var pConfig = document.getElementById('subpanel-config-turnos');
+      if (sub === 'config') {
+        btnCentro.className = 'btn btn-outline';
+        btnConfig.className = 'btn btn-primary';
+        pCentro.classList.remove('active');
+        pConfig.classList.add('active');
+        tmRenderTurnosTabla();
+      } else {
+        btnCentro.className = 'btn btn-primary';
+        btnConfig.className = 'btn btn-outline';
+        pConfig.classList.remove('active');
+        pCentro.classList.add('active');
+      }
     }
 
     function tmRenderCentro() {
