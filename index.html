@@ -365,6 +365,20 @@
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
 
+    /* Ajustes compactos para caber todo en una sola pantalla vertical */
+    .cfg-compact .sub-tabs { gap: 6px; margin-bottom: 7px; }
+    .cfg-compact .sub-tabs button { padding: 6px 8px; font-size: 12px; min-height: 32px; }
+    .cfg-compact .md-form-box { padding: 7px 9px; margin-top: 0; margin-bottom: 6px; border-radius: 12px; }
+    .cfg-compact .md-mode-badge { font-size: 10px; padding: 2px 7px; margin-bottom: 4px; }
+    .cfg-compact label { font-size: 10.5px; margin-bottom: 2px; }
+    .cfg-compact input { font-size: 13px; padding: 5px 8px; min-height: 32px; border-radius: 8px; }
+    .cfg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cfg-grid-2 > div { min-width: 0; }
+    .cfg-compact .btn { min-height: 32px; padding: 5px 8px; font-size: 12px; border-radius: 8px; }
+    .cfg-compact .btn-sm { min-height: 28px; padding: 4px 8px; font-size: 11px; }
+    .cfg-compact .backup-status-box { margin-top: 6px; padding: 8px 10px; gap: 5px; border-radius: 12px; font-size: 11.5px; line-height: 1.35; }
+    .cfg-compact .backup-status-btn { padding: 5px 12px; font-size: 11.5px; min-height: 30px; }
+
     /* Informes ultra-compactos en formato glassmorphism */
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
     .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
@@ -771,6 +785,11 @@
 
       .cal-card { padding: 6px; border-radius: 16px; }
       #panel-estadisticas { padding: 7px; }
+      #panel-config.cfg-compact { padding: 8px; }
+      .cfg-compact .md-form-box { padding: 6px 8px; margin-bottom: 5px; }
+      .cfg-compact input { font-size: 13px; padding: 5px 7px; min-height: 30px; }
+      .cfg-compact .btn { font-size: 11px; min-height: 30px; padding: 4px 6px; }
+      .cfg-compact .backup-status-box { padding: 7px 8px; gap: 4px; margin-top: 5px; font-size: 11px; }
       .sub-tabs-4 { grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px; }
       .sub-tabs-4 button { padding: 5px 4px; font-size: 10.5px; min-height: 28px; }
 
@@ -1207,22 +1226,22 @@
       </div>
     </section>
 
-    <section id="panel-config" class="panel">
+    <section id="panel-config" class="panel cfg-compact">
       <div class="sub-tabs no-print">
         <button type="button" class="btn btn-primary" id="btn-cfg-jornada" onclick="tmCambiarSubTabConfig('jornada')">⚙️ Jornada y Usuario</button>
         <button type="button" class="btn btn-outline" id="btn-cfg-oscuro" onclick="tmCambiarSubTabConfig('oscuro')">🌙 Modo Oscuro</button>
       </div>
 
       <div id="subpanel-cfg-jornada" class="sub-panel active">
-        <div class="md-form-box" style="margin-top:0;">
+        <div class="md-form-box">
           <div class="md-mode-badge">👤 Grupo 1 · Usuario y Convenio</div>
-          <div class="md-row-2">
+          <div class="cfg-grid-2">
             <div>
               <label for="cfg-nombre-usuario">Nombre del usuario</label>
               <input type="text" id="cfg-nombre-usuario" placeholder="Ej: Juan Pérez">
             </div>
             <div>
-              <label for="cfg-horas-anuales">Total Horas Anuales Convenio</label>
+              <label for="cfg-horas-anuales">Horas anuales convenio</label>
               <input type="number" id="cfg-horas-anuales" step="0.5" min="0" value="1600" oninput="tmPrevisualizarHorasMesAuto()">
             </div>
           </div>
@@ -1230,24 +1249,22 @@
 
         <div class="md-form-box">
           <div class="md-mode-badge">📊 Grupo 2 · <span id="config-mes-label" style="text-transform:capitalize;"></span></div>
-          <div class="md-row-2">
+          <div class="cfg-grid-2" style="margin-bottom:4px;">
             <div>
-              <label for="cfg-porcentaje">Porcentaje contratado (%)</label>
+              <label for="cfg-porcentaje">% Contratado</label>
               <input type="number" id="cfg-porcentaje" step="1" min="1" max="200" value="100" oninput="tmPrevisualizarHorasMesAuto(true)">
             </div>
             <div>
-              <label for="cfg-horas-mes">Total Horas Mes (editable)</label>
+              <label for="cfg-horas-mes">Total horas mes</label>
               <input type="number" id="cfg-horas-mes" step="0.01" min="0">
             </div>
           </div>
-          <div style="font-size:11px; color:var(--muted); margin:-2px 0 6px;" id="cfg-horas-mes-nota">Calculado automáticamente (Anuales / 12 × % contrato)</div>
-          <div class="md-row-2" style="margin-bottom:4px;">
+          <div style="font-size:10px; color:var(--muted); margin:0 0 5px;" id="cfg-horas-mes-nota">Calculado automáticamente (Anuales / 12 × % contrato)</div>
+          <div class="cfg-grid-2" style="margin-bottom:4px;">
             <button type="button" class="btn btn-primary" id="btn-guardar-config-mes" onclick="tmGuardarConfig('mes')">Guardar: mes en curso</button>
             <button type="button" class="btn btn-primary" id="btn-guardar-config-resto" onclick="tmGuardarConfig('resto')" style="background:#0e7490;">Guardar: resto año</button>
           </div>
-          <div class="md-actions" style="grid-template-columns:1fr; margin-top:4px;">
-            <button type="button" class="btn btn-outline btn-sm" id="btn-reset-horas-mes" onclick="tmResetHorasMesAuto()">↺ Restablecer cálculo automático (Anuales / 12)</button>
-          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-reset-horas-mes" onclick="tmResetHorasMesAuto()" style="width:100%;">↺ Restablecer cálculo automático (Anuales / 12)</button>
         </div>
 
         <div id="config-backup-status" class="backup-status-box">
