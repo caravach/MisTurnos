@@ -79,7 +79,6 @@
     body.dark-mode .dia-item.editando { background: #2b1d07; outline-color: #f59e0b; }
     body.dark-mode #hist-tbody tr:nth-child(even) { background: #0f172a; }
     body.dark-mode .hist-total-row td { background: #0c2235 !important; color: var(--text); }
-    body.dark-mode footer.backup-notice { background: #2b1d07; border-color: #78350f; color: #fde68a; }
     body.dark-mode .backup-status-box { background: #052e16; border-color: #166534; color: #bbf7d0; }
     body.dark-mode .backup-status-box.warn { background: #2b1d07; border-color: #78350f; color: #fde68a; }
     body.dark-mode .pill-empresa { background: #0c4a6e; color: #bae6fd; }
@@ -343,6 +342,19 @@
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
     .panel.active { display: block; }
+    #panel-calendario.active {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+    .cal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
 
     .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .sub-tabs button { padding: 8px 10px; font-size: 13px; border-radius: 10px; }
@@ -674,16 +686,18 @@
     .checkbox-row input { width: auto; margin: 0; cursor: pointer; }
 
     footer.backup-notice {
-      margin: 10px auto 16px;
+      background: var(--hero-bg);
+      color: #e0f2fe;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      margin: 10px auto 14px;
       padding: 10px 14px;
-      border-radius: 14px;
-      background: #fff8e1;
-      border: 1px solid #ffe082;
-      color: #5d4037;
       font-size: 12px;
       line-height: 1.45;
       text-align: center;
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.2);
     }
+    footer.backup-notice strong { color: #ffffff; }
 
     @media print {
       .hero-shell, footer.backup-notice, .no-print { display: none !important; }
@@ -707,6 +721,7 @@
       nav.tabs button { padding: 4px 4px; font-size: 11px; min-height: 28px; border-radius: 8px; }
 
       .panel { padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .cal-card { padding: 10px; }
       .anio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 
       .vista-switch { margin-bottom: 5px; gap: 4px; }
@@ -744,7 +759,8 @@
       button, .btn { min-height: 36px; }
       .btn-sm { min-height: 26px; }
 
-      #panel-calendario, #panel-estadisticas { padding: 7px; }
+      .cal-card { padding: 6px; border-radius: 16px; }
+      #panel-estadisticas { padding: 7px; }
       .sub-tabs-4 { grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px; }
       .sub-tabs-4 button { padding: 5px 4px; font-size: 10.5px; min-height: 28px; }
 
@@ -776,6 +792,7 @@
       .resumen-fila { font-size: 12px; padding: 5px 8px; }
       .resumen-fila strong { font-size: 13.5px; }
       .resumen-subtitulo.resumen-mes-alerta { font-size: 10px; padding: 4px 8px; }
+      footer.backup-notice { border-radius: 14px; padding: 9px 11px; font-size: 11px; }
 
       .overlay { padding: 6px; align-items: center; }
       .modal { max-width: 100%; border-radius: 16px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); max-height: 96vh; }
@@ -847,6 +864,7 @@
 
       <nav class="tabs">
         <button type="button" class="active" data-tab="calendario" onclick="tmActivarTab('calendario')">📅 Calendario</button>
+        <button type="button" class="active" style="display:none;"></button>
         <button type="button" data-tab="turnos" onclick="tmActivarTab('turnos')">🎨 Turnos y Centro</button>
         <button type="button" data-tab="rueda" onclick="tmActivarTab('rueda')">🔁 Rueda</button>
         <button type="button" data-tab="estadisticas" onclick="tmActivarTab('estadisticas')">📊 Informes</button>
@@ -858,20 +876,41 @@
     <input type="file" id="import-file" accept=".json" style="display:none" onchange="tmImportarJSON(event)">
 
     <section id="panel-calendario" class="panel active">
-      <div class="vista-switch no-print">
-        <button type="button" class="btn btn-primary btn-sm" id="btn-vista-mes" onclick="tmCambiarVistaCalendario('mes')">📅 Mes en curso</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-vista-anio" onclick="tmCambiarVistaCalendario('anio')">🗓️ Año completo</button>
-      </div>
-      <div class="cal-header">
-        <div class="cal-nav-group">
-          <button type="button" class="btn btn-outline" id="btn-mes-ant" onclick="tmCambiarMes(-1)">◀ Anterior</button>
-          <button type="button" class="btn btn-outline no-print" id="btn-ir-hoy" onclick="tmIrAHoy()" title="Volver al mes actual">📍 Hoy</button>
+      <div class="cal-card">
+        <div class="vista-switch no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-vista-mes" onclick="tmCambiarVistaCalendario('mes')">📅 Mes en curso</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-vista-anio" onclick="tmCambiarVistaCalendario('anio')">🗓️ Año completo</button>
         </div>
-        <h2 id="mes-titulo"></h2>
-        <button type="button" class="btn btn-outline" id="btn-mes-sig" onclick="tmCambiarMes(1)">Siguiente ▶</button>
+        <div class="cal-header">
+          <div class="cal-nav-group">
+            <button type="button" class="btn btn-outline" id="btn-mes-ant" onclick="tmCambiarMes(-1)">◀ Anterior</button>
+            <button type="button" class="btn btn-outline no-print" id="btn-ir-hoy" onclick="tmIrAHoy()" title="Volver al mes actual">📍 Hoy</button>
+          </div>
+          <h2 id="mes-titulo"></h2>
+          <button type="button" class="btn btn-outline" id="btn-mes-sig" onclick="tmCambiarMes(1)">Siguiente ▶</button>
+        </div>
+        <div id="cal-vista-mes"><div class="cal-grid" id="cal-grid"></div></div>
+        <div id="cal-vista-anio" style="display:none;"><div class="anio-grid" id="anio-grid"></div></div>
       </div>
-      <div id="cal-vista-mes"><div class="cal-grid" id="cal-grid"></div></div>
-      <div id="cal-vista-anio" style="display:none;"><div class="anio-grid" id="anio-grid"></div></div>
+
+      <!-- Resumen inferior con el mismo formato glassmorphism azul petróleo de la cabecera -->
+      <div class="resumen-mes-box" id="resumen-mes-box">
+        <div class="resumen-subtitulo resumen-mes-alerta">Resumen de <span id="resumen-mes-nombre">este mes</span> (objetivo: <span id="resumen-objetivo-mes">0 h</span>)</div>
+        <div class="resumen-fila"><span>🏢 Horas realizadas para la <strong>empresa</strong></span><strong id="resumen-horas-empresa">0 h</strong></div>
+        <div class="resumen-fila" id="resumen-dif-fila"><span>⚖️ Diferencia vs. Total Horas Mes</span><strong id="resumen-diferencia-mes">0 h</strong></div>
+        <div class="resumen-fila compradas"><span>🤝 Horas <strong>compradas</strong></span><strong id="resumen-horas-compradas">0 h</strong></div>
+        <hr class="resumen-divider-solid">
+        <div class="resumen-subtitulo">Acumulado del año <span id="resumen-anio-nombre"></span></div>
+        <div class="resumen-fila"><span>🏢 Total año para la <strong>empresa</strong></span><strong id="resumen-anio-empresa">0 h</strong></div>
+        <div class="resumen-fila" id="resumen-anio-dif-fila"><span>⚖️ <strong>Total vs. horas año</strong> (objetivo: <span id="resumen-anio-objetivo">0 h</span>)</span><strong id="resumen-anio-diferencia">0 h</strong></div>
+        <div class="resumen-fila compradas"><span>🤝 Total año <strong>compradas</strong></span><strong id="resumen-anio-compradas">0 h</strong></div>
+      </div>
+
+      <footer class="backup-notice" id="backup-notice-footer">
+        <strong>💾 Tus turnos se guardan solo en este dispositivo:</strong>
+        Usa los botones de <strong>Exportar</strong> o <strong>Importar</strong> en la cabecera para tus copias de seguridad.
+        <div id="footer-backup-fecha" style="margin-top:4px; font-weight:600; color:#bae6fd;"></div>
+      </footer>
     </section>
 
     <section id="panel-turnos" class="panel">
@@ -1019,7 +1058,6 @@
         <button type="button" class="btn btn-outline" id="btn-inf-hist" onclick="tmCambiarSubTabInformes('hist')">📜 Histórico</button>
       </div>
 
-      <!-- Informe 1: Resumen del mes (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-mes" class="sub-panel active">
         <div class="md-form-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
@@ -1066,7 +1104,6 @@
         </div>
       </div>
 
-      <!-- Informe 2: Saldo compañeros (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-saldo" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">🤝 Saldo de cambios con compañeros</div>
@@ -1099,7 +1136,6 @@
         </div>
       </div>
 
-      <!-- Informe 3: Acumulado entre fechas (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-rango" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📆 Acumulado entre fechas</div>
@@ -1125,7 +1161,6 @@
         </div>
       </div>
 
-      <!-- Informe 4: Histórico mensual (compacto, sin scroll horizontal) -->
       <div id="subpanel-inf-hist" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📜 Histórico mensual</div>
@@ -1251,25 +1286,6 @@
         </p>
       </div>
     </section>
-
-    <!-- Resumen inferior con el mismo formato glassmorphism azul petróleo de la cabecera -->
-    <div class="resumen-mes-box" id="resumen-mes-box">
-      <div class="resumen-subtitulo resumen-mes-alerta">Resumen de <span id="resumen-mes-nombre">este mes</span> (objetivo: <span id="resumen-objetivo-mes">0 h</span>)</div>
-      <div class="resumen-fila"><span>🏢 Horas realizadas para la <strong>empresa</strong></span><strong id="resumen-horas-empresa">0 h</strong></div>
-      <div class="resumen-fila" id="resumen-dif-fila"><span>⚖️ Diferencia vs. Total Horas Mes</span><strong id="resumen-diferencia-mes">0 h</strong></div>
-      <div class="resumen-fila compradas"><span>🤝 Horas <strong>compradas</strong></span><strong id="resumen-horas-compradas">0 h</strong></div>
-      <hr class="resumen-divider-solid">
-      <div class="resumen-subtitulo">Acumulado del año <span id="resumen-anio-nombre"></span></div>
-      <div class="resumen-fila"><span>🏢 Total año para la <strong>empresa</strong></span><strong id="resumen-anio-empresa">0 h</strong></div>
-      <div class="resumen-fila" id="resumen-anio-dif-fila"><span>⚖️ <strong>Total vs. horas año</strong> (objetivo: <span id="resumen-anio-objetivo">0 h</span>)</span><strong id="resumen-anio-diferencia">0 h</strong></div>
-      <div class="resumen-fila compradas"><span>🤝 Total año <strong>compradas</strong></span><strong id="resumen-anio-compradas">0 h</strong></div>
-    </div>
-
-    <footer class="backup-notice">
-      <strong>💾 Tus turnos se guardan solo en este dispositivo:</strong>
-      Usa los botones de <strong>Exportar</strong> o <strong>Importar</strong> en la cabecera para tus copias de seguridad.
-      <div id="footer-backup-fecha" style="margin-top:4px; font-weight:600; color:#92400e;"></div>
-    </footer>
   </div>
 
   <!-- MODAL: GESTIÓN DE TURNOS DEL DÍA -->
@@ -1490,10 +1506,10 @@
       var footerBox = document.getElementById('footer-backup-fecha');
       if (ultima) {
         if (cfgBox) { cfgBox.classList.remove('warn'); cfgBox.innerHTML = '✅ Última copia de seguridad (JSON): <strong>' + ultima + '</strong>.'; }
-        if (footerBox) { footerBox.style.color = '#166534'; footerBox.textContent = '✅ Última copia de seguridad: ' + ultima; }
+        if (footerBox) { footerBox.style.color = '#4ade80'; footerBox.textContent = '✅ Última copia de seguridad: ' + ultima; }
       } else {
         if (cfgBox) { cfgBox.classList.add('warn'); cfgBox.innerHTML = '⚠️ Última copia de seguridad: <strong>ninguna registrada aún en este dispositivo</strong>.'; }
-        if (footerBox) { footerBox.style.color = '#92400e'; footerBox.textContent = '⚠️ Aún no has guardado ninguna copia de seguridad en este dispositivo.'; }
+        if (footerBox) { footerBox.style.color = '#fde68a'; footerBox.textContent = '⚠️ Aún no has guardado ninguna copia de seguridad en este dispositivo.'; }
       }
     }
 
@@ -1703,10 +1719,8 @@
     }
 
     function tmActivarTab(tab) {
-      document.querySelectorAll('nav.tabs button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+      document.querySelectorAll('nav.tabs button[data-tab]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
       document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); });
-      var resumenBox = document.getElementById('resumen-mes-box');
-      if (resumenBox) resumenBox.style.display = (tab === 'calendario') ? 'flex' : 'none';
       if (tab === 'estadisticas') { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); }
       if (tab === 'turnos') tmRenderTurnosTabla();
       if (tab === 'config') tmRenderConfig();
