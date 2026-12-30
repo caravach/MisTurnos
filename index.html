@@ -79,6 +79,8 @@
     body.dark-mode .dia-item.editando { background: #2b1d07; outline-color: #f59e0b; }
     body.dark-mode #hist-tbody tr:nth-child(even) { background: #0f172a; }
     body.dark-mode .hist-total-row td { background: #0c2235 !important; color: var(--text); }
+    body.dark-mode .backup-status-box { background: #052e16; border-color: #166534; color: #bbf7d0; }
+    body.dark-mode .backup-status-box.warn { background: #2b1d07; border-color: #78350f; color: #fde68a; }
     body.dark-mode .pill-empresa { background: #0c4a6e; color: #bae6fd; }
     body.dark-mode .pill-comprado { background: #4c1d95; color: #ddd6fe; }
     body.dark-mode .error-msg { background: #450a0a; border-color: #7f1d1d; color: #fca5a5; }
@@ -364,18 +366,8 @@
     .sub-panel.active { display: block; }
 
     /* Informes ultra-compactos en formato glassmorphism */
-    .kpi-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .kpi-grid-5 {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 8px;
-    }
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+    .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
     .stat-card-compact {
       background: var(--card);
       border: 1px solid var(--border);
@@ -401,21 +393,8 @@
     .stat-mini .value { font-size: 13px; font-weight: 800; line-height: 1.1; }
     .stat-mini .label { font-size: 9px; color: var(--muted); line-height: 1.1; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .inf-table-compact {
-      width: 100%;
-      min-width: 0 !important;
-      table-layout: fixed;
-      border-collapse: collapse;
-      font-size: 11.5px;
-      margin-top: 6px;
-    }
-    .inf-table-compact th, .inf-table-compact td {
-      padding: 5px 4px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .inf-table-compact { width: 100%; min-width: 0 !important; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; }
+    .inf-table-compact th, .inf-table-compact td { padding: 5px 4px; border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .inf-table-compact th:last-child, .inf-table-compact td:last-child { text-align: right; }
 
     .acerca-wrap { text-align: center; padding: 14px 8px 6px; }
@@ -585,7 +564,7 @@
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; }
+    input, select, textarea { width: 100%; max-width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
@@ -671,20 +650,22 @@
     .md-modal { padding: 14px 16px; }
     .md-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .md-header h3 { margin: 0; font-size: 16px; }
-    .md-field { margin-bottom: 6px; }
-    .md-field label { font-size: 11px; margin-bottom: 2px; }
-    .md-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
-    .md-row-2 label { font-size: 11px; margin-bottom: 2px; }
-    .md-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 6px; }
-    .md-row-3 label { font-size: 11px; margin-bottom: 2px; }
+    .md-field { margin-bottom: 8px; min-width: 0; }
+    .md-field label { font-size: 11px; margin-bottom: 3px; }
+    .md-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+    .md-row-2 > div { min-width: 0; }
+    .md-row-2 label { font-size: 11px; margin-bottom: 3px; }
+    .md-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+    .md-row-3 > div { min-width: 0; }
+    .md-row-3 label { font-size: 11px; margin-bottom: 3px; }
     .md-checks { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; }
     .md-checks .checkbox-row { margin-bottom: 0; font-size: 12px; gap: 6px; line-height: 1.25; }
-    .md-actions { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 8px; }
+    .md-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
     .md-actions #btn-cancelar-edicion { grid-column: 1 / -1; }
 
     .md-form-box {
       border-radius: 14px;
-      padding: 9px 10px;
+      padding: 10px 12px;
       margin-top: 4px;
       border: 1.5px solid #bae6fd;
       background: #f0f9ff;
@@ -784,7 +765,7 @@
       nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 3px; }
       nav.tabs button { padding: 3px 2px; font-size: 10px; min-height: 26px; line-height: 1.05; border-radius: 7px; }
 
-      input, select, textarea { font-size: 16px; padding: 8px 10px; }
+      input, select, textarea { font-size: 15px; padding: 8px 10px; }
       button, .btn { min-height: 36px; }
       .btn-sm { min-height: 26px; }
 
@@ -830,14 +811,14 @@
       .md-modal { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); max-height: 96dvh; }
       .md-form-box input,
       .md-form-box select,
-      .md-form-box textarea { font-size: 14px; padding: 6px 8px; min-height: 34px; border-radius: 8px; }
+      .md-form-box textarea { font-size: 14px; padding: 7px 9px; min-height: 36px; border-radius: 8px; }
       .md-modal textarea { height: 34px; resize: none; }
       .md-header { margin-bottom: 4px; }
       .md-header h3 { font-size: 15px; }
-      .md-form-box { padding: 7px 8px; margin-top: 4px; }
-      .md-field { margin-bottom: 5px; }
-      .md-row-2 { gap: 6px; margin-bottom: 5px; }
-      .md-row-3 { gap: 6px; margin-bottom: 5px; }
+      .md-form-box { padding: 9px 10px; margin-top: 4px; }
+      .md-field { margin-bottom: 8px; }
+      .md-row-2 { grid-template-columns: 1fr; gap: 10px; margin-bottom: 8px; }
+      .md-row-3 { gap: 8px; margin-bottom: 8px; }
       .md-checks .checkbox-row { font-size: 11.5px; }
       .md-actions button { min-height: 34px; padding: 5px 10px; font-size: 12.5px; }
       .dia-lista { max-height: 18vh; margin-bottom: 4px; }
@@ -894,7 +875,7 @@
       <nav class="tabs">
         <button type="button" class="active" data-tab="calendario" onclick="tmActivarTab('calendario')">📅 Calendario</button>
         <button type="button" data-tab="turnos" onclick="tmActivarTab('turnos')">🎨 Turnos y Centro</button>
-        <button type="button" data-tab="rueda" onclick="tmActivarTab('rueda')">🔁 Rueda</button>
+        <button type="button" data-tab="rueda" onclick="tmActivarTab('rueda')">🔁 Rodado</button>
         <button type="button" data-tab="estadisticas" onclick="tmActivarTab('estadisticas')">📊 Informes</button>
         <button type="button" data-tab="config" onclick="tmActivarTab('config')">⚙️ Ajustes</button>
         <button type="button" data-tab="acerca" onclick="tmActivarTab('acerca')">ℹ️ Acerca de..</button>
@@ -1024,14 +1005,14 @@
 
     <section id="panel-rueda" class="panel">
       <div class="sub-tabs no-print">
-        <button type="button" class="btn btn-primary" id="btn-sub-crear-rueda" onclick="tmCambiarSubTabRueda('crear')">🔁 Crear Rueda / Patrón</button>
+        <button type="button" class="btn btn-primary" id="btn-sub-crear-rueda" onclick="tmCambiarSubTabRueda('crear')">🔁 Crear Rodado / Patrón</button>
         <button type="button" class="btn btn-outline" id="btn-sub-limpiar-rueda" onclick="tmCambiarSubTabRueda('limpiar')">🧹 Limpiar mes o rango</button>
       </div>
 
       <div id="subpanel-crear-rueda" class="sub-panel active">
         <div class="md-form-box">
-          <div class="md-mode-badge">🔁 Crear rueda o patrón automático</div>
-          <div style="background:#e0f2fe; border-left:3px solid var(--primary); border-radius:6px; padding:6px 10px; margin-bottom:8px; font-size:11.5px; color:#0c4a6e; line-height:1.35;">
+          <div class="md-mode-badge">🔁 Crear rodado o patrón automático</div>
+          <div style="background:#e0f2fe; border-left:3px solid var(--primary); border-radius:8px; padding:7px 10px; margin-bottom:10px; font-size:11.5px; color:#0c4a6e; line-height:1.35;">
             <strong>ℹ️ ¿Cómo funciona?</strong> Separa cada día con <strong>coma (,)</strong> (ej: <code>M, T, N, L, L</code>). Para varios turnos en un día, únelos con <strong>+</strong> (ej: <code>M+N, L, T</code>). Se repite automáticamente.
           </div>
           <div class="md-field">
@@ -1058,7 +1039,7 @@
         <div class="md-form-box" style="border-color:#fecaca; background:#fef2f2;">
           <div class="md-mode-badge" style="background:#fee2e2; color:#991b1b;">🧹 Limpiar turnos</div>
           <p style="font-size:12px; color:#7f1d1d; margin:0 0 8px;">
-            Borra varios días de golpe si te has equivocado al aplicar una rueda o patrón.
+            Borra varios días de golpe si te has equivocado al aplicar un rodado o patrón.
           </p>
           <div class="md-row-2">
             <div>
@@ -1086,7 +1067,6 @@
         <button type="button" class="btn btn-outline" id="btn-inf-hist" onclick="tmCambiarSubTabInformes('hist')">📜 Histórico</button>
       </div>
 
-      <!-- Informe 1: Resumen del mes (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-mes" class="sub-panel active">
         <div class="md-form-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
@@ -1133,7 +1113,6 @@
         </div>
       </div>
 
-      <!-- Informe 2: Saldo compañeros (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-saldo" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">🤝 Saldo de cambios con compañeros</div>
@@ -1166,7 +1145,6 @@
         </div>
       </div>
 
-      <!-- Informe 3: Acumulado entre fechas (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-rango" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📆 Acumulado entre fechas</div>
@@ -1192,7 +1170,6 @@
         </div>
       </div>
 
-      <!-- Informe 4: Histórico mensual (compacto, sin scroll horizontal) -->
       <div id="subpanel-inf-hist" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📜 Histórico mensual</div>
@@ -1275,7 +1252,7 @@
 
         <div id="config-backup-status" class="backup-status-box">
           <div class="backup-status-msg" id="config-backup-msg">💾 Última copia de seguridad: <strong>ninguna registrada en este dispositivo</strong>. Si deseas hacer una copia de seguridad de tus turnos, expórtala aquí.</div>
-          <button type="button" class="backup-status-btn no-print" id="btn-config-exportar-json" onclick="tmExportarJSON()">💾 Exportar copia JSON</button>
+          <button type="button" class="backup-status-btn no-print" id="btn-config-exportar-json" onclick="tmExportarJSON()">💾 Hacer copia seguridad</button>
         </div>
       </div>
 
@@ -1304,7 +1281,7 @@
 
         <div class="acerca-card">
           <div style="font-size:13.5px; color:var(--muted);">
-            Diseñado y programado para facilitar la gestión de turnos al personal sanitario: calendarios mensuales y anuales, horas de empresa y compradas, saldo con compañeros, ruedas automáticas y copias privadas.
+            Diseñado y programado para facilitar la gestión de turnos al personal sanitario: calendarios mensuales y anuales, horas de empresa y compradas, saldo con compañeros, rodados automáticos y copias privadas.
           </div>
         </div>
 
