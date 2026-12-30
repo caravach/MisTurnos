@@ -348,10 +348,65 @@
     .sub-tabs button { padding: 8px 10px; font-size: 13px; border-radius: 10px; }
     .sub-tabs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 8px; }
     .sub-tabs-3 button { padding: 10px 6px; font-size: 13px; border-radius: 10px; }
-    .sub-tabs-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-    .sub-tabs-4 button { padding: 7px 6px; font-size: 11.5px; min-height: 34px; line-height: 1.15; }
+    .sub-tabs-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    .sub-tabs-4 button { padding: 6px 4px; font-size: 11px; min-height: 30px; line-height: 1.1; border-radius: 9px; }
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
+
+    /* Informes ultra-compactos en formato glassmorphism */
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .kpi-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .stat-card-compact {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 4px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .stat-card-compact.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.08s; }
+    .stat-card-compact.clickable:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .stat-card-compact .value { font-size: 16px; font-weight: 800; color: var(--primary); line-height: 1.15; }
+    .stat-card-compact .label { font-size: 10px; color: var(--muted); line-height: 1.15; margin-top: 1px; }
+    .stat-card-compact .hint { font-size: 9px; color: var(--primary); text-decoration: underline; margin-top: 1px; }
+
+    .stat-mini {
+      background: rgba(8, 145, 178, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 2px;
+      text-align: center;
+    }
+    body.dark-mode .stat-mini { background: rgba(15, 23, 42, 0.7); }
+    .stat-mini .value { font-size: 13px; font-weight: 800; line-height: 1.1; }
+    .stat-mini .label { font-size: 9px; color: var(--muted); line-height: 1.1; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .inf-table-compact {
+      width: 100%;
+      min-width: 0 !important;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-top: 6px;
+    }
+    .inf-table-compact th, .inf-table-compact td {
+      padding: 5px 4px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .inf-table-compact th:last-child, .inf-table-compact td:last-child { text-align: right; }
 
     .acerca-wrap { text-align: center; padding: 14px 8px 6px; }
     .acerca-logo {
@@ -366,12 +421,7 @@
       box-shadow: 0 10px 24px rgba(8, 145, 178, 0.35);
     }
     .acerca-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .acerca-autor {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-top: 4px;
-    }
+    .acerca-autor { font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 4px; }
     .acerca-card {
       background: #f0f9ff;
       border: 1px solid #bae6fd;
@@ -393,13 +443,13 @@
       border: 1px solid #bae6fd;
     }
 
-    .hist-table { width: 100%; min-width: 0 !important; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
-    .hist-table th, .hist-table td { padding: 6px 3px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hist-table { width: 100%; min-width: 0 !important; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; margin-top: 4px; }
+    .hist-table th, .hist-table td { padding: 5px 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hist-table th:first-child, .hist-table td:first-child { text-align: left; }
     .hist-table th:last-child, .hist-table td:last-child { text-align: right; }
     .hist-mes-link { color: var(--primary); text-decoration: underline; cursor: pointer; }
     #hist-tbody tr:nth-child(even) { background: #f1f5f9; }
-    .hist-total-row td { background: #e0f2fe !important; border-top: 2px solid var(--primary); font-weight: 800; font-size: 12px; }
+    .hist-total-row td { background: #e0f2fe !important; border-top: 2px solid var(--primary); font-weight: 800; font-size: 11.5px; }
 
     .shift-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
     .vista-switch { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
@@ -531,19 +581,10 @@
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
-    .stat-card.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.08s; }
-    .stat-card.clickable:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .stat-card .value { font-size: 22px; font-weight: 800; color: var(--primary); }
-    .stat-card .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .stat-card .hint { font-size: 11px; color: var(--primary); margin-top: 4px; text-decoration: underline; }
-
-    .desglose-box { display: none; background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+    .desglose-box { display: none; background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 10px 10px; margin-bottom: 8px; }
     .desglose-box.open { display: block; }
-    .desglose-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .desglose-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
 
-    .rango-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 16px; }
     .badge-pos { color: var(--success); font-weight: 700; }
     .badge-neg { color: var(--danger); font-weight: 700; }
 
@@ -602,8 +643,8 @@
 
     .md-form-box {
       border-radius: 14px;
-      padding: 10px 12px;
-      margin-top: 6px;
+      padding: 9px 10px;
+      margin-top: 4px;
       border: 1.5px solid #bae6fd;
       background: #f0f9ff;
       transition: background 0.18s ease, border-color 0.18s ease;
@@ -613,13 +654,13 @@
 
     .md-mode-badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       background: #e0f2fe;
       color: #0369a1;
     }
@@ -667,7 +708,6 @@
 
       .panel { padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .anio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 
       .vista-switch { margin-bottom: 5px; gap: 4px; }
       .vista-switch button { padding: 4px 8px; font-size: 11px; min-height: 26px; }
@@ -679,7 +719,7 @@
 
       .rango-box, .desglose-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       table { min-width: 460px; }
-      .hist-table { min-width: 0 !important; }
+      .hist-table, .inf-table-compact { min-width: 0 !important; }
     }
 
     @media (max-width: 600px) {
@@ -704,7 +744,10 @@
       button, .btn { min-height: 36px; }
       .btn-sm { min-height: 26px; }
 
-      #panel-calendario { padding: 6px; }
+      #panel-calendario, #panel-estadisticas { padding: 7px; }
+      .sub-tabs-4 { grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px; }
+      .sub-tabs-4 button { padding: 5px 4px; font-size: 10.5px; min-height: 28px; }
+
       .vista-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px; }
       .vista-switch button { width: 100%; padding: 3px 6px; font-size: 10.5px; min-height: 25px; }
 
@@ -745,26 +788,29 @@
       .md-modal textarea { height: 34px; resize: none; }
       .md-header { margin-bottom: 4px; }
       .md-header h3 { font-size: 15px; }
-      .md-form-box { padding: 8px; margin-top: 4px; }
+      .md-form-box { padding: 7px 8px; margin-top: 4px; }
       .md-field { margin-bottom: 5px; }
       .md-row-2 { gap: 6px; margin-bottom: 5px; }
       .md-row-3 { gap: 6px; margin-bottom: 5px; }
       .md-checks .checkbox-row { font-size: 11.5px; }
-      .md-actions button { min-height: 36px; padding: 6px 10px; font-size: 13px; }
+      .md-actions button { min-height: 34px; padding: 5px 10px; font-size: 12.5px; }
       .dia-lista { max-height: 18vh; margin-bottom: 4px; }
       .dia-item { padding: 5px 8px; }
       .dia-item-actions .btn-sm { min-height: 24px; padding: 2px 6px; font-size: 11px; }
-      .stats-grid { gap: 6px; }
-      .stat-card { padding: 8px; }
-      .stat-card .value { font-size: 18px; }
 
-      .hist-table { font-size: 10.5px; }
-      .hist-table th, .hist-table td { padding: 5px 2px; }
-      .hist-total-row td { font-size: 11px; }
+      .stat-card-compact .value { font-size: 14.5px; }
+      .stat-card-compact .label { font-size: 9.5px; }
+      .stat-mini .value { font-size: 12px; }
+      .stat-mini .label { font-size: 8px; }
+      .inf-table-compact { font-size: 10.5px; }
+      .inf-table-compact th, .inf-table-compact td { padding: 4px 2px; }
+
+      .hist-table { font-size: 10px; }
+      .hist-table th, .hist-table td { padding: 4px 1px; }
+      .hist-total-row td { font-size: 10.5px; }
     }
 
     @media (max-width: 400px) {
-      .stats-grid { grid-template-columns: 1fr; }
       nav.tabs button { font-size: 9.5px; min-height: 24px; padding: 3px 2px; }
       .glass-btn { font-size: 9px; padding: 3px 1px; }
       .cal-day { min-height: 42px; }
@@ -967,66 +1013,93 @@
 
     <section id="panel-estadisticas" class="panel">
       <div class="sub-tabs-4 no-print">
-        <button type="button" class="btn btn-primary" id="btn-inf-mes" onclick="tmCambiarSubTabInformes('mes')">📅 Resumen del mes</button>
-        <button type="button" class="btn btn-outline" id="btn-inf-saldo" onclick="tmCambiarSubTabInformes('saldo')">🤝 Saldo compañeros</button>
-        <button type="button" class="btn btn-outline" id="btn-inf-rango" onclick="tmCambiarSubTabInformes('rango')">📆 Entre fechas</button>
-        <button type="button" class="btn btn-outline" id="btn-inf-hist" onclick="tmCambiarSubTabInformes('hist')">📜 Histórico mensual</button>
+        <button type="button" class="btn btn-primary" id="btn-inf-mes" onclick="tmCambiarSubTabInformes('mes')">📅 Resumen</button>
+        <button type="button" class="btn btn-outline" id="btn-inf-saldo" onclick="tmCambiarSubTabInformes('saldo')">🤝 Saldo</button>
+        <button type="button" class="btn btn-outline" id="btn-inf-rango" onclick="tmCambiarSubTabInformes('rango')">📆 Fechas</button>
+        <button type="button" class="btn btn-outline" id="btn-inf-hist" onclick="tmCambiarSubTabInformes('hist')">📜 Histórico</button>
       </div>
 
+      <!-- Informe 1: Resumen del mes (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-mes" class="sub-panel active">
-        <h3 style="margin:0 0 8px; font-size:15px;">📊 Resumen de <span id="stats-mes-label"></span></h3>
-        <label class="checkbox-row no-print" style="margin:0 0 8px; font-size:12.5px;">
-          <input type="checkbox" id="chk-mostrar-libres" checked onchange="tmToggleLibresDesglose()">
-          <span>Mostrar jornadas <strong>LIBRE (L)</strong> en el desglose de días y turnos</span>
-        </label>
-        <div class="stats-grid" id="stats-cards" style="margin-bottom:8px;"></div>
-        <div class="stats-grid" id="stats-extras" style="margin-top:4px; margin-bottom:10px;"></div>
-
-        <div id="stats-desglose" class="desglose-box">
-          <div class="desglose-header">
-            <h4 id="desglose-titulo" style="margin:0; font-size:14px;">Detalle de turnos</h4>
-            <div class="no-print" style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-outline btn-sm" id="btn-print-desglose" onclick="tmImprimirDesglose()">🖨️ Imprimir / PDF</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btn-cerrar-desglose" onclick="document.getElementById('stats-desglose').classList.remove('open')">Cerrar</button>
-            </div>
+        <div class="md-form-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+            <div class="md-mode-badge" style="margin-bottom:0;">📊 <span id="stats-mes-label" style="text-transform:capitalize;"></span></div>
+            <label class="checkbox-row no-print" style="margin:0; font-size:11px; gap:5px;">
+              <input type="checkbox" id="chk-mostrar-libres" checked onchange="tmToggleLibresDesglose()">
+              <span>Mostrar <strong>LIBRE (L)</strong></span>
+            </label>
           </div>
-          <table>
-            <thead><tr><th>Fecha</th><th>Turno</th><th>Origen</th><th>Servicio / Persona</th><th>Horas</th></tr></thead>
-            <tbody id="desglose-tbody"></tbody>
-          </table>
-        </div>
 
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr></thead>
+          <div class="kpi-grid-3" id="stats-cards"></div>
+          <div class="kpi-grid-5" id="stats-extras"></div>
+
+          <div id="stats-desglose" class="desglose-box">
+            <div class="desglose-header">
+              <h4 id="desglose-titulo" style="margin:0; font-size:12.5px;">Detalle de turnos</h4>
+              <div class="no-print" style="display:flex; gap:4px;">
+                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" id="btn-print-desglose" onclick="tmImprimirDesglose()">🖨️ PDF</button>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" id="btn-cerrar-desglose" onclick="document.getElementById('stats-desglose').classList.remove('open')">✕</button>
+              </div>
+            </div>
+            <table class="inf-table-compact">
+              <colgroup>
+                <col style="width:24%;">
+                <col style="width:24%;">
+                <col style="width:16%;">
+                <col style="width:24%;">
+                <col style="width:12%;">
+              </colgroup>
+              <thead><tr><th>Fecha</th><th>Turno</th><th>Orig.</th><th>Serv./Pers.</th><th>H.</th></tr></thead>
+              <tbody id="desglose-tbody"></tbody>
+            </table>
+          </div>
+
+          <table class="inf-table-compact">
+            <colgroup>
+              <col style="width:52%;">
+              <col style="width:24%;">
+              <col style="width:24%;">
+            </colgroup>
+            <thead><tr><th>Turno</th><th style="text-align:center;">Cantidad</th><th>Horas</th></tr></thead>
             <tbody id="stats-tbody"></tbody>
           </table>
         </div>
       </div>
 
+      <!-- Informe 2: Saldo compañeros (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-saldo" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">🤝 Saldo de cambios con compañeros</div>
-          <p style="font-size:11.5px; color:var(--muted); margin:0 0 6px;">Pulsa sobre un nombre para ver los días exactos.</p>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead><tr><th>Compañero/a</th><th>Balance de turnos</th><th>Balance de horas</th></tr></thead>
-              <tbody id="saldo-companeros-tbody"></tbody>
-            </table>
-          </div>
-          <div id="saldo-detalle-box" class="desglose-box" style="margin-top:10px; margin-bottom:0;">
+          <p style="font-size:11px; color:var(--muted); margin:0 0 4px;">Pulsa sobre un nombre para ver los días exactos.</p>
+          <table class="inf-table-compact">
+            <colgroup>
+              <col style="width:42%;">
+              <col style="width:34%;">
+              <col style="width:24%;">
+            </colgroup>
+            <thead><tr><th>Compañero/a</th><th style="text-align:center;">Balance</th><th>Horas</th></tr></thead>
+            <tbody id="saldo-companeros-tbody"></tbody>
+          </table>
+          <div id="saldo-detalle-box" class="desglose-box" style="margin-top:8px; margin-bottom:0;">
             <div class="desglose-header">
-              <h4 id="saldo-detalle-titulo" style="margin:0; font-size:13px;">Detalle de cambios</h4>
-              <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('saldo-detalle-box').classList.remove('open')">Cerrar</button>
+              <h4 id="saldo-detalle-titulo" style="margin:0; font-size:12.5px;">Detalle de cambios</h4>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" onclick="document.getElementById('saldo-detalle-box').classList.remove('open')">✕</button>
             </div>
-            <table>
-              <thead><tr><th>Fecha</th><th>Turno</th><th>Balance</th><th>Horas</th></tr></thead>
+            <table class="inf-table-compact">
+              <colgroup>
+                <col style="width:28%;">
+                <col style="width:32%;">
+                <col style="width:22%;">
+                <col style="width:18%;">
+              </colgroup>
+              <thead><tr><th>Fecha</th><th>Turno</th><th style="text-align:center;">Bal.</th><th>H.</th></tr></thead>
               <tbody id="saldo-detalle-tbody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
+      <!-- Informe 3: Acumulado entre fechas (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-rango" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📆 Acumulado entre fechas</div>
@@ -1034,31 +1107,35 @@
             <div><label for="est-fecha-inicio">Fecha inicio</label><input type="date" id="est-fecha-inicio"></div>
             <div><label for="est-fecha-fin">Fecha final</label><input type="date" id="est-fecha-fin"></div>
           </div>
-          <div class="md-actions" style="grid-template-columns:1fr; margin-bottom:8px;">
-            <button type="button" class="btn btn-primary" id="btn-calc-rango" onclick="tmCalcularAcumuladoRango(false)">Calcular acumulado</button>
+          <div class="md-actions" style="grid-template-columns:1fr; margin:4px 0 6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-calc-rango" onclick="tmCalcularAcumuladoRango(false)">Calcular acumulado</button>
           </div>
           <div id="rango-error" class="error-msg"></div>
-          <div class="stats-grid" id="rango-cards" style="margin-bottom:8px;"></div>
-          <div class="stats-grid" id="rango-extras" style="margin-top:4px; margin-bottom:8px;"></div>
-          <div style="overflow-x:auto;">
-            <table id="rango-tabla" style="display:none;">
-              <thead><tr><th>Turno</th><th>Cantidad</th><th>Horas totales</th></tr></thead>
-              <tbody id="rango-tbody"></tbody>
-            </table>
-          </div>
+          <div class="kpi-grid-3" id="rango-cards"></div>
+          <div class="kpi-grid-5" id="rango-extras"></div>
+          <table id="rango-tabla" class="inf-table-compact" style="display:none;">
+            <colgroup>
+              <col style="width:52%;">
+              <col style="width:24%;">
+              <col style="width:24%;">
+            </colgroup>
+            <thead><tr><th>Turno</th><th style="text-align:center;">Cantidad</th><th>Horas</th></tr></thead>
+            <tbody id="rango-tbody"></tbody>
+          </table>
         </div>
       </div>
 
+      <!-- Informe 4: Histórico mensual (compacto, sin scroll horizontal) -->
       <div id="subpanel-inf-hist" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📜 Histórico mensual</div>
-          <p style="font-size:11px; color:var(--muted); margin:0 0 6px;">Pulsa sobre un <strong>mes</strong> para abrir su introducción de datos; al cerrar volverás aquí.</p>
+          <p style="font-size:10.5px; color:var(--muted); margin:0 0 4px;">Pulsa sobre un <strong>mes</strong> para editar sus turnos; al cerrar volverás aquí.</p>
           <div class="md-row-2">
             <div><label for="hist-inicio">Desde (Mes/Año)</label><input type="month" id="hist-inicio"></div>
             <div><label for="hist-fin">Hasta (Mes/Año)</label><input type="month" id="hist-fin"></div>
           </div>
-          <div class="md-actions" style="grid-template-columns:1fr; margin-bottom:8px;">
-            <button type="button" class="btn btn-primary" id="btn-calc-hist" onclick="tmRenderHistorico()">Consultar histórico</button>
+          <div class="md-actions" style="grid-template-columns:1fr; margin:4px 0 6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-calc-hist" onclick="tmRenderHistorico()">Consultar histórico</button>
           </div>
           <table class="hist-table">
             <colgroup>
@@ -2020,17 +2097,17 @@
         });
       });
       document.getElementById('stats-cards').innerHTML =
-        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'empresa\')"><div class="value">' + tmRound2(horasEmpresa) + ' h</div><div class="label">Horas empresa</div><div class="hint">Ver días y turnos</div></div>' +
-        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'comprado\')"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + ' h</div><div class="label">Horas compradas</div><div class="hint">Ver días y turnos</div></div>' +
-        '<div class="stat-card clickable" onclick="tmAbrirDesgloseMes(\'todos\')"><div class="value" style="color:#0f172a;">' + tmRound2(horasEmpresa + horasCompradas) + ' h</div><div class="label">Total del mes</div><div class="hint">Ver días y turnos</div></div>';
+        '<div class="stat-card-compact clickable" onclick="tmAbrirDesgloseMes(\'empresa\')"><div class="value">' + tmRound2(horasEmpresa) + 'h</div><div class="label">Empresa</div><div class="hint">Ver detalle</div></div>' +
+        '<div class="stat-card-compact clickable" onclick="tmAbrirDesgloseMes(\'comprado\')"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + 'h</div><div class="label">Compradas</div><div class="hint">Ver detalle</div></div>' +
+        '<div class="stat-card-compact clickable" onclick="tmAbrirDesgloseMes(\'todos\')"><div class="value" style="color:var(--text);">' + tmRound2(horasEmpresa + horasCompradas) + 'h</div><div class="label">Total mes</div><div class="hint">Ver detalle</div></div>';
       var extrasEl = document.getElementById('stats-extras');
       if (extrasEl) {
         extrasEl.innerHTML =
-          '<div class="stat-card"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sábados</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Domingos</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Festivos</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Fest. Especiales</div></div>';
+          '<div class="stat-mini"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div>' +
+          '<div class="stat-mini"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sáb.</div></div>' +
+          '<div class="stat-mini"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Dom.</div></div>' +
+          '<div class="stat-mini"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Fest.</div></div>' +
+          '<div class="stat-mini"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Espec.</div></div>';
       }
       var chkLibres = document.getElementById('chk-mostrar-libres');
       var mostrarLibresTabla = chkLibres ? chkLibres.checked : true;
@@ -2039,7 +2116,9 @@
         if (!mostrarLibresTabla && tmEsTurnoLibre({ code: t.code }, t)) return;
         var n = conteo[t.code] || 0;
         if (!n) return;
-        var tr = document.createElement('tr'); tr.innerHTML = '<td>' + t.code + ' · ' + t.name + '</td><td>' + n + '</td><td>' + tmRound2(n * t.hours) + ' h</td>'; tb.appendChild(tr);
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><span class="shift-chip" style="background:' + t.color + '; padding:1px 6px; font-size:10.5px;">' + t.code + '</span> ' + t.name + '</td><td style="text-align:center;">' + n + '</td><td>' + tmRound2(n * t.hours) + 'h</td>';
+        tb.appendChild(tr);
       });
 
       var saldo = {};
@@ -2066,9 +2145,9 @@
         else {
           compKeys.forEach(function (k) {
             var r = saldo[k], cls = r.turnos < 0 ? 'badge-neg' : 'badge-pos', sT = r.turnos > 0 ? '+' : '', sH = r.horas > 0 ? '+' : '';
-            var estado = r.turnos > 0 ? ' (te debe)' : (r.turnos < 0 ? ' (le debes)' : ' (en paz)');
+            var estado = r.turnos > 0 ? ' (debe)' : (r.turnos < 0 ? ' (debes)' : '');
             var tr = document.createElement('tr');
-            tr.innerHTML = '<td><strong style="color:var(--primary); cursor:pointer; text-decoration:underline;" onclick="tmVerDetalleCompanero(\'' + k.replace(/'/g, "\\'") + '\')">' + r.nombre + '</strong></td><td class="' + cls + '">' + sT + r.turnos + estado + '</td><td class="' + cls + '">' + sH + tmRound2(r.horas) + ' h</td>';
+            tr.innerHTML = '<td><strong style="color:var(--primary); cursor:pointer; text-decoration:underline;" onclick="tmVerDetalleCompanero(\'' + k.replace(/'/g, "\\'") + '\')">' + r.nombre + '</strong></td><td style="text-align:center;" class="' + cls + '">' + sT + r.turnos + estado + '</td><td class="' + cls + '">' + sH + tmRound2(r.horas) + 'h</td>';
             saldoTb.appendChild(tr);
           });
         }
@@ -2082,7 +2161,7 @@
       var tbody = document.getElementById('saldo-detalle-tbody'); tbody.innerHTML = '';
       data.items.slice().sort(function (a, b) { return a.fecha.localeCompare(b.fecha); }).forEach(function (it) {
         var esMeDebe = it.tipo === 'me_debe', tr = document.createElement('tr');
-        tr.innerHTML = '<td><strong style="cursor:pointer; color:var(--primary); text-decoration:underline;" onclick="tmAbrirModalDia(\'' + it.fecha + '\')">' + it.fecha + '</strong></td><td>' + it.turno + '</td><td class="' + (esMeDebe ? 'badge-pos' : 'badge-neg') + '">' + (esMeDebe ? 'Te debe' : 'Le debes') + '</td><td>' + (esMeDebe ? '+' : '-') + it.horas + ' h</td>';
+        tr.innerHTML = '<td><strong style="cursor:pointer; color:var(--primary); text-decoration:underline;" onclick="tmAbrirModalDia(\'' + it.fecha + '\')">' + it.fecha + '</strong></td><td>' + it.turno + '</td><td style="text-align:center;" class="' + (esMeDebe ? 'badge-pos' : 'badge-neg') + '">' + (esMeDebe ? 'Te debe' : 'Le debes') + '</td><td>' + (esMeDebe ? '+' : '-') + it.horas + 'h</td>';
         tbody.appendChild(tr);
       });
       document.getElementById('saldo-detalle-box').classList.add('open');
@@ -2094,7 +2173,7 @@
       var chk = document.getElementById('chk-mostrar-libres');
       var mostrarLibres = chk ? chk.checked : true;
 
-      var titulos = { empresa: 'Desglose Horas Empresa — ' + nombreMes, comprado: 'Desglose Horas Compradas — ' + nombreMes, todos: 'Desglose Total del Mes — ' + nombreMes };
+      var titulos = { empresa: 'Empresa — ' + nombreMes, comprado: 'Compradas — ' + nombreMes, todos: 'Total — ' + nombreMes };
       document.getElementById('desglose-titulo').textContent = titulos[filtro] || titulos.todos;
       var tbody = document.getElementById('desglose-tbody'); tbody.innerHTML = '';
       var hayFilas = false;
@@ -2108,10 +2187,10 @@
           var t = state.turnos.find(function (x) { return x.code === item.code; });
           if (!mostrarLibres && tmEsTurnoLibre(item, t)) return;
           var h = t ? (Number(t.hours) || 0) : 0;
-          var badgeFest = (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) ? ' ⭐' : (item.festivo ? ' 🚩' : '');
-          var detalle = [item.servicio, item.persona ? 'Por: ' + item.persona : ''].filter(Boolean).join(' · ') || '—';
+          var badgeFest = (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) ? '⭐' : (item.festivo ? '🚩' : '');
+          var detalle = [item.servicio, item.persona ? item.persona : ''].filter(Boolean).join(' · ') || '—';
           var tr = document.createElement('tr');
-          tr.innerHTML = '<td>' + fecha + '</td><td>' + (t ? t.code + ' · ' + t.name : item.code) + badgeFest + '</td><td>' + (item.origen === 'comprado' ? 'Comprado' : 'Empresa') + '</td><td>' + detalle + '</td><td>' + h + ' h</td>';
+          tr.innerHTML = '<td>' + fecha.slice(5) + '</td><td>' + (t ? t.code : item.code) + badgeFest + '</td><td>' + (item.origen === 'comprado' ? 'Comp.' : 'Empr.') + '</td><td>' + detalle + '</td><td>' + h + 'h</td>';
           tbody.appendChild(tr); hayFilas = true;
         });
       });
@@ -2146,16 +2225,16 @@
         });
       });
       cards.innerHTML =
-        '<div class="stat-card"><div class="value">' + tmRound2(horasEmpresa) + ' h</div><div class="label">Horas empresa</div></div>' +
-        '<div class="stat-card"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + ' h</div><div class="label">Horas compradas</div></div>' +
-        '<div class="stat-card"><div class="value" style="color:#0f172a;">' + tmRound2(horasEmpresa + horasCompradas) + ' h</div><div class="label">Total periodo</div></div>';
+        '<div class="stat-card-compact"><div class="value">' + tmRound2(horasEmpresa) + 'h</div><div class="label">Empresa</div></div>' +
+        '<div class="stat-card-compact"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + 'h</div><div class="label">Compradas</div></div>' +
+        '<div class="stat-card-compact"><div class="value" style="color:var(--text);">' + tmRound2(horasEmpresa + horasCompradas) + 'h</div><div class="label">Total periodo</div></div>';
       if (extras) {
         extras.innerHTML =
-          '<div class="stat-card"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sábados</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Domingos</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Festivos</div></div>' +
-          '<div class="stat-card"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Fest. Especiales</div></div>';
+          '<div class="stat-mini"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div>' +
+          '<div class="stat-mini"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sáb.</div></div>' +
+          '<div class="stat-mini"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Dom.</div></div>' +
+          '<div class="stat-mini"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Fest.</div></div>' +
+          '<div class="stat-mini"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Espec.</div></div>';
       }
       tb.innerHTML = '';
       var hayFilas = false;
@@ -2163,7 +2242,9 @@
         var n = conteo[t.code] || 0;
         if (!n) return;
         hayFilas = true;
-        var tr = document.createElement('tr'); tr.innerHTML = '<td>' + t.code + ' · ' + t.name + '</td><td>' + n + '</td><td>' + tmRound2(n * t.hours) + ' h</td>'; tb.appendChild(tr);
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><span class="shift-chip" style="background:' + t.color + '; padding:1px 6px; font-size:10.5px;">' + t.code + '</span> ' + t.name + '</td><td style="text-align:center;">' + n + '</td><td>' + tmRound2(n * t.hours) + 'h</td>';
+        tb.appendChild(tr);
       });
       tabla.style.display = hayFilas ? 'table' : 'none';
     }
