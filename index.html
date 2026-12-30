@@ -216,9 +216,24 @@
       white-space: nowrap;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
     }
     .glass-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* Botón HOY destacado de un vistazo */
+    .glass-btn-hoy {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      border: 1.5px solid #fef3c7;
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35), 0 4px 12px rgba(245, 158, 11, 0.45);
+      letter-spacing: 0.01em;
+    }
+    .glass-btn-hoy:hover {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.55), 0 6px 14px rgba(245, 158, 11, 0.6);
+    }
 
     /* Botonera principal glassmorphism */
     nav.tabs {
@@ -768,7 +783,7 @@
       .cal-header { gap: 4px; margin-bottom: 5px; }
       .cal-header h2 { order: -1; width: 100%; flex: none; font-size: 20px; font-weight: 800; color: var(--primary); margin: 0 0 2px; }
       .cal-nav-group { flex: 1; gap: 4px; }
-      .cal-nav-group button, #btn-mes-sig { flex: 1; padding: 4px 6px; font-size: 11px; min-height: 26px; }
+      .cal-nav-group button, #btn-anadir-turno-cal { flex: 1; padding: 4px 6px; font-size: 11px; min-height: 26px; }
 
       .rango-box, .desglose-box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       table { min-width: 460px; }
@@ -814,7 +829,7 @@
 
       .cal-header { gap: 3px; margin-bottom: 4px; }
       .cal-header h2 { font-size: 18px; font-weight: 800; color: var(--primary); margin: 1px 0; }
-      .cal-nav-group button, #btn-mes-sig { padding: 3px 4px; font-size: 10.5px; min-height: 24px; }
+      .cal-nav-group button, #btn-anadir-turno-cal { padding: 3px 4px; font-size: 10.5px; min-height: 24px; }
 
       .cal-grid { gap: 2px; }
       .cal-weekday { font-size: 9px; padding: 2px 0; }
@@ -906,7 +921,7 @@
           <button type="button" class="glass-btn" onclick="document.getElementById('import-file').click()">📂 Importar</button>
           <button type="button" class="glass-btn" onclick="window.print()">🖨️ PDF</button>
           <button type="button" class="glass-btn" onclick="tmAbrirModalGcal()">📅 Google Cal</button>
-          <button type="button" class="glass-btn" onclick="tmIrAHoy()" title="Ir al calendario del mes en curso y día actual">📍 Hoy</button>
+          <button type="button" class="glass-btn glass-btn-hoy" onclick="tmIrAHoy()" title="Ir al calendario del mes en curso y día actual">📍 Hoy</button>
         </div>
       </div>
 
@@ -931,7 +946,7 @@
         <div class="cal-header">
           <div class="cal-nav-group">
             <button type="button" class="btn btn-outline" id="btn-mes-ant" onclick="tmCambiarMes(-1)">◀ Anterior</button>
-            <button type="button" class="btn btn-outline no-print" id="btn-ir-hoy" onclick="tmIrAHoy()" title="Volver al mes actual">📍 Hoy</button>
+            <button type="button" class="btn btn-primary no-print" id="btn-anadir-turno-cal" onclick="tmAbrirModalSeleccionFechaTurno()" title="Elegir fecha para añadir un turno">➕ Añade Turno</button>
           </div>
           <h2 id="mes-titulo"></h2>
           <button type="button" class="btn btn-outline" id="btn-mes-sig" onclick="tmCambiarMes(1)">Siguiente ▶</button>
@@ -1327,11 +1342,66 @@
           <span class="acerca-chip">🌙 Modo Oscuro</span>
         </div>
 
+        <div class="no-print" style="margin-top:14px;">
+          <button type="button" class="btn btn-primary" id="btn-contacto-sugerencias" onclick="tmAbrirModalContacto()">✉️ Contacto / Sugerencias</button>
+        </div>
+
         <p style="font-size:12px; color:var(--muted); margin:12px 0 0;">
           Gratis, privado y sin publicidad. Todos los datos se guardan localmente en este dispositivo.
         </p>
       </div>
     </section>
+  </div>
+
+  <!-- MODAL: SELECCIONAR FECHA PARA AÑADIR TURNO -->
+  <div id="modal-anadir-turno-fecha" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-anadir-turno-fecha')">
+    <div class="modal md-modal">
+      <div class="md-header">
+        <h3>➕ Añade Turno</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="tmCerrarModal('modal-anadir-turno-fecha')">✕</button>
+      </div>
+      <div class="md-form-box">
+        <div class="md-mode-badge">📅 Selecciona una fecha</div>
+        <div id="anadir-turno-fecha-error" class="error-msg"></div>
+        <div class="md-field">
+          <label for="input-fecha-nuevo-turno">Fecha del turno</label>
+          <input type="date" id="input-fecha-nuevo-turno">
+        </div>
+        <div class="md-actions" style="grid-template-columns:1fr 1fr;">
+          <button type="button" class="btn btn-primary" id="btn-confirmar-fecha-turno" onclick="tmConfirmarFechaNuevoTurno()">Continuar</button>
+          <button type="button" class="btn btn-outline" onclick="tmCerrarModal('modal-anadir-turno-fecha')">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONTACTO / SUGERENCIAS -->
+  <div id="modal-contacto" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-contacto')">
+    <div class="modal md-modal">
+      <div class="md-header">
+        <h3>✉️ Contacto / Sugerencias</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="tmCerrarModal('modal-contacto')">✕</button>
+      </div>
+      <div class="md-form-box">
+        <div class="md-mode-badge">📨 Correo por defecto</div>
+        <div class="md-field">
+          <label for="contacto-para">Para</label>
+          <input type="text" id="contacto-para" value="caravach@gmail.com" readonly>
+        </div>
+        <div class="md-field">
+          <label for="contacto-asunto">Asunto</label>
+          <input type="text" id="contacto-asunto" value="SaniTurn" readonly>
+        </div>
+        <div class="md-field">
+          <label for="contacto-mensaje">Mensaje o sugerencia (opcional)</label>
+          <textarea id="contacto-mensaje" rows="3" placeholder="Escribe aquí tu comentario o sugerencia..."></textarea>
+        </div>
+        <div class="md-actions" style="grid-template-columns:1fr 1fr;">
+          <button type="button" class="btn btn-primary" id="btn-enviar-contacto" onclick="tmEnviarCorreoContacto()">Enviar</button>
+          <button type="button" class="btn btn-outline" id="btn-cancelar-contacto" onclick="tmCerrarModal('modal-contacto')">Cancelar</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL: GESTIÓN DE TURNOS DEL DÍA -->
@@ -1466,6 +1536,60 @@
     var volverAHistorico = false;
     var ultimoFiltroDesglose = null;
     window._saldoCompanerosData = {};
+
+    function tmAbrirModalSeleccionFechaTurno() {
+      var errEl = document.getElementById('anadir-turno-fecha-error');
+      if (errEl) errEl.style.display = 'none';
+      var hoy = new Date();
+      var hoyStr = tmFmtFecha(hoy);
+      var vistaMk = tmMesKey(vistaFecha);
+      var inputFecha = document.getElementById('input-fecha-nuevo-turno');
+      if (inputFecha) {
+        inputFecha.value = (hoyStr.indexOf(vistaMk + '-') === 0) ? hoyStr : (vistaMk + '-01');
+      }
+      document.getElementById('modal-anadir-turno-fecha').style.display = 'flex';
+    }
+
+    function tmConfirmarFechaNuevoTurno() {
+      var inputFecha = document.getElementById('input-fecha-nuevo-turno');
+      var errEl = document.getElementById('anadir-turno-fecha-error');
+      var fechaVal = inputFecha ? inputFecha.value : '';
+      if (!fechaVal) {
+        if (errEl) { errEl.textContent = 'Selecciona una fecha válida para añadir el turno.'; errEl.style.display = 'block'; }
+        return;
+      }
+      var partes = fechaVal.split('-');
+      if (partes.length === 3) {
+        vistaFecha = new Date(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, 1);
+        vistaCalendario = 'mes';
+        var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio');
+        var boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio');
+        if (btnMes) btnMes.className = 'btn btn-primary btn-sm';
+        if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm';
+        if (boxMes) boxMes.style.display = 'block';
+        if (boxAnio) boxAnio.style.display = 'none';
+        tmRenderCalendario();
+        tmRenderConfig();
+      }
+      tmCerrarModal('modal-anadir-turno-fecha');
+      tmAbrirModalDia(fechaVal);
+    }
+
+    function tmAbrirModalContacto() {
+      var txt = document.getElementById('contacto-mensaje');
+      if (txt) txt.value = '';
+      document.getElementById('modal-contacto').style.display = 'flex';
+    }
+
+    function tmEnviarCorreoContacto() {
+      var para = 'caravach@gmail.com';
+      var asunto = 'SaniTurn';
+      var cuerpoEl = document.getElementById('contacto-mensaje');
+      var cuerpo = cuerpoEl ? cuerpoEl.value.trim() : '';
+      var mailtoUrl = 'mailto:' + encodeURIComponent(para) + '?subject=' + encodeURIComponent(asunto) + (cuerpo ? '&body=' + encodeURIComponent(cuerpo) : '');
+      tmCerrarModal('modal-contacto');
+      window.location.href = mailtoUrl;
+    }
 
     function tmAplicarModoOscuro(modo) {
       var pref = modo;
@@ -2532,6 +2656,7 @@
         document.getElementById('est-fecha-fin').value = tmFmtFecha(hoy);
         document.getElementById('hist-inicio').value = hoy.getFullYear() + '-01';
         document.getElementById('hist-fin').value = tmMesKey(hoy);
+        document.getElementById('input-fecha-nuevo-turno').value = tmFmtFecha(hoy);
       } catch (e) {}
       try { tmRenderCentro(); } catch (e) {}
       try { tmRenderConfig(); } catch (e) {}
