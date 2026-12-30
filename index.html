@@ -79,8 +79,6 @@
     body.dark-mode .dia-item.editando { background: #2b1d07; outline-color: #f59e0b; }
     body.dark-mode #hist-tbody tr:nth-child(even) { background: #0f172a; }
     body.dark-mode .hist-total-row td { background: #0c2235 !important; color: var(--text); }
-    body.dark-mode .backup-status-box { background: #052e16; border-color: #166534; color: #bbf7d0; }
-    body.dark-mode .backup-status-box.warn { background: #2b1d07; border-color: #78350f; color: #fde68a; }
     body.dark-mode .pill-empresa { background: #0c4a6e; color: #bae6fd; }
     body.dark-mode .pill-comprado { background: #4c1d95; color: #ddd6fe; }
     body.dark-mode .error-msg { background: #450a0a; border-color: #7f1d1d; color: #fca5a5; }
@@ -600,8 +598,39 @@
     .badge-pos { color: var(--success); font-weight: 700; }
     .badge-neg { color: var(--danger); font-weight: 700; }
 
-    .backup-status-box { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; font-size: 13px; }
-    .backup-status-box.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    /* Cuadro de copia de seguridad en Ajustes: formato glassmorphism unificado */
+    .backup-status-box {
+      background: var(--hero-bg);
+      color: #f0f9ff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      margin-top: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      box-shadow: 0 8px 20px rgba(14, 116, 144, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .backup-status-box strong { color: #ffffff; }
+    .backup-status-msg { width: 100%; }
+    .backup-status-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: background 0.15s;
+    }
+    .backup-status-btn:hover { background: rgba(255, 255, 255, 0.28); }
 
     .overlay {
       display: none;
@@ -864,7 +893,6 @@
 
       <nav class="tabs">
         <button type="button" class="active" data-tab="calendario" onclick="tmActivarTab('calendario')">📅 Calendario</button>
-        <button type="button" class="active" style="display:none;"></button>
         <button type="button" data-tab="turnos" onclick="tmActivarTab('turnos')">🎨 Turnos y Centro</button>
         <button type="button" data-tab="rueda" onclick="tmActivarTab('rueda')">🔁 Rueda</button>
         <button type="button" data-tab="estadisticas" onclick="tmActivarTab('estadisticas')">📊 Informes</button>
@@ -1058,6 +1086,7 @@
         <button type="button" class="btn btn-outline" id="btn-inf-hist" onclick="tmCambiarSubTabInformes('hist')">📜 Histórico</button>
       </div>
 
+      <!-- Informe 1: Resumen del mes (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-mes" class="sub-panel active">
         <div class="md-form-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
@@ -1104,6 +1133,7 @@
         </div>
       </div>
 
+      <!-- Informe 2: Saldo compañeros (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-saldo" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">🤝 Saldo de cambios con compañeros</div>
@@ -1136,6 +1166,7 @@
         </div>
       </div>
 
+      <!-- Informe 3: Acumulado entre fechas (compacto, todo de un solo vistazo) -->
       <div id="subpanel-inf-rango" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📆 Acumulado entre fechas</div>
@@ -1161,6 +1192,7 @@
         </div>
       </div>
 
+      <!-- Informe 4: Histórico mensual (compacto, sin scroll horizontal) -->
       <div id="subpanel-inf-hist" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📜 Histórico mensual</div>
@@ -1241,8 +1273,9 @@
           </div>
         </div>
 
-        <div id="config-backup-status" class="backup-status-box warn" style="margin-top:8px; padding:7px 10px; font-size:12px;">
-          💾 Última copia de seguridad: <strong>ninguna registrada en este dispositivo</strong>.
+        <div id="config-backup-status" class="backup-status-box">
+          <div class="backup-status-msg" id="config-backup-msg">💾 Última copia de seguridad: <strong>ninguna registrada en este dispositivo</strong>. Si deseas hacer una copia de seguridad de tus turnos, expórtala aquí.</div>
+          <button type="button" class="backup-status-btn no-print" id="btn-config-exportar-json" onclick="tmExportarJSON()">💾 Exportar copia JSON</button>
         </div>
       </div>
 
@@ -1502,13 +1535,17 @@
     function tmRenderEstadoBackup() {
       var ultima = '';
       try { ultima = localStorage.getItem(LAST_BACKUP_KEY) || ''; } catch (e) {}
-      var cfgBox = document.getElementById('config-backup-status');
+      var cfgMsg = document.getElementById('config-backup-msg');
       var footerBox = document.getElementById('footer-backup-fecha');
       if (ultima) {
-        if (cfgBox) { cfgBox.classList.remove('warn'); cfgBox.innerHTML = '✅ Última copia de seguridad (JSON): <strong>' + ultima + '</strong>.'; }
+        if (cfgMsg) {
+          cfgMsg.innerHTML = '✅ Última copia de seguridad (JSON): <strong>' + ultima + '</strong>. Si deseas hacer una nueva copia de seguridad, expórtala aquí.';
+        }
         if (footerBox) { footerBox.style.color = '#4ade80'; footerBox.textContent = '✅ Última copia de seguridad: ' + ultima; }
       } else {
-        if (cfgBox) { cfgBox.classList.add('warn'); cfgBox.innerHTML = '⚠️ Última copia de seguridad: <strong>ninguna registrada aún en este dispositivo</strong>.'; }
+        if (cfgMsg) {
+          cfgMsg.innerHTML = '⚠️ Última copia de seguridad: <strong>ninguna registrada aún en este dispositivo</strong>. Si deseas hacer una copia de seguridad de tus turnos, expórtala aquí.';
+        }
         if (footerBox) { footerBox.style.color = '#fde68a'; footerBox.textContent = '⚠️ Aún no has guardado ninguna copia de seguridad en este dispositivo.'; }
       }
     }
