@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
-  <title>SaniTurn — Gestión de Turnos Sanitarios</title>
+  <title>SaniTurn — Gestión de Turnos para Sanitarios</title>
   <style>
     :root {
       --primary: #0891b2;
@@ -125,9 +125,9 @@
 
     .brand {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand h1 {
@@ -137,28 +137,26 @@
       color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       letter-spacing: -0.02em;
     }
 
-    .brand-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
+    .brand-logo-img {
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.18);
+      object-fit: cover;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
     }
 
-    .brand-autor {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: 11px;
-      color: rgba(224, 242, 254, 0.85);
+    .brand-subtitulo {
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 12px;
+      color: rgba(224, 242, 254, 0.92);
+      letter-spacing: 0.01em;
     }
 
     .hero-user-bar {
@@ -351,14 +349,13 @@
       height: 68px;
       margin: 0 auto 10px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #22d3ee 0%, #0e7490 100%);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      color: #fff;
       box-shadow: 0 10px 24px rgba(8, 145, 178, 0.35);
     }
+    .acerca-logo img { width: 100%; height: 100%; object-fit: cover; }
     .acerca-card {
       background: #f0f9ff;
       border: 1px solid #bae6fd;
@@ -673,9 +670,10 @@
       .container { padding: 4px 4px calc(10px + env(safe-area-inset-bottom)); }
       .hero-shell { padding: 8px 8px 7px; border-radius: 15px; margin-bottom: 6px; }
       header.hero-top { margin-bottom: 5px; }
+      .brand { gap: 7px; }
       .brand h1 { font-size: 17px; }
-      .brand-icon { width: 22px; height: 22px; font-size: 12px; border-radius: 6px; }
-      .brand-autor { font-size: 10px; }
+      .brand-logo-img { width: 26px; height: 26px; border-radius: 7px; }
+      .brand-subtitulo { font-size: 10.5px; }
 
       .hero-user-bar { padding: 4px 7px; gap: 4px; margin-bottom: 6px; border-radius: 10px; }
       .hero-user-meta { font-size: 10.5px; gap: 3px; width: 100%; }
@@ -763,8 +761,8 @@
     <div class="hero-shell">
       <header class="hero-top">
         <div class="brand">
-          <h1><span class="brand-icon">➕</span> SaniTurn</h1>
-          <span class="brand-autor">por J. Blas Sánchez · J. CARAVACH</span>
+          <h1><img src="icon-192.png" alt="SaniTurn" class="brand-logo-img"> SaniTurn</h1>
+          <span class="brand-subtitulo">Gestión de Turnos para Sanitarios</span>
         </div>
       </header>
 
@@ -1136,12 +1134,11 @@
 
     <section id="panel-acerca" class="panel">
       <div class="acerca-wrap">
-        <div class="acerca-logo">➕</div>
+        <div class="acerca-logo"><img src="icon-192.png" alt="SaniTurn"></div>
         <h2 style="margin:0; font-size:26px; font-weight:800; color:var(--primary-dark);">SaniTurn</h2>
-        <div style="font-size:13px; color:var(--muted); margin-top:2px;">Gestión de Turnos Sanitarios</div>
+        <div style="font-size:13px; color:var(--muted); margin-top:2px;">Gestión de Turnos para Sanitarios</div>
 
         <div class="acerca-card">
-          <div style="font-weight:800; font-size:15px; margin-bottom:4px;">Creado por J. Blas Sánchez</div>
           <div style="font-size:13.5px; color:var(--muted);">
             Diseñado y programado para facilitar la gestión de turnos al personal sanitario: calendarios mensuales y anuales, horas de empresa y compradas, saldo con compañeros, ruedas automáticas y copias privadas.
           </div>
