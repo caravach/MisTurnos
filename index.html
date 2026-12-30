@@ -196,10 +196,10 @@
     .centro-info { font-weight: 500; color: #e0f2fe; opacity: 0.95; }
     .centro-info:hover { text-decoration: underline; }
 
-    /* Botonera fija superior compacta de 4 botones */
+    /* Botonera fija superior compacta de 5 botones */
     .hero-quick-actions {
       display: grid;
-      grid-template-columns: repeat(4, auto);
+      grid-template-columns: repeat(5, auto);
       gap: 5px;
     }
 
@@ -392,6 +392,7 @@
     }
     .stat-card-compact.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.08s; }
     .stat-card-compact.clickable:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .stat-card-compact.active-filter { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.25); }
     .stat-card-compact .value { font-size: 16px; font-weight: 800; color: var(--primary); line-height: 1.15; }
     .stat-card-compact .label { font-size: 10px; color: var(--muted); line-height: 1.15; margin-top: 1px; }
     .stat-card-compact .hint { font-size: 9px; color: var(--primary); text-decoration: underline; margin-top: 1px; }
@@ -580,6 +581,18 @@
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea { width: 100%; max-width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; }
 
+    /* Contención estricta para selectores de fecha y mes (evita desbordes en rodado e histórico) */
+    input[type="date"],
+    input[type="month"] {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      letter-spacing: -0.02em;
+    }
+
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
@@ -666,11 +679,11 @@
     .md-header h3 { margin: 0; font-size: 16px; }
     .md-field { margin-bottom: 8px; min-width: 0; }
     .md-field label { font-size: 11px; margin-bottom: 3px; }
-    .md-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
-    .md-row-2 > div { min-width: 0; }
+    .md-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+    .md-row-2 > div { min-width: 0; overflow: hidden; }
     .md-row-2 label { font-size: 11px; margin-bottom: 3px; }
     .md-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
-    .md-row-3 > div { min-width: 0; }
+    .md-row-3 > div { min-width: 0; overflow: hidden; }
     .md-row-3 label { font-size: 11px; margin-bottom: 3px; }
     .md-checks { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; }
     .md-checks .checkbox-row { margin-bottom: 0; font-size: 12px; gap: 6px; line-height: 1.25; }
@@ -684,6 +697,7 @@
       border: 1.5px solid #bae6fd;
       background: #f0f9ff;
       transition: background 0.18s ease, border-color 0.18s ease;
+      overflow: hidden;
     }
 
     .md-form-box.modo-editar { border-color: #f59e0b; background: #fffbeb; }
@@ -773,13 +787,15 @@
 
       .hero-user-bar { padding: 4px 7px; gap: 4px; margin-bottom: 6px; border-radius: 10px; }
       .hero-user-meta { font-size: 10.5px; gap: 3px; width: 100%; }
-      .hero-quick-actions { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
-      .glass-btn { padding: 3px 2px; font-size: 9.5px; text-align: center; border-radius: 6px; }
+      .hero-quick-actions { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+      .glass-btn { padding: 3px 1px; font-size: 8.8px; text-align: center; border-radius: 6px; }
 
       nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 3px; }
       nav.tabs button { padding: 3px 2px; font-size: 10px; min-height: 26px; line-height: 1.05; border-radius: 7px; }
 
       input, select, textarea { font-size: 15px; padding: 8px 10px; }
+      input[type="date"],
+      input[type="month"] { font-size: 12px; padding: 6px 5px; min-height: 34px; }
       button, .btn { min-height: 36px; }
       .btn-sm { min-height: 26px; }
 
@@ -831,6 +847,8 @@
       .md-form-box input,
       .md-form-box select,
       .md-form-box textarea { font-size: 14px; padding: 7px 9px; min-height: 36px; border-radius: 8px; }
+      .md-form-box input[type="date"],
+      .md-form-box input[type="month"] { font-size: 12px; padding: 6px 5px; min-height: 34px; }
       .md-modal textarea { height: 34px; resize: none; }
       .md-header { margin-bottom: 4px; }
       .md-header h3 { font-size: 15px; }
@@ -858,7 +876,7 @@
 
     @media (max-width: 400px) {
       nav.tabs button { font-size: 9.5px; min-height: 24px; padding: 3px 2px; }
-      .glass-btn { font-size: 9px; padding: 3px 1px; }
+      .glass-btn { font-size: 8.2px; padding: 3px 1px; }
       .cal-day { min-height: 42px; }
       .hist-table { font-size: 9.5px; }
       .mini-day { min-height: 12px; font-size: 6.5px; }
@@ -888,6 +906,7 @@
           <button type="button" class="glass-btn" onclick="document.getElementById('import-file').click()">📂 Importar</button>
           <button type="button" class="glass-btn" onclick="window.print()">🖨️ PDF</button>
           <button type="button" class="glass-btn" onclick="tmAbrirModalGcal()">📅 Google Cal</button>
+          <button type="button" class="glass-btn" onclick="tmIrAHoy()" title="Ir al calendario del mes en curso y día actual">📍 Hoy</button>
         </div>
       </div>
 
@@ -1104,7 +1123,7 @@
               <h4 id="desglose-titulo" style="margin:0; font-size:12.5px;">Detalle de turnos</h4>
               <div class="no-print" style="display:flex; gap:4px;">
                 <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" id="btn-print-desglose" onclick="tmImprimirDesglose()">🖨️ PDF</button>
-                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" id="btn-cerrar-desglose" onclick="document.getElementById('stats-desglose').classList.remove('open')">✕</button>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" id="btn-cerrar-desglose" onclick="tmCerrarDesgloseMes()">✕</button>
               </div>
             </div>
             <table class="inf-table-compact">
@@ -1515,7 +1534,7 @@
     function tmToggleLibresDesglose() {
       tmRenderEstadisticas();
       var box = document.getElementById('stats-desglose');
-      if (box && box.classList.contains('open') && ultimoFiltroDesglose) tmAbrirDesgloseMes(ultimoFiltroDesglose);
+      if (box && box.classList.contains('open') && ultimoFiltroDesglose) tmAbrirDesgloseMes(ultimoFiltroDesglose, true);
     }
 
     function tmRegistrarFechaBackup() {
@@ -1775,7 +1794,16 @@
     function tmIrAHoy() {
       var hoy = new Date();
       vistaFecha = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-      tmRenderCalendario(); tmRenderConfig();
+      vistaCalendario = 'mes';
+      var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio');
+      var boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio');
+      if (btnMes) btnMes.className = 'btn btn-primary btn-sm';
+      if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm';
+      if (boxMes) boxMes.style.display = 'block';
+      if (boxAnio) boxAnio.style.display = 'none';
+      tmActivarTab('calendario');
+      tmRenderCalendario();
+      tmRenderConfig();
     }
 
     function tmRenderCalendarioAnual() {
@@ -2122,6 +2150,21 @@
       alert('Se han borrado los turnos de ' + borrados + ' día(s) en ' + nombreMes + '.');
     }
 
+    function tmMarcarTarjetaFiltro(filtroActivo) {
+      var cards = document.querySelectorAll('#stats-cards .stat-card-compact');
+      cards.forEach(function (c) {
+        var f = c.getAttribute('data-filtro');
+        c.classList.toggle('active-filter', !!filtroActivo && f === filtroActivo);
+      });
+    }
+
+    function tmCerrarDesgloseMes() {
+      var box = document.getElementById('stats-desglose');
+      if (box) box.classList.remove('open');
+      ultimoFiltroDesglose = null;
+      tmMarcarTarjetaFiltro(null);
+    }
+
     function tmRenderEstadisticas() {
       var mk = tmMesKey(vistaFecha), prefix = mk + '-';
       document.getElementById('stats-mes-label').textContent = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
@@ -2142,9 +2185,13 @@
         });
       });
       document.getElementById('stats-cards').innerHTML =
-        '<div class="stat-card-compact clickable" onclick="tmAbrirDesgloseMes(\'empresa\')"><div class="value">' + tmRound2(horasEmpresa) + 'h</div><div class="label">Empresa</div><div class="hint">Ver detalle</div></div>' +
-        '<div class="stat-card-compact clickable" onclick="tmAbrirDesgloseMes(\'comprado\')"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + 'h</div><div class="label">Compradas</div><div class="hint">Ver detalle</div></div>' +
-        '<div class="stat-card-compact clickable" onclick="tmAbrirDesgloseMes(\'todos\')"><div class="value" style="color:var(--text);">' + tmRound2(horasEmpresa + horasCompradas) + 'h</div><div class="label">Total mes</div><div class="hint">Ver detalle</div></div>';
+        '<div class="stat-card-compact clickable" data-filtro="empresa" onclick="tmAbrirDesgloseMes(\'empresa\')"><div class="value">' + tmRound2(horasEmpresa) + 'h</div><div class="label">Empresa</div><div class="hint">Ver detalle</div></div>' +
+        '<div class="stat-card-compact clickable" data-filtro="comprado" onclick="tmAbrirDesgloseMes(\'comprado\')"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + 'h</div><div class="label">Compradas</div><div class="hint">Ver detalle</div></div>' +
+        '<div class="stat-card-compact clickable" data-filtro="todos" onclick="tmAbrirDesgloseMes(\'todos\')"><div class="value" style="color:var(--text);">' + tmRound2(horasEmpresa + horasCompradas) + 'h</div><div class="label">Total mes</div><div class="hint">Ver detalle</div></div>';
+      var boxDesglose = document.getElementById('stats-desglose');
+      if (boxDesglose && boxDesglose.classList.contains('open') && ultimoFiltroDesglose) {
+        tmMarcarTarjetaFiltro(ultimoFiltroDesglose);
+      }
       var extrasEl = document.getElementById('stats-extras');
       if (extrasEl) {
         extrasEl.innerHTML =
@@ -2212,8 +2259,15 @@
       document.getElementById('saldo-detalle-box').classList.add('open');
     }
 
-    function tmAbrirDesgloseMes(filtro) {
+    function tmAbrirDesgloseMes(filtro, soloRefrescar) {
+      var box = document.getElementById('stats-desglose');
+      if (!soloRefrescar && box && box.classList.contains('open') && ultimoFiltroDesglose === filtro) {
+        tmCerrarDesgloseMes();
+        return;
+      }
+
       ultimoFiltroDesglose = filtro;
+      tmMarcarTarjetaFiltro(filtro);
       var mk = tmMesKey(vistaFecha), prefix = mk + '-', nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
       var chk = document.getElementById('chk-mostrar-libres');
       var mostrarLibres = chk ? chk.checked : true;
@@ -2240,7 +2294,7 @@
         });
       });
       if (!hayFilas) tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted); text-align:center;">No hay turnos registrados para este filtro.</td></tr>';
-      document.getElementById('stats-desglose').classList.add('open');
+      if (box) box.classList.add('open');
     }
 
     function tmImprimirDesglose() { document.body.classList.add('printing-desglose'); window.print(); setTimeout(function () { document.body.classList.remove('printing-desglose'); }, 300); }
