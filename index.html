@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0891b2">
+  <meta name="theme-color" content="#0d9488">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <title>SaniTurn — Gestión de Turnos para Sanitarios</title>
   <style>
     :root {
-      --primary: #0891b2;
-      --primary-dark: #0e7490;
-      --primary-bright: #22d3ee;
-      --bg: #eef2f6;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-bright: #0891b2;
+      --bg: #f4f7fa;
       --card: #ffffff;
       --card-soft: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #dce5ee;
+      --border: #e2e8f0;
       --danger: #dc2626;
-      --success: #16a34a;
+      --success: #0d9488;
       --radius: 18px;
-      --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.05);
-      --hero-bg: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
-      --accent-grad: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%);
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --hero-bg: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+      --accent-grad: linear-gradient(135deg, #0891b2 0%, #0d9488 100%);
     }
 
     /* Variables y estilos para Modo Oscuro */
@@ -80,38 +80,38 @@
     body.dark-mode .resumen-fila strong { color: #ffffff; }
 
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; transition: background 0.2s, color 0.2s; }
-    .container { max-width: 1024px; margin: 0 auto; padding: 10px 12px 18px; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; transition: background 0.2s, color 0.2s; }
+    .container { max-width: 1024px; margin: 0 auto; padding: 8px 10px 16px; }
 
-    /* Cabecera clara elevada con acentos turquesa */
-    .hero-shell { background: var(--hero-bg); border: 1px solid var(--border); border-radius: 20px; padding: 12px 14px 10px; margin-bottom: 10px; color: var(--text); box-shadow: var(--shadow-card); }
-    header.hero-top { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .brand { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-width: 0; }
-    .brand h1 { margin: 0; font-size: 21px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; }
-    .brand-logo-img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; border: 1px solid #bae6fd; box-shadow: 0 4px 10px rgba(8, 145, 178, 0.18); flex-shrink: 0; }
-    .brand-subtitulo { font-size: 12px; font-weight: 500; color: var(--muted); }
+    /* Cabecera Bento clara con acentos turquesa/esmeralda */
+    .hero-shell { background: var(--hero-bg); border: 1px solid var(--border); border-radius: 20px; padding: 10px 12px 9px; margin-bottom: 8px; color: var(--text); box-shadow: var(--shadow-card); }
+    header.hero-top { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .brand { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; }
+    .brand-logo-img { width: 32px; height: 32px; border-radius: 10px; object-fit: cover; border: 1px solid #99f6e4; box-shadow: 0 4px 10px rgba(13, 148, 136, 0.18); flex-shrink: 0; }
+    .brand-subtitulo { font-size: 11.5px; font-weight: 500; color: var(--muted); }
     .hero-copyright { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; align-self: flex-start; padding-top: 2px; }
 
-    .hero-user-bar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 7px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
-    .hero-user-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; color: var(--text); cursor: pointer; }
+    .hero-user-bar { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 6px 9px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 7px; }
+    .hero-user-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text); cursor: pointer; }
     .usuario-info { font-weight: 700; color: var(--text); }
     .centro-info { font-weight: 500; color: var(--muted); }
     .centro-info:hover { text-decoration: underline; color: var(--primary); }
 
     .hero-quick-actions { display: grid; grid-template-columns: repeat(5, auto); gap: 5px; }
-    .glass-btn { background: var(--card-soft); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 5px 9px; font-size: 11px; font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: all 0.14s; }
-    .glass-btn:hover { border-color: var(--primary); color: var(--primary-dark); background: #ecfeff; }
+    .glass-btn { background: var(--card-soft); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 4px 9px; font-size: 11px; font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: all 0.14s; }
+    .glass-btn:hover { border-color: var(--primary); color: var(--primary-dark); background: #f0fdfa; }
 
-    .glass-btn-hoy { background: var(--accent-grad); border: 1px solid #67e8f9; color: #ffffff; font-weight: 800; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.28); }
-    .glass-btn-hoy:hover { background: linear-gradient(135deg, #38bdf8 0%, #0891b2 100%); color: #ffffff; transform: translateY(-1px); }
+    .glass-btn-hoy { background: var(--accent-grad); border: 1px solid #5eead4; color: #ffffff; font-weight: 800; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28); }
+    .glass-btn-hoy:hover { background: linear-gradient(135deg, #06b6d4 0%, #0d9488 100%); color: #ffffff; transform: translateY(-1px); }
 
-    nav.tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0; }
-    nav.tabs button { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; min-height: 34px; border-radius: 11px; font-size: 12px; font-weight: 700; }
+    nav.tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 0; }
+    nav.tabs button { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; min-height: 33px; border-radius: 11px; font-size: 11.5px; font-weight: 700; }
     nav.tabs button:hover { border-color: var(--primary); color: var(--text); }
-    nav.tabs button.active { background: var(--accent-grad); border-color: var(--primary); color: #ffffff; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.28); }
+    nav.tabs button.active { background: var(--accent-grad); border-color: var(--primary); color: #ffffff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28); }
 
     button, .btn { font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 13px; border-radius: 11px; border: 1px solid transparent; cursor: pointer; transition: background 0.15s, opacity 0.15s, transform 0.08s; }
-    .btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 12px rgba(8, 145, 178, 0.22); }
+    .btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22); }
     .btn-primary:hover { opacity: 0.95; }
     .btn-outline { background: var(--card); border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--card-soft); border-color: #cbd5e1; }
@@ -119,68 +119,80 @@
     .btn-danger:hover { background: #fecaca; }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
 
-    /* Franja superior de KPIs + barra de progreso hacia objetivo mensual */
-    .kpi-strip-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 10px 12px; margin-bottom: 10px; box-shadow: var(--shadow-card); }
-    .kpi-strip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
-    .kpi-strip-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 7px 8px; text-align: center; }
-    .kpi-strip-val { font-size: 18px; font-weight: 800; color: var(--primary-dark); line-height: 1.15; }
+    /* Franja superior Bento KPI + barra de progreso */
+    .kpi-strip-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 8px 11px; margin-bottom: 8px; box-shadow: var(--shadow-card); }
+    .kpi-strip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 6px; }
+    .kpi-strip-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 6px 8px; text-align: center; }
+    .kpi-strip-val { font-size: 17px; font-weight: 800; color: var(--primary-dark); line-height: 1.15; }
     .kpi-strip-item.compradas .kpi-strip-val { color: #7c3aed; }
     .kpi-strip-item.pos .kpi-strip-val { color: var(--success); }
     .kpi-strip-item.neg .kpi-strip-val { color: var(--danger); }
-    .kpi-strip-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .kpi-progress-wrap { display: flex; flex-direction: column; gap: 4px; }
-    .kpi-progress-track { width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .kpi-strip-lbl { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .kpi-progress-wrap { display: flex; flex-direction: column; gap: 3px; }
+    .kpi-progress-track { width: 100%; height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
     body.dark-mode .kpi-progress-track { background: #1e293b; }
     .kpi-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent-grad); transition: width 0.25s ease; }
-    .kpi-progress-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi-progress-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 600; }
 
-    /* Resumen inferior claro/turquesa coherente con la cabecera */
-    .resumen-mes-box { background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 12px 14px; margin: 10px 0; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 6px; }
-    .resumen-subtitulo { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary-dark); margin-top: 2px; }
-    .resumen-subtitulo.resumen-mes-alerta { background: linear-gradient(90deg, #ef4444 0%, #f43f5e 100%); color: #ffffff; font-weight: 800; padding: 5px 10px; border-radius: 999px; text-align: center; margin-top: 0; }
-    .resumen-fila { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; gap: 8px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 6px 10px; }
-    .resumen-fila strong { font-size: 15px; color: var(--primary-dark); }
+    /* Resumen inferior Bento */
+    .resumen-mes-box { background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%); color: var(--text); border: 1px solid var(--border); border-radius: 18px; padding: 10px 12px; margin: 8px 0; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 5px; }
+    .resumen-subtitulo { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary-dark); margin-top: 2px; }
+    .resumen-subtitulo.resumen-mes-alerta { background: linear-gradient(90deg, #ef4444 0%, #f43f5e 100%); color: #ffffff; font-weight: 800; padding: 4px 10px; border-radius: 999px; text-align: center; margin-top: 0; }
+    .resumen-fila { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; gap: 8px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 5px 9px; }
+    .resumen-fila strong { font-size: 14px; color: var(--primary-dark); }
     .resumen-fila.compradas strong { color: #7c3aed; }
     .resumen-fila.dif-pos strong { color: var(--success); }
     .resumen-fila.dif-neg strong { color: var(--danger); }
-    .resumen-divider-solid { border: none; border-top: 1px dashed var(--border); margin: 4px 0 2px; }
+    .resumen-divider-solid { border: none; border-top: 1px dashed var(--border); margin: 3px 0 1px; }
 
-    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow-card); }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow-card); }
     .panel.active { display: block; }
     #panel-calendario.active { background: transparent; border: none; box-shadow: none; padding: 0; }
-    .cal-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow-card); }
+    .cal-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px; box-shadow: var(--shadow-card); }
 
-    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .sub-tabs button { padding: 8px 10px; font-size: 13px; border-radius: 11px; }
-    .sub-tabs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 8px; }
-    .sub-tabs-3 button { padding: 10px 6px; font-size: 13px; border-radius: 11px; }
-    .sub-tabs-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .sub-tabs button { padding: 7px 10px; font-size: 12.5px; border-radius: 11px; }
+    .sub-tabs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 6px; }
+    .sub-tabs-3 button { padding: 8px 6px; font-size: 12.5px; border-radius: 11px; }
+    .sub-tabs-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 7px; }
     .sub-tabs-4 button { padding: 6px 4px; font-size: 11px; min-height: 30px; line-height: 1.1; border-radius: 10px; }
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
 
-    /* Ajustes compactos */
-    .cfg-compact .sub-tabs { gap: 6px; margin-bottom: 7px; }
-    .cfg-compact .sub-tabs button { padding: 6px 8px; font-size: 12px; min-height: 32px; }
-    .cfg-compact .md-form-box { padding: 8px 10px; margin-top: 0; margin-bottom: 6px; border-radius: 14px; }
+    /* Turnos y Centro compactos */
+    .turnos-compact .md-form-box { padding: 8px 10px; margin-bottom: 7px; }
+    .turnos-compact .md-row-2, .turnos-compact .md-row-3 { gap: 8px; margin-bottom: 6px; }
+    .turnos-compact input, .turnos-compact select { padding: 6px 8px; font-size: 13px; min-height: 34px; }
+    .turnos-compact table { margin-top: 6px; font-size: 12px; }
+    .turnos-compact th, .turnos-compact td { padding: 5px 6px; }
+
+    /* Rodado compacto */
+    .rueda-compact .md-form-box { padding: 9px 11px; }
+    .rueda-compact .md-row-2 { gap: 10px; margin-bottom: 7px; }
+    .rueda-compact input { padding: 6px 8px; font-size: 13px; min-height: 34px; }
+
+    /* Ajustes compactos para un solo vistazo */
+    .cfg-compact .sub-tabs { gap: 6px; margin-bottom: 6px; }
+    .cfg-compact .sub-tabs button { padding: 6px 8px; font-size: 12px; min-height: 31px; }
+    .cfg-compact .md-form-box { padding: 7px 9px; margin-top: 0; margin-bottom: 6px; border-radius: 14px; }
     .cfg-compact .md-mode-badge { font-size: 10px; padding: 2px 8px; margin-bottom: 4px; }
     .cfg-compact label { font-size: 10.5px; margin-bottom: 2px; }
-    .cfg-compact input { font-size: 13px; padding: 5px 8px; min-height: 32px; border-radius: 9px; }
+    .cfg-compact input { font-size: 13px; padding: 5px 8px; min-height: 31px; border-radius: 9px; }
     .cfg-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .cfg-grid-2 > div { min-width: 0; }
-    .cfg-compact .btn { min-height: 32px; padding: 5px 8px; font-size: 12px; border-radius: 9px; }
+    .cfg-compact .btn { min-height: 31px; padding: 5px 8px; font-size: 12px; border-radius: 9px; }
     .cfg-compact .btn-sm { min-height: 28px; padding: 4px 8px; font-size: 11px; }
-    .cfg-compact .backup-status-box { margin-top: 6px; padding: 9px 12px; gap: 6px; border-radius: 14px; font-size: 11.5px; line-height: 1.35; }
-    .cfg-compact .backup-status-btn { padding: 5px 12px; font-size: 11.5px; min-height: 30px; }
+    .cfg-compact .backup-status-box { margin-top: 6px; padding: 8px 11px; gap: 5px; border-radius: 14px; font-size: 11.5px; line-height: 1.32; }
+    .cfg-compact .backup-status-btn { padding: 5px 12px; font-size: 11.5px; min-height: 29px; }
 
     /* Informes compactos */
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
-    .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
+    .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 7px; }
     .stat-card-compact { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 6px 4px; text-align: center; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
     .stat-card-compact.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.08s; }
     .stat-card-compact.clickable:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .stat-card-compact.active-filter { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(8, 145, 178, 0.25); }
-    .stat-card-compact .value { font-size: 16px; font-weight: 800; color: var(--primary-dark); line-height: 1.15; }
+    .stat-card-compact.active-filter { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.25); }
+    .stat-card-compact .value { font-size: 15.5px; font-weight: 800; color: var(--primary-dark); line-height: 1.15; }
     .stat-card-compact .label { font-size: 10px; color: var(--muted); line-height: 1.15; margin-top: 1px; }
     .stat-card-compact .hint { font-size: 9px; color: var(--primary); text-decoration: underline; margin-top: 1px; }
 
@@ -188,34 +200,35 @@
     .stat-mini .value { font-size: 13px; font-weight: 800; line-height: 1.1; }
     .stat-mini .label { font-size: 9px; color: var(--muted); line-height: 1.1; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .inf-table-compact { width: 100%; min-width: 0 !important; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; }
-    .inf-table-compact th, .inf-table-compact td { padding: 5px 4px; border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .inf-table-compact { width: 100%; min-width: 0 !important; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; margin-top: 5px; }
+    .inf-table-compact th, .inf-table-compact td { padding: 4px 4px; border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .inf-table-compact th:last-child, .inf-table-compact td:last-child { text-align: right; }
 
-    .acerca-wrap { text-align: center; padding: 14px 8px 6px; }
-    .acerca-logo { width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #bae6fd; box-shadow: 0 10px 24px rgba(8, 145, 178, 0.2); }
+    /* Acerca de compacta */
+    .acerca-wrap { text-align: center; padding: 8px 6px 4px; }
+    .acerca-logo { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 18px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #99f6e4; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.2); }
     .acerca-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .acerca-autor { font-size: 13px; font-weight: 700; color: var(--primary-dark); margin-top: 4px; }
-    .acerca-card { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; text-align: left; max-width: 560px; margin: 12px auto; line-height: 1.55; }
-    .acerca-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 8px; }
-    .acerca-chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #ecfeff; color: var(--primary-dark); border: 1px solid #a5f3fc; }
+    .acerca-autor { font-size: 12.5px; font-weight: 700; color: var(--primary-dark); margin-top: 2px; }
+    .acerca-card { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; text-align: left; max-width: 560px; margin: 9px auto; line-height: 1.45; }
+    .acerca-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 9px 0 6px; }
+    .acerca-chip { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #f0fdfa; color: var(--primary-dark); border: 1px solid #99f6e4; }
 
     .hist-table { width: 100%; min-width: 0 !important; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; margin-top: 4px; }
-    .hist-table th, .hist-table td { padding: 5px 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hist-table th, .hist-table td { padding: 4px 2px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hist-table th:first-child, .hist-table td:first-child { text-align: left; }
     .hist-table th:last-child, .hist-table td:last-child { text-align: right; }
     .hist-mes-link { color: var(--primary-dark); text-decoration: underline; cursor: pointer; }
     #hist-tbody tr:nth-child(even) { background: var(--card-soft); }
-    .hist-total-row td { background: #ecfeff !important; border-top: 2px solid var(--primary); font-weight: 800; font-size: 11.5px; }
+    .hist-total-row td { background: #f0fdfa !important; border-top: 2px solid var(--primary); font-weight: 800; font-size: 11.5px; }
 
-    .shift-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
-    .vista-switch { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+    .shift-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: #fff; }
+    .vista-switch { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; align-items: center; }
 
-    .cal-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
-    .cal-header h2 { margin: 0; font-size: 24px; font-weight: 800; color: var(--primary-dark); text-transform: capitalize; text-align: center; flex: 1; letter-spacing: 0.02em; }
-    .cal-nav-group { display: flex; gap: 6px; align-items: center; }
+    .cal-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 6px; }
+    .cal-header h2 { margin: 0; font-size: 21px; font-weight: 800; color: var(--primary-dark); text-transform: capitalize; text-align: center; flex: 1; letter-spacing: -0.01em; }
+    .cal-nav-group { display: flex; gap: 5px; align-items: center; }
 
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .anio-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 
     .mini-mes { border: 1px solid var(--border); border-radius: 12px; padding: 4px; background: var(--card-soft); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
@@ -232,44 +245,44 @@
     .mini-mes-footer { margin-top: 2px; padding-top: 2px; border-top: 1px dashed var(--border); font-size: 8.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 2px; line-height: 1.1; white-space: nowrap; overflow: hidden; }
     .mini-mes-footer strong { color: var(--text); font-size: 8.5px; }
 
-    .cal-weekday { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 0; }
-    .cal-day { min-height: 82px; border: 1px solid var(--border); border-radius: 11px; padding: 6px; background: var(--card); cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: transform 0.08s, border-color 0.15s; min-width: 0; }
+    .cal-weekday { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 3px 0; }
+    .cal-day { min-height: 74px; border: 1px solid var(--border); border-radius: 11px; padding: 5px; background: var(--card); cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: transform 0.08s, border-color 0.15s; min-width: 0; }
     .cal-day.weekend { background: #f8fafc; }
     body.dark-mode .cal-day.weekend { background: #111b2d; }
     .cal-day:hover { transform: scale(1.02); border-color: var(--primary); }
     .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-day.empty:hover { transform: none; }
-    .cal-day.today { border: 2px solid var(--primary); box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25); }
+    .cal-day.today { border: 2px solid var(--primary); box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.22); }
 
     .day-num { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
-    .day-badge { font-size: 11px; font-weight: 700; color: #fff; border-radius: 6px; padding: 2px 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; justify-content: space-between; align-items: center; gap: 3px; }
+    .day-badge { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 6px; padding: 2px 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; justify-content: space-between; align-items: center; gap: 3px; }
     .tag-mini { font-size: 9px; background: rgba(255, 255, 255, 0.28); padding: 0 3px; border-radius: 3px; }
 
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea { width: 100%; max-width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; background: var(--card); color: var(--text); }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+    input, select, textarea { width: 100%; max-width: 100%; min-width: 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; background: var(--card); color: var(--text); }
     input[type="date"], input[type="month"] { display: block; width: 100%; max-width: 100%; min-width: 0; padding: 6px 8px; font-size: 12.5px; letter-spacing: -0.02em; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
 
-    .desglose-box { display: none; background: var(--card-soft); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+    .desglose-box { display: none; background: var(--card-soft); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 9px; margin-bottom: 7px; }
     .desglose-box.open { display: block; }
-    .desglose-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .desglose-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px; }
     .badge-pos { color: var(--success); font-weight: 700; }
     .badge-neg { color: var(--danger); font-weight: 700; }
 
-    /* Cuadro de copia de seguridad en Ajustes: acento turquesa limpio */
-    .backup-status-box { background: var(--accent-grad); color: #ffffff; border: 1px solid #67e8f9; border-radius: 16px; margin-top: 10px; padding: 12px 14px; font-size: 12.5px; line-height: 1.45; box-shadow: 0 6px 16px rgba(8, 145, 178, 0.24); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+    /* Cuadro de copia de seguridad en Ajustes: acento turquesa/esmeralda Bento */
+    .backup-status-box { background: var(--accent-grad); color: #ffffff; border: 1px solid #5eead4; border-radius: 16px; margin-top: 8px; padding: 11px 14px; font-size: 12px; line-height: 1.4; box-shadow: 0 6px 16px rgba(13, 148, 136, 0.24); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; }
     .backup-status-box strong { color: #ffffff; }
     .backup-status-msg { width: 100%; }
-    .backup-status-btn { background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.8); color: var(--primary-dark); border-radius: 10px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer; transition: transform 0.1s, opacity 0.15s; }
+    .backup-status-btn { background: #ffffff; border: 1px solid rgba(255, 255, 255, 0.85); color: var(--primary-dark); border-radius: 10px; padding: 6px 14px; font-size: 12px; font-weight: 800; cursor: pointer; transition: transform 0.1s, opacity 0.15s; }
     .backup-status-btn:hover { opacity: 0.95; transform: translateY(-1px); }
 
     .overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 9999; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; backdrop-filter: blur(4px); }
-    .modal { background: var(--card); color: var(--text); border: 1px solid var(--border); max-width: 500px; width: 100%; border-radius: 20px; padding: 20px 22px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.24); max-height: 90vh; overflow-y: auto; }
-    .modal h3 { margin: 0 0 12px; font-size: 18px; }
-    .dia-lista { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; max-height: 22vh; overflow-y: auto; }
+    .modal { background: var(--card); color: var(--text); border: 1px solid var(--border); max-width: 500px; width: 100%; border-radius: 20px; padding: 18px 20px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.24); max-height: 90vh; overflow-y: auto; }
+    .modal h3 { margin: 0 0 10px; font-size: 17px; }
+    .dia-lista { display: flex; flex-direction: column; gap: 6px; margin-bottom: 7px; max-height: 22vh; overflow-y: auto; }
     .dia-item { border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 12px; padding: 7px 10px; background: var(--card-soft); font-size: 12px; }
     .dia-item.editando { background: #fffbeb; outline: 2px solid #f59e0b; outline-offset: -1px; }
     .dia-item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
@@ -279,31 +292,31 @@
     .pill-empresa { background: #e0f2fe; color: #0369a1; }
     .pill-comprado { background: #f3e8ff; color: #6d28d9; }
 
-    .md-modal { padding: 14px 16px; }
+    .md-modal { padding: 13px 15px; }
     .md-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .md-header h3 { margin: 0; font-size: 16px; }
-    .md-field { margin-bottom: 8px; min-width: 0; }
-    .md-field label { font-size: 11px; margin-bottom: 3px; }
-    .md-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+    .md-header h3 { margin: 0; font-size: 15.5px; }
+    .md-field { margin-bottom: 7px; min-width: 0; }
+    .md-field label { font-size: 11px; margin-bottom: 2px; }
+    .md-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 7px; }
     .md-row-2 > div { min-width: 0; overflow: hidden; }
-    .md-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+    .md-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 7px; }
     .md-row-3 > div { min-width: 0; overflow: hidden; }
     .md-checks { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 6px; }
     .md-checks .checkbox-row { margin-bottom: 0; font-size: 12px; gap: 6px; line-height: 1.25; }
-    .md-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+    .md-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 7px; }
     .md-actions #btn-cancelar-edicion { grid-column: 1 / -1; }
 
-    .md-form-box { border-radius: 14px; padding: 10px 12px; margin-top: 4px; border: 1px solid var(--border); background: var(--card-soft); transition: background 0.18s ease, border-color 0.18s ease; overflow: hidden; }
+    .md-form-box { border-radius: 14px; padding: 9px 11px; margin-top: 4px; border: 1px solid var(--border); background: var(--card-soft); transition: background 0.18s ease, border-color 0.18s ease; overflow: hidden; }
     .md-form-box.modo-editar { border-color: #f59e0b; background: #fffbeb; }
-    .md-mode-badge { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; background: #ecfeff; color: var(--primary-dark); border: 1px solid #a5f3fc; }
+    .md-mode-badge { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; background: #f0fdfa; color: var(--primary-dark); border: 1px solid #99f6e4; }
     .md-form-box.modo-editar .md-mode-badge { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
     .md-form-box.modo-editar #btn-guardar-turno-dia { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
 
     .error-msg { display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 6px 8px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
-    .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: var(--text); cursor: pointer; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; color: var(--text); cursor: pointer; }
     .checkbox-row input { width: auto; margin: 0; cursor: pointer; }
 
-    footer.backup-notice { background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 16px; margin: 10px auto 14px; padding: 10px 14px; font-size: 12px; line-height: 1.45; text-align: center; box-shadow: var(--shadow-card); }
+    footer.backup-notice { background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 16px; margin: 8px auto 12px; padding: 9px 12px; font-size: 11.5px; line-height: 1.4; text-align: center; box-shadow: var(--shadow-card); }
     footer.backup-notice strong { color: var(--text); }
 
     @media print {
@@ -321,13 +334,13 @@
 
     @media (max-width: 900px) {
       .container { padding: 6px; }
-      .hero-shell { padding: 10px 12px 9px; border-radius: 18px; margin-bottom: 8px; }
-      header.hero-top { margin-bottom: 6px; }
+      .hero-shell { padding: 9px 11px 8px; border-radius: 18px; margin-bottom: 7px; }
+      header.hero-top { margin-bottom: 5px; }
       .brand h1 { font-size: 19px; }
       nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 4px; }
       nav.tabs button { padding: 4px 4px; font-size: 11px; min-height: 28px; border-radius: 9px; }
-      .panel { padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .cal-card { padding: 10px; }
+      .panel { padding: 9px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .cal-card { padding: 9px; }
       .anio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
       .vista-switch { margin-bottom: 5px; gap: 4px; }
       .vista-switch button { padding: 4px 8px; font-size: 11px; min-height: 26px; }
@@ -349,26 +362,26 @@
       .brand-logo-img { width: 26px; height: 26px; border-radius: 7px; }
       .brand-subtitulo { font-size: 10.5px; }
       .hero-copyright { font-size: 10px; }
-      .hero-user-bar { padding: 5px 7px; gap: 4px; margin-bottom: 6px; border-radius: 11px; }
+      .hero-user-bar { padding: 4px 7px; gap: 4px; margin-bottom: 5px; border-radius: 11px; }
       .hero-user-meta { font-size: 10.5px; gap: 3px; width: 100%; }
       .hero-quick-actions { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
       .glass-btn { padding: 3px 1px; font-size: 8.8px; text-align: center; border-radius: 7px; }
       nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 3px; }
       nav.tabs button { padding: 3px 2px; font-size: 10px; min-height: 26px; line-height: 1.05; border-radius: 8px; }
-      input, select, textarea { font-size: 15px; padding: 8px 10px; }
-      input[type="date"], input[type="month"] { font-size: 12px; padding: 6px 5px; min-height: 34px; }
-      button, .btn { min-height: 36px; }
+      input, select, textarea { font-size: 15px; padding: 7px 9px; }
+      input[type="date"], input[type="month"] { font-size: 12px; padding: 6px 5px; min-height: 33px; }
+      button, .btn { min-height: 35px; }
       .btn-sm { min-height: 26px; }
-      .kpi-strip-card { padding: 8px; border-radius: 14px; margin-bottom: 6px; }
+      .kpi-strip-card { padding: 7px 8px; border-radius: 14px; margin-bottom: 6px; }
       .kpi-strip-val { font-size: 15px; }
       .cal-card { padding: 6px; border-radius: 16px; }
       #panel-estadisticas { padding: 7px; }
-      #panel-config.cfg-compact { padding: 8px; }
+      #panel-config.cfg-compact { padding: 7px; }
       .cfg-compact .md-form-box { padding: 6px 8px; margin-bottom: 5px; }
       .cfg-compact input { font-size: 13px; padding: 5px 7px; min-height: 30px; }
       .cfg-compact .btn { font-size: 11px; min-height: 30px; padding: 4px 6px; }
       .cfg-compact .backup-status-box { padding: 7px 8px; gap: 4px; margin-top: 5px; font-size: 11px; }
-      .sub-tabs-4 { grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px; }
+      .sub-tabs-4 { grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; }
       .sub-tabs-4 button { padding: 5px 4px; font-size: 10.5px; min-height: 28px; }
       .vista-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px; }
       .vista-switch button { width: 100%; padding: 3px 6px; font-size: 10.5px; min-height: 25px; }
@@ -377,7 +390,7 @@
       .cal-nav-group button, #btn-anadir-turno-cal { padding: 3px 4px; font-size: 10.5px; min-height: 24px; }
       .cal-grid { gap: 2px; }
       .cal-weekday { font-size: 9px; padding: 2px 0; }
-      .cal-day { min-height: 46px; padding: 2px; border-radius: 6px; gap: 1px; }
+      .cal-day { min-height: 45px; padding: 2px; border-radius: 6px; gap: 1px; }
       .day-num { font-size: 10px; line-height: 1.1; }
       .day-badge { font-size: 8.5px; padding: 1px 2px; border-radius: 4px; line-height: 1.15; }
       .tag-mini { font-size: 7px; padding: 0 2px; }
@@ -389,23 +402,23 @@
       .mini-mes-footer { font-size: 6.5px; margin-top: 1px; padding-top: 1px; }
       .mini-mes-footer strong { font-size: 6.5px; }
       .mini-star { font-size: 5px; top: -2px; right: -1px; }
-      .resumen-mes-box { padding: 10px 11px; gap: 5px; border-radius: 16px; }
-      .resumen-fila { font-size: 12px; padding: 5px 8px; }
-      .resumen-fila strong { font-size: 13.5px; }
+      .resumen-mes-box { padding: 9px 10px; gap: 4px; border-radius: 16px; }
+      .resumen-fila { font-size: 11.5px; padding: 5px 8px; }
+      .resumen-fila strong { font-size: 13px; }
       .resumen-subtitulo.resumen-mes-alerta { font-size: 10px; padding: 4px 8px; }
-      footer.backup-notice { border-radius: 14px; padding: 9px 11px; font-size: 11px; }
+      footer.backup-notice { border-radius: 14px; padding: 8px 10px; font-size: 11px; }
       .overlay { padding: 6px; align-items: center; }
       .modal { max-width: 100%; border-radius: 16px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); max-height: 96vh; }
       .md-modal { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); max-height: 96dvh; }
-      .md-form-box input, .md-form-box select, .md-form-box textarea { font-size: 14px; padding: 7px 9px; min-height: 36px; border-radius: 8px; }
-      .md-form-box input[type="date"], .md-form-box input[type="month"] { font-size: 12px; padding: 6px 5px; min-height: 34px; }
+      .md-form-box input, .md-form-box select, .md-form-box textarea { font-size: 14px; padding: 7px 9px; min-height: 35px; border-radius: 8px; }
+      .md-form-box input[type="date"], .md-form-box input[type="month"] { font-size: 12px; padding: 6px 5px; min-height: 33px; }
       .md-modal textarea { height: 34px; resize: none; }
       .md-header { margin-bottom: 4px; }
       .md-header h3 { font-size: 15px; }
-      .md-form-box { padding: 9px 10px; margin-top: 4px; }
-      .md-field { margin-bottom: 8px; }
-      .md-row-2 { grid-template-columns: 1fr; gap: 10px; margin-bottom: 8px; }
-      .md-row-3 { gap: 8px; margin-bottom: 8px; }
+      .md-form-box { padding: 8px 10px; margin-top: 4px; }
+      .md-field { margin-bottom: 7px; }
+      .md-row-2 { grid-template-columns: 1fr; gap: 8px; margin-bottom: 7px; }
+      .md-row-3 { gap: 7px; margin-bottom: 7px; }
       .md-checks .checkbox-row { font-size: 11.5px; }
       .md-actions button { min-height: 34px; padding: 5px 10px; font-size: 12.5px; }
       .dia-lista { max-height: 18vh; margin-bottom: 4px; }
@@ -425,7 +438,7 @@
     @media (max-width: 400px) {
       nav.tabs button { font-size: 9.5px; min-height: 24px; padding: 3px 2px; }
       .glass-btn { font-size: 8.2px; padding: 3px 1px; }
-      .cal-day { min-height: 42px; }
+      .cal-day { min-height: 41px; }
       .hist-table { font-size: 9.5px; }
       .mini-day { min-height: 12px; font-size: 6.5px; }
     }
@@ -483,7 +496,7 @@
           </div>
           <div class="kpi-strip-item" id="kpi-dif-card">
             <div class="kpi-strip-val" id="kpi-dif">0 h</div>
-            <div class="kpi-strip-lbl">Diferencia</div>
+            <div class="kpi-strip-lbl">Balance</div>
           </div>
         </div>
         <div class="kpi-progress-wrap">
@@ -529,11 +542,11 @@
       <footer class="backup-notice" id="backup-notice-footer">
         <strong>💾 Tus turnos se guardan solo en este dispositivo:</strong>
         Usa los botones de <strong>Exportar</strong> o <strong>Importar</strong> en la cabecera para tus copias de seguridad.
-        <div id="footer-backup-fecha" style="margin-top:4px; font-weight:600; color:var(--primary-dark);"></div>
+        <div id="footer-backup-fecha" style="margin-top:3px; font-weight:600; color:var(--primary-dark);"></div>
       </footer>
     </section>
 
-    <section id="panel-turnos" class="panel">
+    <section id="panel-turnos" class="panel turnos-compact">
       <div class="sub-tabs no-print">
         <button type="button" class="btn btn-primary" id="btn-sub-centro" onclick="tmCambiarSubTabTurnos('centro')">🏢 Datos de tu centro</button>
         <button type="button" class="btn btn-outline" id="btn-sub-config" onclick="tmCambiarSubTabTurnos('config')">🎨 Configurar Turnos</button>
@@ -543,27 +556,11 @@
         <div class="md-form-box">
           <div class="md-mode-badge">🏢 Datos de tu centro</div>
           <div class="md-row-2">
-            <div>
-              <label for="cfg-tipo-centro">Tipo de centro</label>
-              <select id="cfg-tipo-centro">
-                <option value="Hospital">Hospital</option>
-                <option value="Centro de Salud">Centro de Salud</option>
-                <option value="Residencia">Residencia</option>
-                <option value="Centro de Día">Centro de Día</option>
-              </select>
-            </div>
-            <div>
-              <label for="cfg-servicio">Servicio / Unidad (opc.)</label>
-              <input type="text" id="cfg-servicio" placeholder="Urgencias, Planta 4...">
-            </div>
+            <div><label for="cfg-tipo-centro">Tipo de centro</label><select id="cfg-tipo-centro"><option value="Hospital">Hospital</option><option value="Centro de Salud">Centro de Salud</option><option value="Residencia">Residencia</option><option value="Centro de Día">Centro de Día</option></select></div>
+            <div><label for="cfg-servicio">Servicio / Unidad (opc.)</label><input type="text" id="cfg-servicio" placeholder="Urgencias, Planta 4..."></div>
           </div>
-          <div class="md-field">
-            <label for="cfg-nombre-centro">Nombre del centro</label>
-            <input type="text" id="cfg-nombre-centro" placeholder="Ej: Hospital Universitario...">
-          </div>
-          <div class="md-actions" style="grid-template-columns: 1fr;">
-            <button type="button" class="btn btn-primary" id="btn-guardar-centro" onclick="tmGuardarCentro()">Guardar datos del centro</button>
-          </div>
+          <div class="md-field"><label for="cfg-nombre-centro">Nombre del centro</label><input type="text" id="cfg-nombre-centro" placeholder="Ej: Hospital Universitario..."></div>
+          <div class="md-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary" id="btn-guardar-centro" onclick="tmGuardarCentro()">Guardar datos del centro</button></div>
         </div>
       </div>
 
@@ -571,50 +568,26 @@
         <div class="md-form-box">
           <div class="md-mode-badge">🎨 Configurar tipos de turno</div>
           <div class="md-row-2">
-            <div>
-              <label for="t-code">Código corto (M, T, N, G)</label>
-              <input type="text" id="t-code" maxlength="6" placeholder="M">
-            </div>
-            <div>
-              <label for="t-name">Nombre</label>
-              <input type="text" id="t-name" placeholder="Mañana">
-            </div>
+            <div><label for="t-code">Código corto (M, T, N, G)</label><input type="text" id="t-code" maxlength="6" placeholder="M"></div>
+            <div><label for="t-name">Nombre</label><input type="text" id="t-name" placeholder="Mañana"></div>
           </div>
           <div class="md-row-3">
-            <div>
-              <label for="t-color">Color</label>
-              <input type="color" id="t-color" value="#0891b2" style="height:34px; padding:2px;">
-            </div>
-            <div>
-              <label for="t-start">Inicio</label>
-              <input type="time" id="t-start" value="08:00">
-            </div>
-            <div>
-              <label for="t-end">Fin</label>
-              <input type="time" id="t-end" value="15:00">
-            </div>
+            <div><label for="t-color">Color</label><input type="color" id="t-color" value="#0d9488" style="height:34px; padding:2px;"></div>
+            <div><label for="t-start">Inicio</label><input type="time" id="t-start" value="08:00"></div>
+            <div><label for="t-end">Fin</label><input type="time" id="t-end" value="15:00"></div>
           </div>
           <div class="md-row-2" style="align-items:end;">
-            <div>
-              <label for="t-hours">Horas</label>
-              <input type="number" id="t-hours" step="0.5" min="0" value="7">
-            </div>
-            <div>
-              <button type="button" class="btn btn-primary" id="btn-add-turno" onclick="tmAgregarTurnoTipo()" style="width:100%;">+ Añadir / actualizar</button>
-            </div>
+            <div><label for="t-hours">Horas</label><input type="number" id="t-hours" step="0.5" min="0" value="7"></div>
+            <div><button type="button" class="btn btn-primary" id="btn-add-turno" onclick="tmAgregarTurnoTipo()" style="width:100%;">+ Añadir / actualizar</button></div>
           </div>
         </div>
-
         <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Horas</th><th></th></tr></thead>
-            <tbody id="turnos-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>Código</th><th>Nombre</th><th>Horario</th><th>Horas</th><th></th></tr></thead><tbody id="turnos-tbody"></tbody></table>
         </div>
       </div>
     </section>
 
-    <section id="panel-rueda" class="panel">
+    <section id="panel-rueda" class="panel rueda-compact">
       <div class="sub-tabs no-print">
         <button type="button" class="btn btn-primary" id="btn-sub-crear-rueda" onclick="tmCambiarSubTabRueda('crear')">🔁 Crear Rodado / Patrón</button>
         <button type="button" class="btn btn-outline" id="btn-sub-limpiar-rueda" onclick="tmCambiarSubTabRueda('limpiar')">🧹 Limpiar mes o rango</button>
@@ -623,26 +596,15 @@
       <div id="subpanel-crear-rueda" class="sub-panel active">
         <div class="md-form-box">
           <div class="md-mode-badge">🔁 Crear rodado o patrón automático</div>
-          <div style="background:#ecfeff; border-left:3px solid var(--primary); border-radius:8px; padding:7px 10px; margin-bottom:10px; font-size:11.5px; color:var(--primary-dark); line-height:1.35;">
+          <div style="background:#f0fdfa; border-left:3px solid var(--primary); border-radius:8px; padding:7px 10px; margin-bottom:8px; font-size:11.5px; color:var(--primary-dark); line-height:1.35;">
             <strong>ℹ️ ¿Cómo funciona?</strong> Separa cada día con <strong>coma (,)</strong> (ej: <code>M, T, N, L, L</code>). Para varios turnos en un día, únelos con <strong>+</strong> (ej: <code>M+N, L, T</code>). Se repite automáticamente.
           </div>
-          <div class="md-field">
-            <label for="r-seq">Secuencia de códigos</label>
-            <input type="text" id="r-seq" placeholder="Ej: M+N, L, T, M+T, L">
-          </div>
+          <div class="md-field"><label for="r-seq">Secuencia de códigos</label><input type="text" id="r-seq" placeholder="Ej: M+N, L, T, M+T, L"></div>
           <div class="md-row-2">
-            <div>
-              <label for="r-start">Fecha de inicio</label>
-              <input type="date" id="r-start">
-            </div>
-            <div>
-              <label for="r-days">N.º de días</label>
-              <input type="number" id="r-days" min="1" max="366" value="30">
-            </div>
+            <div><label for="r-start">Fecha de inicio</label><input type="date" id="r-start"></div>
+            <div><label for="r-days">N.º de días</label><input type="number" id="r-days" min="1" max="366" value="30"></div>
           </div>
-          <div class="md-actions" style="grid-template-columns:1fr;">
-            <button type="button" class="btn btn-primary" id="btn-aplicar-rueda" onclick="tmAplicarRueda()">Aplicar patrón al calendario</button>
-          </div>
+          <div class="md-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary" id="btn-aplicar-rueda" onclick="tmAplicarRueda()">Aplicar patrón al calendario</button></div>
         </div>
       </div>
 
@@ -674,15 +636,10 @@
         <div class="md-form-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
             <div class="md-mode-badge" style="margin-bottom:0;">📊 <span id="stats-mes-label" style="text-transform:capitalize;"></span></div>
-            <label class="checkbox-row no-print" style="margin:0; font-size:11px; gap:5px;">
-              <input type="checkbox" id="chk-mostrar-libres" checked onchange="tmToggleLibresDesglose()">
-              <span>Mostrar <strong>LIBRE (L)</strong></span>
-            </label>
+            <label class="checkbox-row no-print" style="margin:0; font-size:11px; gap:5px;"><input type="checkbox" id="chk-mostrar-libres" checked onchange="tmToggleLibresDesglose()"><span>Mostrar <strong>LIBRE (L)</strong></span></label>
           </div>
-
           <div class="kpi-grid-3" id="stats-cards"></div>
           <div class="kpi-grid-5" id="stats-extras"></div>
-
           <div id="stats-desglose" class="desglose-box">
             <div class="desglose-header">
               <h4 id="desglose-titulo" style="margin:0; font-size:12.5px;">Detalle de turnos</h4>
@@ -691,18 +648,9 @@
                 <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" id="btn-cerrar-desglose" onclick="tmCerrarDesgloseMes()">✕</button>
               </div>
             </div>
-            <table class="inf-table-compact">
-              <colgroup><col style="width:24%;"><col style="width:24%;"><col style="width:16%;"><col style="width:24%;"><col style="width:12%;"></colgroup>
-              <thead><tr><th>Fecha</th><th>Turno</th><th>Orig.</th><th>Serv./Pers.</th><th>H.</th></tr></thead>
-              <tbody id="desglose-tbody"></tbody>
-            </table>
+            <table class="inf-table-compact"><colgroup><col style="width:24%;"><col style="width:24%;"><col style="width:16%;"><col style="width:24%;"><col style="width:12%;"></colgroup><thead><tr><th>Fecha</th><th>Turno</th><th>Orig.</th><th>Serv./Pers.</th><th>H.</th></tr></thead><tbody id="desglose-tbody"></tbody></table>
           </div>
-
-          <table class="inf-table-compact">
-            <colgroup><col style="width:52%;"><col style="width:24%;"><col style="width:24%;"></colgroup>
-            <thead><tr><th>Turno</th><th style="text-align:center;">Cantidad</th><th>Horas</th></tr></thead>
-            <tbody id="stats-tbody"></tbody>
-          </table>
+          <table class="inf-table-compact"><colgroup><col style="width:52%;"><col style="width:24%;"><col style="width:24%;"></colgroup><thead><tr><th>Turno</th><th style="text-align:center;">Cantidad</th><th>Horas</th></tr></thead><tbody id="stats-tbody"></tbody></table>
         </div>
       </div>
 
@@ -710,21 +658,10 @@
         <div class="md-form-box">
           <div class="md-mode-badge">🤝 Saldo de cambios con compañeros</div>
           <p style="font-size:11px; color:var(--muted); margin:0 0 4px;">Pulsa sobre un nombre para ver los días exactos.</p>
-          <table class="inf-table-compact">
-            <colgroup><col style="width:42%;"><col style="width:34%;"><col style="width:24%;"></colgroup>
-            <thead><tr><th>Compañero/a</th><th style="text-align:center;">Balance</th><th>Horas</th></tr></thead>
-            <tbody id="saldo-companeros-tbody"></tbody>
-          </table>
+          <table class="inf-table-compact"><colgroup><col style="width:42%;"><col style="width:34%;"><col style="width:24%;"></colgroup><thead><tr><th>Compañero/a</th><th style="text-align:center;">Balance</th><th>Horas</th></tr></thead><tbody id="saldo-companeros-tbody"></tbody></table>
           <div id="saldo-detalle-box" class="desglose-box" style="margin-top:8px; margin-bottom:0;">
-            <div class="desglose-header">
-              <h4 id="saldo-detalle-titulo" style="margin:0; font-size:12.5px;">Detalle de cambios</h4>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" onclick="document.getElementById('saldo-detalle-box').classList.remove('open')">✕</button>
-            </div>
-            <table class="inf-table-compact">
-              <colgroup><col style="width:28%;"><col style="width:32%;"><col style="width:22%;"><col style="width:18%;"></colgroup>
-              <thead><tr><th>Fecha</th><th>Turno</th><th style="text-align:center;">Bal.</th><th>H.</th></tr></thead>
-              <tbody id="saldo-detalle-tbody"></tbody>
-            </table>
+            <div class="desglose-header"><h4 id="saldo-detalle-titulo" style="margin:0; font-size:12.5px;">Detalle de cambios</h4><button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:11px; min-height:24px;" onclick="document.getElementById('saldo-detalle-box').classList.remove('open')">✕</button></div>
+            <table class="inf-table-compact"><colgroup><col style="width:28%;"><col style="width:32%;"><col style="width:22%;"><col style="width:18%;"></colgroup><thead><tr><th>Fecha</th><th>Turno</th><th style="text-align:center;">Bal.</th><th>H.</th></tr></thead><tbody id="saldo-detalle-tbody"></tbody></table>
           </div>
         </div>
       </div>
@@ -732,21 +669,12 @@
       <div id="subpanel-inf-rango" class="sub-panel">
         <div class="md-form-box">
           <div class="md-mode-badge">📆 Acumulado entre fechas</div>
-          <div class="md-row-2">
-            <div><label for="est-fecha-inicio">Fecha inicio</label><input type="date" id="est-fecha-inicio"></div>
-            <div><label for="est-fecha-fin">Fecha final</label><input type="date" id="est-fecha-fin"></div>
-          </div>
-          <div class="md-actions" style="grid-template-columns:1fr; margin:4px 0 6px;">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-calc-rango" onclick="tmCalcularAcumuladoRango(false)">Calcular acumulado</button>
-          </div>
+          <div class="md-row-2"><div><label for="est-fecha-inicio">Fecha inicio</label><input type="date" id="est-fecha-inicio"></div><div><label for="est-fecha-fin">Fecha final</label><input type="date" id="est-fecha-fin"></div></div>
+          <div class="md-actions" style="grid-template-columns:1fr; margin:4px 0 6px;"><button type="button" class="btn btn-primary btn-sm" id="btn-calc-rango" onclick="tmCalcularAcumuladoRango(false)">Calcular acumulado</button></div>
           <div id="rango-error" class="error-msg"></div>
           <div class="kpi-grid-3" id="rango-cards"></div>
           <div class="kpi-grid-5" id="rango-extras"></div>
-          <table id="rango-tabla" class="inf-table-compact" style="display:none;">
-            <colgroup><col style="width:52%;"><col style="width:24%;"><col style="width:24%;"></colgroup>
-            <thead><tr><th>Turno</th><th style="text-align:center;">Cantidad</th><th>Horas</th></tr></thead>
-            <tbody id="rango-tbody"></tbody>
-          </table>
+          <table id="rango-tabla" class="inf-table-compact" style="display:none;"><colgroup><col style="width:52%;"><col style="width:24%;"><col style="width:24%;"></colgroup><thead><tr><th>Turno</th><th style="text-align:center;">Cantidad</th><th>Horas</th></tr></thead><tbody id="rango-tbody"></tbody></table>
         </div>
       </div>
 
@@ -754,19 +682,9 @@
         <div class="md-form-box">
           <div class="md-mode-badge">📜 Histórico mensual</div>
           <p style="font-size:10.5px; color:var(--muted); margin:0 0 4px;">Pulsa sobre un <strong>mes</strong> para editar sus turnos; al cerrar volverás aquí.</p>
-          <div class="md-row-2">
-            <div><label for="hist-inicio">Desde (Mes/Año)</label><input type="month" id="hist-inicio"></div>
-            <div><label for="hist-fin">Hasta (Mes/Año)</label><input type="month" id="hist-fin"></div>
-          </div>
-          <div class="md-actions" style="grid-template-columns:1fr; margin:4px 0 6px;">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-calc-hist" onclick="tmRenderHistorico()">Consultar histórico</button>
-          </div>
-          <table class="hist-table">
-            <colgroup><col style="width:22%;"><col style="width:12%;"><col style="width:16%;"><col style="width:16%;"><col style="width:15%;"><col style="width:19%;"></colgroup>
-            <thead><tr><th>Mes</th><th>%</th><th>Obj.</th><th>Emp.</th><th>Cmp.</th><th>Dif.</th></tr></thead>
-            <tbody id="hist-tbody"></tbody>
-            <tfoot id="hist-tfoot"></tfoot>
-          </table>
+          <div class="md-row-2"><div><label for="hist-inicio">Desde (Mes/Año)</label><input type="month" id="hist-inicio"></div><div><label for="hist-fin">Hasta (Mes/Año)</label><input type="month" id="hist-fin"></div></div>
+          <div class="md-actions" style="grid-template-columns:1fr; margin:4px 0 6px;"><button type="button" class="btn btn-primary btn-sm" id="btn-calc-hist" onclick="tmRenderHistorico()">Consultar histórico</button></div>
+          <table class="hist-table"><colgroup><col style="width:22%;"><col style="width:12%;"><col style="width:16%;"><col style="width:16%;"><col style="width:15%;"><col style="width:19%;"></colgroup><thead><tr><th>Mes</th><th>%</th><th>Obj.</th><th>Emp.</th><th>Cmp.</th><th>Dif.</th></tr></thead><tbody id="hist-tbody"></tbody><tfoot id="hist-tfoot"></tfoot></table>
         </div>
       </div>
     </section>
@@ -795,7 +713,7 @@
           <div style="font-size:10px; color:var(--muted); margin:0 0 5px;" id="cfg-horas-mes-nota">Calculado automáticamente (Anuales / 12 × % contrato)</div>
           <div class="cfg-grid-2" style="margin-bottom:4px;">
             <button type="button" class="btn btn-primary" id="btn-guardar-config-mes" onclick="tmGuardarConfig('mes')">Guardar: mes en curso</button>
-            <button type="button" class="btn btn-primary" id="btn-guardar-config-resto" onclick="tmGuardarConfig('resto')" style="background:#0e7490;">Guardar: resto año</button>
+            <button type="button" class="btn btn-primary" id="btn-guardar-config-resto" onclick="tmGuardarConfig('resto')" style="background:var(--primary-dark);">Guardar: resto año</button>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="btn-reset-horas-mes" onclick="tmResetHorasMesAuto()" style="width:100%;">↺ Restablecer cálculo automático (Anuales / 12)</button>
         </div>
@@ -823,21 +741,13 @@
     <section id="panel-acerca" class="panel">
       <div class="acerca-wrap">
         <div class="acerca-logo"><img src="icon-192.png" alt="SaniTurn"></div>
-        <h2 style="margin:0; font-size:26px; font-weight:800; color:var(--primary-dark);">SaniTurn</h2>
-        <div style="font-size:13px; color:var(--muted); margin-top:2px;">Gestión de Turnos para Sanitarios</div>
+        <h2 style="margin:0; font-size:24px; font-weight:800; color:var(--primary-dark);">SaniTurn</h2>
+        <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Gestión de Turnos para Sanitarios</div>
         <div class="acerca-autor">© 2026 J. Blas Sánchez</div>
-        <div class="acerca-card">
-          <div style="font-size:13.5px; color:var(--muted);">Diseñado y programado para facilitar la gestión de turnos al personal sanitario: calendarios mensuales y anuales, horas de empresa y compradas, saldo con compañeros, rodados automáticos y copias privadas.</div>
-        </div>
-        <div class="acerca-chips">
-          <span class="acerca-chip">🔒 Privado y local</span>
-          <span class="acerca-chip">💾 Copias JSON</span>
-          <span class="acerca-chip">🌙 Modo Oscuro</span>
-        </div>
-        <div class="no-print" style="margin-top:14px;">
-          <button type="button" class="btn btn-primary" id="btn-contacto-sugerencias" onclick="tmAbrirModalContacto()">✉️ Contacto / Sugerencias</button>
-        </div>
-        <p style="font-size:12px; color:var(--muted); margin:12px 0 0;">Gratis, privado y sin publicidad. Todos los datos se guardan localmente en este dispositivo.</p>
+        <div class="acerca-card"><div style="font-size:13px; color:var(--muted);">Diseñado y programado para facilitar la gestión de turnos al personal sanitario: calendarios mensuales y anuales, horas de empresa y compradas, saldo con compañeros, rodados automáticos y copias privadas.</div></div>
+        <div class="acerca-chips"><span class="acerca-chip">🔒 Privado y local</span><span class="acerca-chip">💾 Copias JSON</span><span class="acerca-chip">🌙 Modo Oscuro</span></div>
+        <div class="no-print" style="margin-top:10px;"><button type="button" class="btn btn-primary" id="btn-contacto-sugerencias" onclick="tmAbrirModalContacto()">✉️ Contacto / Sugerencias</button></div>
+        <p style="font-size:11.5px; color:var(--muted); margin:9px 0 0;">Gratis, privado y sin publicidad. Todos los datos se guardan localmente en este dispositivo.</p>
       </div>
     </section>
   </div>
@@ -845,18 +755,12 @@
   <!-- MODAL: SELECCIONAR FECHA PARA AÑADIR TURNO -->
   <div id="modal-anadir-turno-fecha" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-anadir-turno-fecha')">
     <div class="modal md-modal">
-      <div class="md-header">
-        <h3>➕ Añade Turno</h3>
-        <button type="button" class="btn btn-outline btn-sm" onclick="tmCerrarModal('modal-anadir-turno-fecha')">✕</button>
-      </div>
+      <div class="md-header"><h3>➕ Añade Turno</h3><button type="button" class="btn btn-outline btn-sm" onclick="tmCerrarModal('modal-anadir-turno-fecha')">✕</button></div>
       <div class="md-form-box">
         <div class="md-mode-badge">📅 Selecciona una fecha</div>
         <div id="anadir-turno-fecha-error" class="error-msg"></div>
         <div class="md-field"><label for="input-fecha-nuevo-turno">Fecha del turno</label><input type="date" id="input-fecha-nuevo-turno"></div>
-        <div class="md-actions" style="grid-template-columns:1fr 1fr;">
-          <button type="button" class="btn btn-primary" id="btn-confirmar-fecha-turno" onclick="tmConfirmarFechaNuevoTurno()">Continuar</button>
-          <button type="button" class="btn btn-outline" onclick="tmCerrarModal('modal-anadir-turno-fecha')">Cancelar</button>
-        </div>
+        <div class="md-actions" style="grid-template-columns:1fr 1fr;"><button type="button" class="btn btn-primary" id="btn-confirmar-fecha-turno" onclick="tmConfirmarFechaNuevoTurno()">Continuar</button><button type="button" class="btn btn-outline" onclick="tmCerrarModal('modal-anadir-turno-fecha')">Cancelar</button></div>
       </div>
     </div>
   </div>
@@ -864,19 +768,13 @@
   <!-- MODAL: CONTACTO / SUGERENCIAS -->
   <div id="modal-contacto" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-contacto')">
     <div class="modal md-modal">
-      <div class="md-header">
-        <h3>✉️ Contacto / Sugerencias</h3>
-        <button type="button" class="btn btn-outline btn-sm" onclick="tmCerrarModal('modal-contacto')">✕</button>
-      </div>
+      <div class="md-header"><h3>✉️ Contacto / Sugerencias</h3><button type="button" class="btn btn-outline btn-sm" onclick="tmCerrarModal('modal-contacto')">✕</button></div>
       <div class="md-form-box">
         <div class="md-mode-badge">📨 Correo por defecto</div>
         <div class="md-field"><label for="contacto-para">Para</label><input type="text" id="contacto-para" value="caravach@gmail.com" readonly></div>
         <div class="md-field"><label for="contacto-asunto">Asunto</label><input type="text" id="contacto-asunto" value="SaniTurn" readonly></div>
         <div class="md-field"><label for="contacto-mensaje">Mensaje o sugerencia (opcional)</label><textarea id="contacto-mensaje" rows="3" placeholder="Escribe aquí tu comentario o sugerencia..."></textarea></div>
-        <div class="md-actions" style="grid-template-columns:1fr 1fr;">
-          <button type="button" class="btn btn-primary" id="btn-enviar-contacto" onclick="tmEnviarCorreoContacto()">Enviar</button>
-          <button type="button" class="btn btn-outline" id="btn-cancelar-contacto" onclick="tmCerrarModal('modal-contacto')">Cancelar</button>
-        </div>
+        <div class="md-actions" style="grid-template-columns:1fr 1fr;"><button type="button" class="btn btn-primary" id="btn-enviar-contacto" onclick="tmEnviarCorreoContacto()">Enviar</button><button type="button" class="btn btn-outline" id="btn-cancelar-contacto" onclick="tmCerrarModal('modal-contacto')">Cancelar</button></div>
       </div>
     </div>
   </div>
@@ -884,41 +782,17 @@
   <!-- MODAL: GESTIÓN DE TURNOS DEL DÍA -->
   <div id="modal-dia" class="overlay" onclick="if(event.target===this) tmCerrarModal('modal-dia')">
     <div class="modal md-modal">
-      <div class="md-header">
-        <h3 id="modal-dia-titulo">Día</h3>
-        <span id="modal-dia-horas" style="font-size:12px; font-weight:700; color:var(--primary-dark);">0 h</span>
-      </div>
+      <div class="md-header"><h3 id="modal-dia-titulo">Día</h3><span id="modal-dia-horas" style="font-size:12px; font-weight:700; color:var(--primary-dark);">0 h</span></div>
       <div id="dia-turnos-lista" class="dia-lista"></div>
       <div id="md-form-box" class="md-form-box">
         <div id="md-mode-badge" class="md-mode-badge">➕ Nuevo turno</div>
         <div id="md-error" class="error-msg"></div>
         <div class="md-field"><label for="md-turno">Turno</label><select id="md-turno"></select></div>
-        <div class="md-row-2">
-          <div><label for="md-origen">Origen</label><select id="md-origen"><option value="empresa">Empresa</option><option value="comprado">Comprado</option></select></div>
-          <div><label for="md-servicio">Servicio</label><input type="text" id="md-servicio" placeholder="Urgencias, Planta..."></div>
-        </div>
-        <div class="md-row-2">
-          <div><label for="md-persona">Compañero/a (opc.)</label><input type="text" id="md-persona" placeholder="Nombre"></div>
-          <div>
-            <label for="md-tipo-cambio">Balance cambio</label>
-            <select id="md-tipo-cambio">
-              <option value="ninguno">Normal / Sin deuda</option>
-              <option value="me_debe">Me lo debe</option>
-              <option value="le_debo">Se lo debo</option>
-              <option value="pagado">Pagado</option>
-            </select>
-          </div>
-        </div>
-        <div class="md-checks">
-          <label class="checkbox-row"><input type="checkbox" id="md-festivo"><span>🚩 <strong>Festivo ordinario</strong></span></label>
-          <label class="checkbox-row"><input type="checkbox" id="md-festivo-especial"><span>⭐ <strong>Festivo Especial SAS</strong> (24/25/31 dic, 1/6 ene)</span></label>
-        </div>
+        <div class="md-row-2"><div><label for="md-origen">Origen</label><select id="md-origen"><option value="empresa">Empresa</option><option value="comprado">Comprado</option></select></div><div><label for="md-servicio">Servicio</label><input type="text" id="md-servicio" placeholder="Urgencias, Planta..."></div></div>
+        <div class="md-row-2"><div><label for="md-persona">Compañero/a (opc.)</label><input type="text" id="md-persona" placeholder="Nombre"></div><div><label for="md-tipo-cambio">Balance cambio</label><select id="md-tipo-cambio"><option value="ninguno">Normal / Sin deuda</option><option value="me_debe">Me lo debe</option><option value="le_debo">Se lo debo</option><option value="pagado">Pagado</option></select></div></div>
+        <div class="md-checks"><label class="checkbox-row"><input type="checkbox" id="md-festivo"><span>🚩 <strong>Festivo ordinario</strong></span></label><label class="checkbox-row"><input type="checkbox" id="md-festivo-especial"><span>⭐ <strong>Festivo Especial SAS</strong> (24/25/31 dic, 1/6 ene)</span></label></div>
         <div class="md-field"><label for="md-explicacion">Nota adicional (opcional)</label><textarea id="md-explicacion" rows="1" placeholder="Observaciones, motivo del cambio..."></textarea></div>
-        <div class="md-actions">
-          <button type="button" class="btn btn-primary" id="btn-guardar-turno-dia" onclick="tmGuardarNuevoTurnoDia()">Añadir turno al día</button>
-          <button type="button" class="btn btn-outline" id="btn-cerrar-dia" onclick="tmCerrarModal('modal-dia')">Cerrar</button>
-          <button type="button" class="btn btn-outline" id="btn-cancelar-edicion" onclick="tmCancelarEdicionTurno()" style="display:none;">Cancelar edición</button>
-        </div>
+        <div class="md-actions"><button type="button" class="btn btn-primary" id="btn-guardar-turno-dia" onclick="tmGuardarNuevoTurnoDia()">Añadir turno al día</button><button type="button" class="btn btn-outline" id="btn-cerrar-dia" onclick="tmCerrarModal('modal-dia')">Cerrar</button><button type="button" class="btn btn-outline" id="btn-cancelar-edicion" onclick="tmCancelarEdicionTurno()" style="display:none;">Cancelar edición</button></div>
       </div>
     </div>
   </div>
@@ -928,30 +802,10 @@
     <div class="modal">
       <h3>📅 Enviar turnos al calendario</h3>
       <label for="tm-cal-modo">¿Qué quieres enviar?</label>
-      <select id="tm-cal-modo" onchange="tmCambiarModoGcal()" style="margin-bottom:10px;">
-        <option value="rango">Intervalo de fechas (todos los turnos del rango)</option>
-        <option value="unico">Un solo turno / fecha</option>
-      </select>
-      <div id="tm-cal-box-rango">
-        <div style="display:flex; gap:10px; margin-bottom:12px;">
-          <div style="flex:1;"><label for="tm-cal-rango-inicio">Desde fecha</label><input id="tm-cal-rango-inicio" type="date"></div>
-          <div style="flex:1;"><label for="tm-cal-rango-fin">Hasta fecha</label><input id="tm-cal-rango-fin" type="date"></div>
-        </div>
-        <p style="font-size:12px; color:var(--muted); margin:0 0 12px;">El archivo <strong>.ics</strong> incluirá todos tus turnos registrados entre ambas fechas para importarlos de una sola vez en Google Calendar o en tu móvil.</p>
-      </div>
-      <div id="tm-cal-box-unico" style="display:none;">
-        <label for="tm-cal-titulo">Turno / Título</label><input id="tm-cal-titulo" type="text" value="Turno de Hospital" style="margin-bottom:10px;">
-        <label for="tm-cal-fecha">Fecha</label><input id="tm-cal-fecha" type="date" style="margin-bottom:10px;">
-        <div style="display:flex; gap:10px; margin-bottom:14px;">
-          <div style="flex:1;"><label for="tm-cal-inicio">Inicio</label><input id="tm-cal-inicio" type="time" value="08:00"></div>
-          <div style="flex:1;"><label for="tm-cal-fin">Fin</label><input id="tm-cal-fin" type="time" value="15:00"></div>
-        </div>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <button type="button" class="btn btn-primary" id="btn-gcal-ics" onclick="tmDescargarICS()">Descargar archivo (.ics) para Google / Móvil</button>
-        <button type="button" class="btn btn-outline" id="btn-gcal-open" onclick="tmAbrirGoogleCalendar()">Abrir turno en Google Calendar</button>
-        <button type="button" class="btn btn-outline" id="btn-cerrar-gcal" onclick="tmCerrarModal('modal-gcal')">Cancelar</button>
-      </div>
+      <select id="tm-cal-modo" onchange="tmCambiarModoGcal()" style="margin-bottom:10px;"><option value="rango">Intervalo de fechas (todos los turnos del rango)</option><option value="unico">Un solo turno / fecha</option></select>
+      <div id="tm-cal-box-rango"><div style="display:flex; gap:10px; margin-bottom:12px;"><div style="flex:1;"><label for="tm-cal-rango-inicio">Desde fecha</label><input id="tm-cal-rango-inicio" type="date"></div><div style="flex:1;"><label for="tm-cal-rango-fin">Hasta fecha</label><input id="tm-cal-rango-fin" type="date"></div></div><p style="font-size:12px; color:var(--muted); margin:0 0 12px;">El archivo <strong>.ics</strong> incluirá todos tus turnos registrados entre ambas fechas para importarlos de una sola vez en Google Calendar o en tu móvil.</p></div>
+      <div id="tm-cal-box-unico" style="display:none;"><label for="tm-cal-titulo">Turno / Título</label><input id="tm-cal-titulo" type="text" value="Turno de Hospital" style="margin-bottom:10px;"><label for="tm-cal-fecha">Fecha</label><input id="tm-cal-fecha" type="date" style="margin-bottom:10px;"><div style="display:flex; gap:10px; margin-bottom:14px;"><div style="flex:1;"><label for="tm-cal-inicio">Inicio</label><input id="tm-cal-inicio" type="time" value="08:00"></div><div style="flex:1;"><label for="tm-cal-fin">Fin</label><input id="tm-cal-fin" type="time" value="15:00"></div></div></div>
+      <div style="display:flex; flex-direction:column; gap:8px;"><button type="button" class="btn btn-primary" id="btn-gcal-ics" onclick="tmDescargarICS()">Descargar archivo (.ics) para Google / Móvil</button><button type="button" class="btn btn-outline" id="btn-gcal-open" onclick="tmAbrirGoogleCalendar()">Abrir turno en Google Calendar</button><button type="button" class="btn btn-outline" id="btn-cerrar-gcal" onclick="tmCerrarModal('modal-gcal')">Cancelar</button></div>
     </div>
   </div>
 
@@ -960,182 +814,46 @@
     <div class="modal">
       <h3>Recordatorio de copia de seguridad 💾</h3>
       <p style="font-size:14px; margin:0 0 12px;">Todos tus turnos, servicios, horas de empresa y turnos comprados se guardan únicamente en la memoria de <strong>este navegador</strong> para proteger tu privacidad.</p>
-      <div style="background:#ecfeff; border-left:4px solid var(--primary); padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:14px; color:var(--text);">
-        <strong>Importante:</strong> si borras los datos o el historial del navegador, desinstalas la app o cambias de móvil, tus turnos se perderán. Usa <strong>Exportar</strong> en la cabecera para guardar una copia de seguridad.
-      </div>
+      <div style="background:#f0fdfa; border-left:4px solid var(--primary); padding:10px 12px; border-radius:8px; font-size:13px; margin-bottom:14px; color:var(--text);"><strong>Importante:</strong> si borras los datos o el historial del navegador, desinstalas la app o cambias de móvil, tus turnos se perderán. Usa <strong>Exportar</strong> en la cabecera para guardar una copia de seguridad.</div>
       <label class="checkbox-row"><input type="checkbox" id="tm-aviso-checkbox"><span>No volver a mostrar este aviso en futuras entradas</span></label>
       <button type="button" class="btn btn-primary" style="width:100%;" id="btn-cerrar-aviso" onclick="tmCerrarAvisoInicial()">Entendido</button>
     </div>
   </div>
 
   <script>
-    var STORAGE_KEY = 'turnosmed_data_v2';
-    var AVISO_HIDE_KEY = 'turnosmed_ocultar_aviso_backup';
-    var LAST_BACKUP_KEY = 'saniturn_ultima_copia_json';
-    var DARK_MODE_KEY = 'saniturn_modo_oscuro';
-    var DEFAULT_STATE = {
-      centro: { tipo: 'Hospital', nombre: '', servicio: '' },
-      turnos: [
-        { code: 'M', name: 'Mañana', color: '#0284c7', start: '08:00', end: '15:00', hours: 7 },
-        { code: 'T', name: 'Tarde', color: '#f59e0b', start: '15:00', end: '22:00', hours: 7 },
-        { code: 'N', name: 'Noche', color: '#4f46e5', start: '22:00', end: '08:00', hours: 10 },
-        { code: 'G', name: 'Guardia 24h', color: '#dc2626', start: '08:00', end: '08:00', hours: 24 },
-        { code: 'L', name: 'Libre', color: '#10b981', start: '00:00', end: '00:00', hours: 0 }
-      ],
-      asignaciones: {},
-      config: { usuario: '', horasAnuales: 1600, porMes: {} },
-      historico: {}
-    };
-
-    var state = tmCargarEstado();
-    var vistaFecha = new Date();
-    vistaFecha.setDate(1);
-    var diaEditando = null;
-    var itemEditandoId = null;
-    var vistaCalendario = 'mes';
-    var volverAHistorico = false;
-    var ultimoFiltroDesglose = null;
+    var STORAGE_KEY = 'turnosmed_data_v2', AVISO_HIDE_KEY = 'turnosmed_ocultar_aviso_backup', LAST_BACKUP_KEY = 'saniturn_ultima_copia_json', DARK_MODE_KEY = 'saniturn_modo_oscuro';
+    var DEFAULT_STATE = { centro: { tipo: 'Hospital', nombre: '', servicio: '' }, turnos: [{ code: 'M', name: 'Mañana', color: '#0284c7', start: '08:00', end: '15:00', hours: 7 }, { code: 'T', name: 'Tarde', color: '#f59e0b', start: '15:00', end: '22:00', hours: 7 }, { code: 'N', name: 'Noche', color: '#4f46e5', start: '22:00', end: '08:00', hours: 10 }, { code: 'G', name: 'Guardia 24h', color: '#dc2626', start: '08:00', end: '08:00', hours: 24 }, { code: 'L', name: 'Libre', color: '#10b981', start: '00:00', end: '00:00', hours: 0 }], asignaciones: {}, config: { usuario: '', horasAnuales: 1600, porMes: {} }, historico: {} };
+    var state = tmCargarEstado(), vistaFecha = new Date(); vistaFecha.setDate(1);
+    var diaEditando = null, itemEditandoId = null, vistaCalendario = 'mes', volverAHistorico = false, ultimoFiltroDesglose = null;
     window._saldoCompanerosData = {};
 
-    function tmAbrirModalSeleccionFechaTurno() {
-      var errEl = document.getElementById('anadir-turno-fecha-error');
-      if (errEl) errEl.style.display = 'none';
-      var hoyStr = tmFmtFecha(new Date()), vistaMk = tmMesKey(vistaFecha);
-      var inputFecha = document.getElementById('input-fecha-nuevo-turno');
-      if (inputFecha) inputFecha.value = (hoyStr.indexOf(vistaMk + '-') === 0) ? hoyStr : (vistaMk + '-01');
-      document.getElementById('modal-anadir-turno-fecha').style.display = 'flex';
-    }
+    function tmAbrirModalSeleccionFechaTurno() { var errEl = document.getElementById('anadir-turno-fecha-error'); if (errEl) errEl.style.display = 'none'; var hoyStr = tmFmtFecha(new Date()), vistaMk = tmMesKey(vistaFecha), inputFecha = document.getElementById('input-fecha-nuevo-turno'); if (inputFecha) inputFecha.value = (hoyStr.indexOf(vistaMk + '-') === 0) ? hoyStr : (vistaMk + '-01'); document.getElementById('modal-anadir-turno-fecha').style.display = 'flex'; }
+    function tmConfirmarFechaNuevoTurno() { var inputFecha = document.getElementById('input-fecha-nuevo-turno'), errEl = document.getElementById('anadir-turno-fecha-error'), fechaVal = inputFecha ? inputFecha.value : ''; if (!fechaVal) { if (errEl) { errEl.textContent = 'Selecciona una fecha válida para añadir el turno.'; errEl.style.display = 'block'; } return; } var partes = fechaVal.split('-'); if (partes.length === 3) { vistaFecha = new Date(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, 1); vistaCalendario = 'mes'; var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio'); if (btnMes) btnMes.className = 'btn btn-primary btn-sm'; if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm'; if (boxMes) boxMes.style.display = 'block'; if (boxAnio) boxAnio.style.display = 'none'; tmRenderCalendario(); tmRenderConfig(); } tmCerrarModal('modal-anadir-turno-fecha'); tmAbrirModalDia(fechaVal); }
+    function tmAbrirModalContacto() { var txt = document.getElementById('contacto-mensaje'); if (txt) txt.value = ''; document.getElementById('modal-contacto').style.display = 'flex'; }
+    function tmEnviarCorreoContacto() { var cuerpo = (document.getElementById('contacto-mensaje').value || '').trim(); tmCerrarModal('modal-contacto'); window.location.href = 'mailto:caravach@gmail.com?subject=' + encodeURIComponent('SaniTurn') + (cuerpo ? '&body=' + encodeURIComponent(cuerpo) : ''); }
 
-    function tmConfirmarFechaNuevoTurno() {
-      var inputFecha = document.getElementById('input-fecha-nuevo-turno');
-      var errEl = document.getElementById('anadir-turno-fecha-error');
-      var fechaVal = inputFecha ? inputFecha.value : '';
-      if (!fechaVal) {
-        if (errEl) { errEl.textContent = 'Selecciona una fecha válida para añadir el turno.'; errEl.style.display = 'block'; }
-        return;
-      }
-      var partes = fechaVal.split('-');
-      if (partes.length === 3) {
-        vistaFecha = new Date(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, 1);
-        vistaCalendario = 'mes';
-        var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio');
-        var boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio');
-        if (btnMes) btnMes.className = 'btn btn-primary btn-sm';
-        if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm';
-        if (boxMes) boxMes.style.display = 'block';
-        if (boxAnio) boxAnio.style.display = 'none';
-        tmRenderCalendario(); tmRenderConfig();
-      }
-      tmCerrarModal('modal-anadir-turno-fecha');
-      tmAbrirModalDia(fechaVal);
-    }
-
-    function tmAbrirModalContacto() {
-      var txt = document.getElementById('contacto-mensaje');
-      if (txt) txt.value = '';
-      document.getElementById('modal-contacto').style.display = 'flex';
-    }
-
-    function tmEnviarCorreoContacto() {
-      var para = 'caravach@gmail.com', asunto = 'SaniTurn';
-      var cuerpoEl = document.getElementById('contacto-mensaje');
-      var cuerpo = cuerpoEl ? cuerpoEl.value.trim() : '';
-      var mailtoUrl = 'mailto:' + encodeURIComponent(para) + '?subject=' + encodeURIComponent(asunto) + (cuerpo ? '&body=' + encodeURIComponent(cuerpo) : '');
-      tmCerrarModal('modal-contacto');
-      window.location.href = mailtoUrl;
-    }
-
-    function tmAplicarModoOscuro(modo) {
-      var pref = modo;
-      if (!pref) { try { pref = localStorage.getItem(DARK_MODE_KEY) || 'auto'; } catch (e) { pref = 'auto'; } }
-      var usarOscuro = (pref === 'si') ? true : (pref === 'no' ? false : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
-      document.body.classList.toggle('dark-mode', usarOscuro);
-      var bAuto = document.getElementById('btn-dark-auto'), bSi = document.getElementById('btn-dark-si'), bNo = document.getElementById('btn-dark-no');
-      if (bAuto) bAuto.className = (pref === 'auto') ? 'btn btn-primary' : 'btn btn-outline';
-      if (bSi) bSi.className = (pref === 'si') ? 'btn btn-primary' : 'btn btn-outline';
-      if (bNo) bNo.className = (pref === 'no') ? 'btn btn-primary' : 'btn btn-outline';
-      var st = document.getElementById('dark-mode-status');
-      if (st) st.textContent = pref === 'auto' ? ('Modo actual: Automático (ahora ' + (usarOscuro ? 'oscuro' : 'claro') + ' según tu dispositivo).') : (pref === 'si' ? 'Modo actual: Oscuro activado manualmente.' : 'Modo actual: Claro activado manualmente.');
-    }
-
+    function tmAplicarModoOscuro(modo) { var pref = modo || (function () { try { return localStorage.getItem(DARK_MODE_KEY) || 'auto'; } catch (e) { return 'auto'; } })(); var usarOscuro = (pref === 'si') ? true : (pref === 'no' ? false : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)); document.body.classList.toggle('dark-mode', usarOscuro); var bAuto = document.getElementById('btn-dark-auto'), bSi = document.getElementById('btn-dark-si'), bNo = document.getElementById('btn-dark-no'); if (bAuto) bAuto.className = (pref === 'auto') ? 'btn btn-primary' : 'btn btn-outline'; if (bSi) bSi.className = (pref === 'si') ? 'btn btn-primary' : 'btn btn-outline'; if (bNo) bNo.className = (pref === 'no') ? 'btn btn-primary' : 'btn btn-outline'; var st = document.getElementById('dark-mode-status'); if (st) st.textContent = pref === 'auto' ? ('Modo actual: Automático (ahora ' + (usarOscuro ? 'oscuro' : 'claro') + ' según tu dispositivo).') : (pref === 'si' ? 'Modo actual: Oscuro activado manualmente.' : 'Modo actual: Claro activado manualmente.'); }
     function tmSetModoOscuro(modo) { try { localStorage.setItem(DARK_MODE_KEY, modo); } catch (e) {} tmAplicarModoOscuro(modo); }
+    if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { var pref = 'auto'; try { pref = localStorage.getItem(DARK_MODE_KEY) || 'auto'; } catch (e) {} if (pref === 'auto') tmAplicarModoOscuro('auto'); }); } catch (e) {} }
 
-    if (window.matchMedia) {
-      try {
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-          var pref = 'auto';
-          try { pref = localStorage.getItem(DARK_MODE_KEY) || 'auto'; } catch (e) {}
-          if (pref === 'auto') tmAplicarModoOscuro('auto');
-        });
-      } catch (e) {}
-    }
-
-    function tmCambiarSubTabConfig(sub) {
-      var btnJ = document.getElementById('btn-cfg-jornada'), btnO = document.getElementById('btn-cfg-oscuro');
-      var pJ = document.getElementById('subpanel-cfg-jornada'), pO = document.getElementById('subpanel-cfg-oscuro');
-      if (sub === 'oscuro') { btnJ.className = 'btn btn-outline'; btnO.className = 'btn btn-primary'; pJ.classList.remove('active'); pO.classList.add('active'); tmAplicarModoOscuro(); }
-      else { btnJ.className = 'btn btn-primary'; btnO.className = 'btn btn-outline'; pO.classList.remove('active'); pJ.classList.add('active'); }
-    }
-
+    function tmCambiarSubTabConfig(sub) { var btnJ = document.getElementById('btn-cfg-jornada'), btnO = document.getElementById('btn-cfg-oscuro'), pJ = document.getElementById('subpanel-cfg-jornada'), pO = document.getElementById('subpanel-cfg-oscuro'); if (sub === 'oscuro') { btnJ.className = 'btn btn-outline'; btnO.className = 'btn btn-primary'; pJ.classList.remove('active'); pO.classList.add('active'); tmAplicarModoOscuro(); } else { btnJ.className = 'btn btn-primary'; btnO.className = 'btn btn-outline'; pO.classList.remove('active'); pJ.classList.add('active'); } }
     function tmRound2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
     function tmMesKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
     function tmFmtFecha(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-
-    function tmEsFestivoEspecialSAS(fechaStr) {
-      if (!fechaStr) return false;
-      var mmdd = fechaStr.slice(5);
-      return mmdd === '01-01' || mmdd === '01-06' || mmdd === '12-24' || mmdd === '12-25' || mmdd === '12-31';
-    }
-
-    function tmEsTurnoLibre(item, turnoObj) {
-      var code = String((item && item.code) || '').toUpperCase().trim();
-      var name = turnoObj ? String(turnoObj.name || '').toLowerCase().trim() : '';
-      return code === 'L' || name.indexOf('libre') !== -1;
-    }
-
-    function tmToggleLibresDesglose() {
-      tmRenderEstadisticas();
-      var box = document.getElementById('stats-desglose');
-      if (box && box.classList.contains('open') && ultimoFiltroDesglose) tmAbrirDesgloseMes(ultimoFiltroDesglose, true);
-    }
-
-    function tmRegistrarFechaBackup() {
-      try {
-        var ahora = new Date();
-        localStorage.setItem(LAST_BACKUP_KEY, ahora.toLocaleDateString('es-ES') + ' ' + ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }));
-      } catch (e) {}
-      tmRenderEstadoBackup();
-    }
+    function tmEsFestivoEspecialSAS(fechaStr) { if (!fechaStr) return false; var mmdd = fechaStr.slice(5); return mmdd === '01-01' || mmdd === '01-06' || mmdd === '12-24' || mmdd === '12-25' || mmdd === '12-31'; }
+    function tmEsTurnoLibre(item, turnoObj) { var code = String((item && item.code) || '').toUpperCase().trim(), name = turnoObj ? String(turnoObj.name || '').toLowerCase().trim() : ''; return code === 'L' || name.indexOf('libre') !== -1; }
+    function tmToggleLibresDesglose() { tmRenderEstadisticas(); var box = document.getElementById('stats-desglose'); if (box && box.classList.contains('open') && ultimoFiltroDesglose) tmAbrirDesgloseMes(ultimoFiltroDesglose, true); }
+    function tmRegistrarFechaBackup() { try { var ahora = new Date(); localStorage.setItem(LAST_BACKUP_KEY, ahora.toLocaleDateString('es-ES') + ' ' + ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })); } catch (e) {} tmRenderEstadoBackup(); }
 
     function tmRenderEstadoBackup() {
-      var ultima = '';
-      try { ultima = localStorage.getItem(LAST_BACKUP_KEY) || ''; } catch (e) {}
+      var ultima = ''; try { ultima = localStorage.getItem(LAST_BACKUP_KEY) || ''; } catch (e) {}
       var cfgMsg = document.getElementById('config-backup-msg'), footerBox = document.getElementById('footer-backup-fecha');
-      if (ultima) {
-        if (cfgMsg) cfgMsg.innerHTML = '✅ Última copia de seguridad (JSON): <strong>' + ultima + '</strong>. Si deseas hacer una nueva copia de seguridad, expórtala aquí.';
-        if (footerBox) { footerBox.style.color = '#16a34a'; footerBox.textContent = '✅ Última copia de seguridad: ' + ultima; }
-      } else {
-        if (cfgMsg) cfgMsg.innerHTML = '⚠️ Última copia de seguridad: <strong>ninguna registrada aún en este dispositivo</strong>. Si deseas hacer una copia de seguridad de tus turnos, expórtala aquí.';
-        if (footerBox) { footerBox.style.color = '#d97706'; footerBox.textContent = '⚠️ Aún no has guardado ninguna copia de seguridad en este dispositivo.'; }
-      }
+      if (ultima) { if (cfgMsg) cfgMsg.innerHTML = '✅ Última copia de seguridad (JSON): <strong>' + ultima + '</strong>. Si deseas hacer una nueva copia de seguridad, expórtala aquí.'; if (footerBox) { footerBox.style.color = '#0d9488'; footerBox.textContent = '✅ Última copia de seguridad: ' + ultima; } }
+      else { if (cfgMsg) cfgMsg.innerHTML = '⚠️ Última copia de seguridad: <strong>ninguna registrada aún en este dispositivo</strong>. Si deseas hacer una copia de seguridad de tus turnos, expórtala aquí.'; if (footerBox) { footerBox.style.color = '#d97706'; footerBox.textContent = '⚠️ Aún no has guardado ninguna copia de seguridad en este dispositivo.'; } }
     }
 
-    function tmGetConfigMes(mk) {
-      if (!state.config || typeof state.config !== 'object') state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
-      if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {};
-      var anuales = Number(state.config.horasAnuales);
-      if (isNaN(anuales)) anuales = 1600;
-      var entry = state.config.porMes[mk] || {};
-      var porcentaje = (entry.porcentaje !== undefined && entry.porcentaje !== null && !isNaN(entry.porcentaje)) ? Number(entry.porcentaje) : 100;
-      var hasManual = (entry.horasMesManual !== undefined && entry.horasMesManual !== null && !isNaN(entry.horasMesManual));
-      var objetivoMes = hasManual ? Number(entry.horasMesManual) : tmRound2((anuales / 12) * (porcentaje / 100));
-      return { anuales: anuales, porcentaje: porcentaje, hasManual: hasManual, objetivoMes: objetivoMes };
-    }
-
-    function tmEsGuardia(turno) {
-      if (!turno) return false;
-      return String(turno.code).toUpperCase() === 'G' || String(turno.name).toLowerCase().indexOf('guardia') !== -1;
-    }
+    function tmGetConfigMes(mk) { if (!state.config || typeof state.config !== 'object') state.config = { usuario: '', horasAnuales: 1600, porMes: {} }; if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {}; var anuales = Number(state.config.horasAnuales); if (isNaN(anuales)) anuales = 1600; var entry = state.config.porMes[mk] || {}; var porcentaje = (entry.porcentaje !== undefined && entry.porcentaje !== null && !isNaN(entry.porcentaje)) ? Number(entry.porcentaje) : 100; var hasManual = (entry.horasMesManual !== undefined && entry.horasMesManual !== null && !isNaN(entry.horasMesManual)); var objetivoMes = hasManual ? Number(entry.horasMesManual) : tmRound2((anuales / 12) * (porcentaje / 100)); return { anuales: anuales, porcentaje: porcentaje, hasManual: hasManual, objetivoMes: objetivoMes }; }
+    function tmEsGuardia(turno) { return turno && (String(turno.code).toUpperCase() === 'G' || String(turno.name).toLowerCase().indexOf('guardia') !== -1); }
 
     function tmCargarEstado() {
       try {
@@ -1145,17 +863,10 @@
           if (parsed && typeof parsed === 'object') {
             var asig = {};
             if (parsed.asignaciones && typeof parsed.asignaciones === 'object') {
-              Object.keys(parsed.asignaciones).forEach(function (fecha) {
-                var val = parsed.asignaciones[fecha];
-                if (Array.isArray(val)) asig[fecha] = val;
-                else if (typeof val === 'string') {
-                  asig[fecha] = [{ id: String(Date.now() + Math.floor(Math.random() * 10000)), code: val, origen: 'empresa', servicio: '', persona: '', tipoCambio: 'ninguno', festivo: false, festivoEspecial: tmEsFestivoEspecialSAS(fecha), explicacion: (parsed.notas && parsed.notas[fecha]) ? parsed.notas[fecha] : '' }];
-                }
-              });
+              Object.keys(parsed.asignaciones).forEach(function (fecha) { var val = parsed.asignaciones[fecha]; if (Array.isArray(val)) asig[fecha] = val; else if (typeof val === 'string') asig[fecha] = [{ id: String(Date.now() + Math.floor(Math.random() * 10000)), code: val, origen: 'empresa', servicio: '', persona: '', tipoCambio: 'ninguno', festivo: false, festivoEspecial: tmEsFestivoEspecialSAS(fecha), explicacion: (parsed.notas && parsed.notas[fecha]) ? parsed.notas[fecha] : '' }]; });
             }
             var cfg = (parsed.config && typeof parsed.config === 'object') ? parsed.config : { usuario: '', horasAnuales: 1600, porMes: {} };
-            if (typeof cfg.usuario !== 'string') cfg.usuario = '';
-            if (!cfg.porMes || typeof cfg.porMes !== 'object') cfg.porMes = {};
+            if (typeof cfg.usuario !== 'string') cfg.usuario = ''; if (!cfg.porMes || typeof cfg.porMes !== 'object') cfg.porMes = {};
             return { centro: (parsed.centro && typeof parsed.centro === 'object') ? parsed.centro : { tipo: 'Hospital', nombre: '', servicio: '' }, turnos: (Array.isArray(parsed.turnos) && parsed.turnos.length) ? parsed.turnos : JSON.parse(JSON.stringify(DEFAULT_STATE.turnos)), asignaciones: asig, config: cfg, historico: (parsed.historico && typeof parsed.historico === 'object') ? parsed.historico : {} };
           }
         }
@@ -1164,381 +875,94 @@
     }
 
     function tmGuardarEstado() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function tmCalcularHorasMes(mk) { var prefix = mk + '-', horasEmpresa = 0, horasCompradas = 0; Object.keys(state.asignaciones).forEach(function (fecha) { if (fecha.indexOf(prefix) !== 0) return; var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return; lista.forEach(function (item) { var t = state.turnos.find(function (x) { return x.code === item.code; }); var h = t ? (Number(t.hours) || 0) : 0; if (item.origen === 'comprado') horasCompradas += h; else horasEmpresa += h; }); }); return { horasEmpresa: tmRound2(horasEmpresa), horasCompradas: tmRound2(horasCompradas) }; }
+    function tmGuardarHistoricoMes(mk) { if (!state.historico || typeof state.historico !== 'object') state.historico = {}; var cfg = tmGetConfigMes(mk), h = tmCalcularHorasMes(mk); state.historico[mk] = { mes: mk, porcentaje: cfg.porcentaje, objetivoMes: cfg.objetivoMes, horasEmpresa: h.horasEmpresa, horasCompradas: h.horasCompradas, diferencia: tmRound2(cfg.objetivoMes - h.horasEmpresa) }; tmGuardarEstado(); }
 
-    function tmCalcularHorasMes(mk) {
-      var prefix = mk + '-', horasEmpresa = 0, horasCompradas = 0;
-      Object.keys(state.asignaciones).forEach(function (fecha) {
-        if (fecha.indexOf(prefix) !== 0) return;
-        var lista = state.asignaciones[fecha];
-        if (!Array.isArray(lista)) return;
-        lista.forEach(function (item) {
-          var t = state.turnos.find(function (x) { return x.code === item.code; });
-          var h = t ? (Number(t.hours) || 0) : 0;
-          if (item.origen === 'comprado') horasCompradas += h; else horasEmpresa += h;
-        });
-      });
-      return { horasEmpresa: tmRound2(horasEmpresa), horasCompradas: tmRound2(horasCompradas) };
-    }
+    function tmCambiarSubTabTurnos(sub) { var btnCentro = document.getElementById('btn-sub-centro'), btnConfig = document.getElementById('btn-sub-config'), pCentro = document.getElementById('subpanel-centro'), pConfig = document.getElementById('subpanel-config-turnos'); if (sub === 'config') { btnCentro.className = 'btn btn-outline'; btnConfig.className = 'btn btn-primary'; pCentro.classList.remove('active'); pConfig.classList.add('active'); tmRenderTurnosTabla(); } else { btnCentro.className = 'btn btn-primary'; btnConfig.className = 'btn btn-outline'; pConfig.classList.remove('active'); pCentro.classList.add('active'); } }
+    function tmCambiarSubTabRueda(sub) { var btnCrear = document.getElementById('btn-sub-crear-rueda'), btnLimpiar = document.getElementById('btn-sub-limpiar-rueda'), pCrear = document.getElementById('subpanel-crear-rueda'), pLimpiar = document.getElementById('subpanel-limpiar-rueda'); if (sub === 'limpiar') { btnCrear.className = 'btn btn-outline'; btnLimpiar.className = 'btn btn-danger'; pCrear.classList.remove('active'); pLimpiar.classList.add('active'); } else { btnCrear.className = 'btn btn-primary'; btnLimpiar.className = 'btn btn-outline'; pLimpiar.classList.remove('active'); pCrear.classList.add('active'); } }
 
-    function tmGuardarHistoricoMes(mk) {
-      if (!state.historico || typeof state.historico !== 'object') state.historico = {};
-      var cfg = tmGetConfigMes(mk), h = tmCalcularHorasMes(mk);
-      state.historico[mk] = { mes: mk, porcentaje: cfg.porcentaje, objetivoMes: cfg.objetivoMes, horasEmpresa: h.horasEmpresa, horasCompradas: h.horasCompradas, diferencia: tmRound2(cfg.objetivoMes - h.horasEmpresa) };
-      tmGuardarEstado();
-    }
+    function tmCambiarSubTabInformes(sub) { var mapa = { mes: { btn: 'btn-inf-mes', panel: 'subpanel-inf-mes' }, saldo: { btn: 'btn-inf-saldo', panel: 'subpanel-inf-saldo' }, rango: { btn: 'btn-inf-rango', panel: 'subpanel-inf-rango' }, hist: { btn: 'btn-inf-hist', panel: 'subpanel-inf-hist' } }; Object.keys(mapa).forEach(function (k) { var b = document.getElementById(mapa[k].btn), p = document.getElementById(mapa[k].panel); if (b) b.className = (k === sub) ? 'btn btn-primary' : 'btn btn-outline'; if (p) p.classList.toggle('active', k === sub); }); if (sub === 'rango') tmCalcularAcumuladoRango(true); if (sub === 'hist') tmRenderHistorico(); }
+    function tmAbrirMesDesdeHistorico(mk) { var parts = String(mk).split('-'); if (parts.length !== 2) return; var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10) - 1; if (isNaN(y) || isNaN(m)) return; vistaFecha = new Date(y, m, 1); vistaCalendario = 'mes'; volverAHistorico = true; tmActivarTab('calendario'); tmRenderCalendario(); tmAbrirModalDia(mk + '-01'); }
 
-    function tmCambiarSubTabTurnos(sub) {
-      var btnCentro = document.getElementById('btn-sub-centro'), btnConfig = document.getElementById('btn-sub-config');
-      var pCentro = document.getElementById('subpanel-centro'), pConfig = document.getElementById('subpanel-config-turnos');
-      if (sub === 'config') { btnCentro.className = 'btn btn-outline'; btnConfig.className = 'btn btn-primary'; pCentro.classList.remove('active'); pConfig.classList.add('active'); tmRenderTurnosTabla(); }
-      else { btnCentro.className = 'btn btn-primary'; btnConfig.className = 'btn btn-outline'; pConfig.classList.remove('active'); pCentro.classList.add('active'); }
-    }
-
-    function tmCambiarSubTabRueda(sub) {
-      var btnCrear = document.getElementById('btn-sub-crear-rueda'), btnLimpiar = document.getElementById('btn-sub-limpiar-rueda');
-      var pCrear = document.getElementById('subpanel-crear-rueda'), pLimpiar = document.getElementById('subpanel-limpiar-rueda');
-      if (sub === 'limpiar') { btnCrear.className = 'btn btn-outline'; btnLimpiar.className = 'btn btn-danger'; pCrear.classList.remove('active'); pLimpiar.classList.add('active'); }
-      else { btnCrear.className = 'btn btn-primary'; btnLimpiar.className = 'btn btn-outline'; pLimpiar.classList.remove('active'); pCrear.classList.add('active'); }
-    }
-
-    function tmCambiarSubTabInformes(sub) {
-      var mapa = { mes: { btn: 'btn-inf-mes', panel: 'subpanel-inf-mes' }, saldo: { btn: 'btn-inf-saldo', panel: 'subpanel-inf-saldo' }, rango: { btn: 'btn-inf-rango', panel: 'subpanel-inf-rango' }, hist: { btn: 'btn-inf-hist', panel: 'subpanel-inf-hist' } };
-      Object.keys(mapa).forEach(function (k) {
-        var b = document.getElementById(mapa[k].btn), p = document.getElementById(mapa[k].panel);
-        if (b) b.className = (k === sub) ? 'btn btn-primary' : 'btn btn-outline';
-        if (p) p.classList.toggle('active', k === sub);
-      });
-      if (sub === 'rango') tmCalcularAcumuladoRango(true);
-      if (sub === 'hist') tmRenderHistorico();
-    }
-
-    function tmAbrirMesDesdeHistorico(mk) {
-      var parts = String(mk).split('-');
-      if (parts.length !== 2) return;
-      var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10) - 1;
-      if (isNaN(y) || isNaN(m)) return;
-      vistaFecha = new Date(y, m, 1); vistaCalendario = 'mes'; volverAHistorico = true;
-      tmActivarTab('calendario'); tmRenderCalendario(); tmAbrirModalDia(mk + '-01');
-    }
-
-    function tmRenderCentro() {
-      var c = state.centro || { tipo: 'Hospital', nombre: '', servicio: '' };
-      var el = document.getElementById('centro-header'), elUser = document.getElementById('usuario-header'), elSep = document.getElementById('user-centro-sep');
-      var nombreUser = (state.config && state.config.usuario) ? String(state.config.usuario).trim() : '';
-      if (el) el.textContent = c.nombre ? (c.tipo + ': ' + c.nombre + (c.servicio ? ' · ' + c.servicio : '')) : (c.tipo + ' · Configurar centro');
-      if (elUser) {
-        if (nombreUser) { elUser.textContent = nombreUser; elUser.style.display = 'inline'; if (elSep) elSep.style.display = 'inline'; }
-        else { elUser.textContent = ''; elUser.style.display = 'none'; if (elSep) elSep.style.display = 'none'; }
-      }
-      var t = document.getElementById('cfg-tipo-centro'), n = document.getElementById('cfg-nombre-centro'), s = document.getElementById('cfg-servicio');
-      if (t) t.value = c.tipo || 'Hospital'; if (n) n.value = c.nombre || ''; if (s) s.value = c.servicio || '';
-    }
-
+    function tmRenderCentro() { var c = state.centro || { tipo: 'Hospital', nombre: '', servicio: '' }, el = document.getElementById('centro-header'), elUser = document.getElementById('usuario-header'), elSep = document.getElementById('user-centro-sep'), nombreUser = (state.config && state.config.usuario) ? String(state.config.usuario).trim() : ''; if (el) el.textContent = c.nombre ? (c.tipo + ': ' + c.nombre + (c.servicio ? ' · ' + c.servicio : '')) : (c.tipo + ' · Configurar centro'); if (elUser) { if (nombreUser) { elUser.textContent = nombreUser; elUser.style.display = 'inline'; if (elSep) elSep.style.display = 'inline'; } else { elUser.textContent = ''; elUser.style.display = 'none'; if (elSep) elSep.style.display = 'none'; } } var t = document.getElementById('cfg-tipo-centro'), n = document.getElementById('cfg-nombre-centro'), s = document.getElementById('cfg-servicio'); if (t) t.value = c.tipo || 'Hospital'; if (n) n.value = c.nombre || ''; if (s) s.value = c.servicio || ''; }
     function tmGuardarCentro() { state.centro = { tipo: document.getElementById('cfg-tipo-centro').value, nombre: document.getElementById('cfg-nombre-centro').value.trim(), servicio: document.getElementById('cfg-servicio').value.trim() }; tmGuardarEstado(); tmRenderCentro(); alert('Datos del centro guardados.'); }
-
-    function tmRenderConfig() {
-      var mk = tmMesKey(vistaFecha), nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-      document.getElementById('config-mes-label').textContent = nombreMes;
-      var cfg = tmGetConfigMes(mk), inputUser = document.getElementById('cfg-nombre-usuario');
-      if (inputUser) inputUser.value = (state.config && state.config.usuario) ? state.config.usuario : '';
-      document.getElementById('cfg-horas-anuales').value = cfg.anuales;
-      document.getElementById('cfg-horas-mes').value = cfg.objetivoMes;
-      document.getElementById('cfg-porcentaje').value = cfg.porcentaje;
-      document.getElementById('cfg-horas-mes-nota').textContent = cfg.hasManual ? ('Valor modificado manualmente para ' + nombreMes) : 'Calculado automáticamente (Anuales / 12 × % contrato)';
-      tmRenderEstadoBackup();
-    }
-
-    function tmPrevisualizarHorasMesAuto(forzar) {
-      var mk = tmMesKey(vistaFecha);
-      if (!forzar && tmGetConfigMes(mk).hasManual) return;
-      var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value) || 0;
-      var porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value) || 0;
-      document.getElementById('cfg-horas-mes').value = tmRound2((anuales / 12) * (porcentaje / 100));
-    }
+    function tmRenderConfig() { var mk = tmMesKey(vistaFecha), nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }); document.getElementById('config-mes-label').textContent = nombreMes; var cfg = tmGetConfigMes(mk), inputUser = document.getElementById('cfg-nombre-usuario'); if (inputUser) inputUser.value = (state.config && state.config.usuario) ? state.config.usuario : ''; document.getElementById('cfg-horas-anuales').value = cfg.anuales; document.getElementById('cfg-horas-mes').value = cfg.objetivoMes; document.getElementById('cfg-porcentaje').value = cfg.porcentaje; document.getElementById('cfg-horas-mes-nota').textContent = cfg.hasManual ? ('Valor modificado manualmente para ' + nombreMes) : 'Calculado automáticamente (Anuales / 12 × % contrato)'; tmRenderEstadoBackup(); }
+    function tmPrevisualizarHorasMesAuto(forzar) { var mk = tmMesKey(vistaFecha); if (!forzar && tmGetConfigMes(mk).hasManual) return; var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value) || 0, porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value) || 0; document.getElementById('cfg-horas-mes').value = tmRound2((anuales / 12) * (porcentaje / 100)); }
 
     function tmGuardarConfig(alcance) {
-      var mk = tmMesKey(vistaFecha), y = vistaFecha.getFullYear(), mesInicio = vistaFecha.getMonth() + 1;
-      var anuales = parseFloat(document.getElementById('cfg-horas-anuales').value), horasMesInput = parseFloat(document.getElementById('cfg-horas-mes').value), porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value);
+      var mk = tmMesKey(vistaFecha), y = vistaFecha.getFullYear(), mesInicio = vistaFecha.getMonth() + 1, anuales = parseFloat(document.getElementById('cfg-horas-anuales').value), horasMesInput = parseFloat(document.getElementById('cfg-horas-mes').value), porcentaje = parseFloat(document.getElementById('cfg-porcentaje').value);
       if (isNaN(anuales) || anuales < 0) return alert('Introduce un valor válido en Total Horas Anuales Convenio.');
       if (isNaN(porcentaje) || porcentaje <= 0) return alert('Introduce un Porcentaje Contratado válido.');
-      if (!state.config || typeof state.config !== 'object') state.config = { usuario: '', horasAnuales: 1600, porMes: {} };
-      if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {};
-      var inputUserSave = document.getElementById('cfg-nombre-usuario');
-      if (inputUserSave) state.config.usuario = inputUserSave.value.trim();
+      if (!state.config || typeof state.config !== 'object') state.config = { usuario: '', horasAnuales: 1600, porMes: {} }; if (!state.config.porMes || typeof state.config.porMes !== 'object') state.config.porMes = {};
+      var inputUserSave = document.getElementById('cfg-nombre-usuario'); if (inputUserSave) state.config.usuario = inputUserSave.value.trim();
       state.config.horasAnuales = tmRound2(anuales);
-      var autoMes = tmRound2((anuales / 12) * (porcentaje / 100));
-      var valorManual = (!isNaN(horasMesInput) && Math.abs(horasMesInput - autoMes) > 0.001) ? tmRound2(horasMesInput) : null;
-      if (alcance === 'resto') {
-        for (var m = mesInicio; m <= 12; m++) { var mkIter = y + '-' + String(m).padStart(2, '0'); state.config.porMes[mkIter] = { porcentaje: tmRound2(porcentaje), horasMesManual: valorManual }; tmGuardarHistoricoMes(mkIter); }
-        tmGuardarEstado(); tmRenderCentro(); tmRenderConfig(); tmActualizarResumenPrincipal(); alert('Configuración guardada desde ' + mk + ' hasta diciembre de ' + y + '.');
-      } else {
-        state.config.porMes[mk] = { porcentaje: tmRound2(porcentaje), horasMesManual: valorManual };
-        tmGuardarEstado(); tmGuardarHistoricoMes(mk); tmRenderCentro(); tmRenderConfig(); tmActualizarResumenPrincipal(); alert('Configuración guardada para el mes en curso (' + mk + ').');
-      }
+      var autoMes = tmRound2((anuales / 12) * (porcentaje / 100)), valorManual = (!isNaN(horasMesInput) && Math.abs(horasMesInput - autoMes) > 0.001) ? tmRound2(horasMesInput) : null;
+      if (alcance === 'resto') { for (var m = mesInicio; m <= 12; m++) { var mkIter = y + '-' + String(m).padStart(2, '0'); state.config.porMes[mkIter] = { porcentaje: tmRound2(porcentaje), horasMesManual: valorManual }; tmGuardarHistoricoMes(mkIter); } tmGuardarEstado(); tmRenderCentro(); tmRenderConfig(); tmActualizarResumenPrincipal(); alert('Configuración guardada desde ' + mk + ' hasta diciembre de ' + y + '.'); }
+      else { state.config.porMes[mk] = { porcentaje: tmRound2(porcentaje), horasMesManual: valorManual }; tmGuardarEstado(); tmGuardarHistoricoMes(mk); tmRenderCentro(); tmRenderConfig(); tmActualizarResumenPrincipal(); alert('Configuración guardada para el mes en curso (' + mk + ').'); }
     }
 
-    function tmResetHorasMesAuto() {
-      var mk = tmMesKey(vistaFecha);
-      if (state.config && state.config.porMes && state.config.porMes[mk]) { state.config.porMes[mk].horasMesManual = null; tmGuardarEstado(); tmGuardarHistoricoMes(mk); }
-      tmRenderConfig(); tmActualizarResumenPrincipal();
-    }
-
-    function tmActivarTab(tab) {
-      document.querySelectorAll('nav.tabs button[data-tab]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
-      document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); });
-      if (tab === 'estadisticas') { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); }
-      if (tab === 'turnos') tmRenderTurnosTabla();
-      if (tab === 'config') tmRenderConfig();
-    }
-
-    function tmCambiarVistaCalendario(vista) {
-      vistaCalendario = vista;
-      var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio');
-      if (vista === 'anio') { btnMes.className = 'btn btn-outline btn-sm'; btnAnio.className = 'btn btn-primary btn-sm'; boxMes.style.display = 'none'; boxAnio.style.display = 'block'; }
-      else { btnMes.className = 'btn btn-primary btn-sm'; btnAnio.className = 'btn btn-outline btn-sm'; boxMes.style.display = 'block'; boxAnio.style.display = 'none'; }
-      tmRenderCalendario();
-    }
-
-    function tmCambiarMes(delta) {
-      if (vistaCalendario === 'anio') vistaFecha.setFullYear(vistaFecha.getFullYear() + delta); else vistaFecha.setMonth(vistaFecha.getMonth() + delta);
-      tmRenderCalendario(); tmRenderConfig();
-    }
-
-    function tmIrAHoy() {
-      var hoy = new Date();
-      vistaFecha = new Date(hoy.getFullYear(), hoy.getMonth(), 1); vistaCalendario = 'mes';
-      var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio');
-      if (btnMes) btnMes.className = 'btn btn-primary btn-sm'; if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm';
-      if (boxMes) boxMes.style.display = 'block'; if (boxAnio) boxAnio.style.display = 'none';
-      tmActivarTab('calendario'); tmRenderCalendario(); tmRenderConfig();
-    }
+    function tmResetHorasMesAuto() { var mk = tmMesKey(vistaFecha); if (state.config && state.config.porMes && state.config.porMes[mk]) { state.config.porMes[mk].horasMesManual = null; tmGuardarEstado(); tmGuardarHistoricoMes(mk); } tmRenderConfig(); tmActualizarResumenPrincipal(); }
+    function tmActivarTab(tab) { document.querySelectorAll('nav.tabs button[data-tab]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); }); document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); }); if (tab === 'estadisticas') { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); } if (tab === 'turnos') tmRenderTurnosTabla(); if (tab === 'config') tmRenderConfig(); }
+    function tmCambiarVistaCalendario(vista) { vistaCalendario = vista; var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio'); if (vista === 'anio') { btnMes.className = 'btn btn-outline btn-sm'; btnAnio.className = 'btn btn-primary btn-sm'; boxMes.style.display = 'none'; boxAnio.style.display = 'block'; } else { btnMes.className = 'btn btn-primary btn-sm'; btnAnio.className = 'btn btn-outline btn-sm'; boxMes.style.display = 'block'; boxAnio.style.display = 'none'; } tmRenderCalendario(); }
+    function tmCambiarMes(delta) { if (vistaCalendario === 'anio') vistaFecha.setFullYear(vistaFecha.getFullYear() + delta); else vistaFecha.setMonth(vistaFecha.getMonth() + delta); tmRenderCalendario(); tmRenderConfig(); }
+    function tmIrAHoy() { var hoy = new Date(); vistaFecha = new Date(hoy.getFullYear(), hoy.getMonth(), 1); vistaCalendario = 'mes'; var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio'); if (btnMes) btnMes.className = 'btn btn-primary btn-sm'; if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm'; if (boxMes) boxMes.style.display = 'block'; if (boxAnio) boxAnio.style.display = 'none'; tmActivarTab('calendario'); tmRenderCalendario(); tmRenderConfig(); }
 
     function tmRenderCalendarioAnual() {
-      var y = vistaFecha.getFullYear();
-      document.getElementById('mes-titulo').textContent = 'Año ' + y;
-      var cont = document.getElementById('anio-grid'); if (!cont) return; cont.innerHTML = '';
+      var y = vistaFecha.getFullYear(); document.getElementById('mes-titulo').textContent = 'Año ' + y; var cont = document.getElementById('anio-grid'); if (!cont) return; cont.innerHTML = '';
       var hoyStr = tmFmtFecha(new Date()), nombresDias = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
       for (var m = 0; m < 12; m++) {
         (function (mesIdx) {
-          var card = document.createElement('div'); card.className = 'mini-mes';
-          var titulo = document.createElement('div'); titulo.className = 'mini-mes-titulo';
-          titulo.textContent = new Date(y, mesIdx, 1).toLocaleDateString('es-ES', { month: 'long' });
-          titulo.addEventListener('click', function () { vistaFecha = new Date(y, mesIdx, 1); tmCambiarVistaCalendario('mes'); tmRenderConfig(); });
-          card.appendChild(titulo);
-          var grid = document.createElement('div'); grid.className = 'mini-grid';
-          nombresDias.forEach(function (dn) { var wd = document.createElement('div'); wd.className = 'mini-weekday'; wd.textContent = dn; grid.appendChild(wd); });
-          var offset = new Date(y, mesIdx, 1).getDay() - 1; if (offset < 0) offset = 6;
-          for (var i = 0; i < offset; i++) { var empty = document.createElement('div'); empty.className = 'mini-day empty'; grid.appendChild(empty); }
+          var card = document.createElement('div'); card.className = 'mini-mes'; var titulo = document.createElement('div'); titulo.className = 'mini-mes-titulo'; titulo.textContent = new Date(y, mesIdx, 1).toLocaleDateString('es-ES', { month: 'long' }); titulo.addEventListener('click', function () { vistaFecha = new Date(y, mesIdx, 1); tmCambiarVistaCalendario('mes'); tmRenderConfig(); }); card.appendChild(titulo);
+          var grid = document.createElement('div'); grid.className = 'mini-grid'; nombresDias.forEach(function (dn) { var wd = document.createElement('div'); wd.className = 'mini-weekday'; wd.textContent = dn; grid.appendChild(wd); });
+          var offset = new Date(y, mesIdx, 1).getDay() - 1; if (offset < 0) offset = 6; for (var i = 0; i < offset; i++) { var empty = document.createElement('div'); empty.className = 'mini-day empty'; grid.appendChild(empty); }
           var numDias = new Date(y, mesIdx + 1, 0).getDate();
-          for (var d = 1; d <= numDias; d++) {
-            (function (diaNum) {
-              var key = tmFmtFecha(new Date(y, mesIdx, diaNum)), lista = state.asignaciones[key] || [];
-              var cell = document.createElement('div');
-              var esEspecial = tmEsFestivoEspecialSAS(key) || lista.some(function (it) { return !!it.festivoEspecial; });
-              cell.className = 'mini-day' + (key === hoyStr ? ' today' : '') + (esEspecial ? ' festivo-especial' : '');
-              cell.textContent = diaNum;
-              if (esEspecial) { var star = document.createElement('span'); star.className = 'mini-star'; star.textContent = '⭐'; cell.appendChild(star); }
-              if (lista.length > 0) {
-                var primerTurno = state.turnos.find(function (t) { return t.code === lista[0].code; });
-                if (primerTurno) { cell.classList.add('has-shift'); cell.style.background = primerTurno.color; }
-              }
-              cell.addEventListener('click', function () { tmAbrirModalDia(key); }); grid.appendChild(cell);
-            })(d);
-          }
-          card.appendChild(grid);
-          var mkMes = y + '-' + String(mesIdx + 1).padStart(2, '0'), hMes = tmCalcularHorasMes(mkMes);
-          var foot = document.createElement('div'); foot.className = 'mini-mes-footer';
-          foot.innerHTML = '<span>Tot:</span><strong>' + hMes.horasEmpresa + 'h' + (hMes.horasCompradas > 0 ? ' <span style="color:#7c3aed;">+' + hMes.horasCompradas + 'h</span>' : '') + '</strong>';
-          card.appendChild(foot); cont.appendChild(card);
+          for (var d = 1; d <= numDias; d++) { (function (diaNum) { var key = tmFmtFecha(new Date(y, mesIdx, diaNum)), lista = state.asignaciones[key] || []; var cell = document.createElement('div'); var esEspecial = tmEsFestivoEspecialSAS(key) || lista.some(function (it) { return !!it.festivoEspecial; }); cell.className = 'mini-day' + (key === hoyStr ? ' today' : '') + (esEspecial ? ' festivo-especial' : ''); cell.textContent = diaNum; if (esEspecial) { var star = document.createElement('span'); star.className = 'mini-star'; star.textContent = '⭐'; cell.appendChild(star); } if (lista.length > 0) { var primerTurno = state.turnos.find(function (t) { return t.code === lista[0].code; }); if (primerTurno) { cell.classList.add('has-shift'); cell.style.background = primerTurno.color; } } cell.addEventListener('click', function () { tmAbrirModalDia(key); }); grid.appendChild(cell); })(d); }
+          card.appendChild(grid); var mkMes = y + '-' + String(mesIdx + 1).padStart(2, '0'), hMes = tmCalcularHorasMes(mkMes); var foot = document.createElement('div'); foot.className = 'mini-mes-footer'; foot.innerHTML = '<span>Tot:</span><strong>' + hMes.horasEmpresa + 'h' + (hMes.horasCompradas > 0 ? ' <span style="color:#7c3aed;">+' + hMes.horasCompradas + 'h</span>' : '') + '</strong>'; card.appendChild(foot); cont.appendChild(card);
         })(m);
       }
       tmActualizarResumenPrincipal();
     }
 
     function tmActualizarResumenPrincipal() {
-      var y = vistaFecha.getFullYear(), mk = tmMesKey(vistaFecha), prefixAnio = y + '-';
-      var nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-      var cfg = tmGetConfigMes(mk), hMes = tmCalcularHorasMes(mk), dif = tmRound2(cfg.objetivoMes - hMes.horasEmpresa);
+      var y = vistaFecha.getFullYear(), mk = tmMesKey(vistaFecha), prefixAnio = y + '-', nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }), cfg = tmGetConfigMes(mk), hMes = tmCalcularHorasMes(mk), dif = tmRound2(cfg.objetivoMes - hMes.horasEmpresa);
       tmGuardarHistoricoMes(mk);
-      document.getElementById('resumen-mes-nombre').textContent = nombreMes;
-      document.getElementById('resumen-objetivo-mes').textContent = cfg.objetivoMes + ' h';
-      document.getElementById('resumen-anio-nombre').textContent = String(y);
-      document.getElementById('resumen-horas-empresa').textContent = hMes.horasEmpresa + ' h';
-      document.getElementById('resumen-horas-compradas').textContent = hMes.horasCompradas + ' h';
-      var difFila = document.getElementById('resumen-dif-fila'), difVal = document.getElementById('resumen-diferencia-mes');
-      difFila.classList.remove('dif-pos', 'dif-neg');
-      if (dif < 0) { difFila.classList.add('dif-neg'); difVal.textContent = dif + ' h'; } else { difFila.classList.add('dif-pos'); difVal.textContent = (dif > 0 ? '+' : '') + dif + ' h'; }
-
-      /* Actualizar franja superior KPI + barra de progreso */
+      document.getElementById('resumen-mes-nombre').textContent = nombreMes; document.getElementById('resumen-objetivo-mes').textContent = cfg.objetivoMes + ' h'; document.getElementById('resumen-anio-nombre').textContent = String(y); document.getElementById('resumen-horas-empresa').textContent = hMes.horasEmpresa + ' h'; document.getElementById('resumen-horas-compradas').textContent = hMes.horasCompradas + ' h';
+      var difFila = document.getElementById('resumen-dif-fila'), difVal = document.getElementById('resumen-diferencia-mes'); difFila.classList.remove('dif-pos', 'dif-neg'); if (dif < 0) { difFila.classList.add('dif-neg'); difVal.textContent = dif + ' h'; } else { difFila.classList.add('dif-pos'); difVal.textContent = (dif > 0 ? '+' : '') + dif + ' h'; }
       var kEmp = document.getElementById('kpi-empresa'), kCmp = document.getElementById('kpi-compradas'), kDif = document.getElementById('kpi-dif'), kCard = document.getElementById('kpi-dif-card');
-      if (kEmp) kEmp.textContent = hMes.horasEmpresa + ' h';
-      if (kCmp) kCmp.textContent = hMes.horasCompradas + ' h';
-      if (kDif) kDif.textContent = (dif > 0 ? '+' : '') + dif + ' h';
-      if (kCard) { kCard.classList.remove('pos', 'neg'); kCard.classList.add(dif < 0 ? 'neg' : 'pos'); }
+      if (kEmp) kEmp.textContent = hMes.horasEmpresa + ' h'; if (kCmp) kCmp.textContent = hMes.horasCompradas + ' h'; if (kDif) kDif.textContent = (dif > 0 ? '+' : '') + dif + ' h'; if (kCard) { kCard.classList.remove('pos', 'neg'); kCard.classList.add(dif < 0 ? 'neg' : 'pos'); }
       var pct = cfg.objetivoMes > 0 ? Math.min(100, Math.max(0, Math.round((hMes.horasEmpresa / cfg.objetivoMes) * 100))) : 0;
       var pFill = document.getElementById('kpi-progress-fill'), pLbl = document.getElementById('kpi-progress-label'), pPct = document.getElementById('kpi-progress-pct');
-      if (pFill) pFill.style.width = pct + '%';
-      if (pLbl) pLbl.textContent = 'Objetivo mes: ' + cfg.objetivoMes + ' h';
-      if (pPct) pPct.textContent = pct + '%';
-
+      if (pFill) pFill.style.width = pct + '%'; if (pLbl) pLbl.textContent = 'Objetivo mes: ' + cfg.objetivoMes + ' h'; if (pPct) pPct.textContent = pct + '%';
       var horasAnioEmpresa = 0, horasAnioCompradas = 0;
-      Object.keys(state.asignaciones).forEach(function (fecha) {
-        if (fecha.indexOf(prefixAnio) !== 0) return;
-        var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return;
-        lista.forEach(function (item) { var t = state.turnos.find(function (x) { return x.code === item.code; }); var h = t ? (Number(t.hours) || 0) : 0; if (item.origen === 'comprado') horasAnioCompradas += h; else horasAnioEmpresa += h; });
-      });
+      Object.keys(state.asignaciones).forEach(function (fecha) { if (fecha.indexOf(prefixAnio) !== 0) return; var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return; lista.forEach(function (item) { var t = state.turnos.find(function (x) { return x.code === item.code; }); var h = t ? (Number(t.hours) || 0) : 0; if (item.origen === 'comprado') horasAnioCompradas += h; else horasAnioEmpresa += h; }); });
       var objetivoAnio = 0; for (var m = 1; m <= 12; m++) objetivoAnio += tmGetConfigMes(y + '-' + String(m).padStart(2, '0')).objetivoMes;
-      var difAnio = tmRound2(objetivoAnio - horasAnioEmpresa);
-      var objAnioEl = document.getElementById('resumen-anio-objetivo'); if (objAnioEl) objAnioEl.textContent = tmRound2(objetivoAnio) + ' h';
-      document.getElementById('resumen-anio-empresa').textContent = tmRound2(horasAnioEmpresa) + ' h';
-      document.getElementById('resumen-anio-compradas').textContent = tmRound2(horasAnioCompradas) + ' h';
-      var difAnioFila = document.getElementById('resumen-anio-dif-fila'), difAnioVal = document.getElementById('resumen-anio-diferencia');
-      if (difAnioFila && difAnioVal) { difAnioFila.classList.remove('dif-pos', 'dif-neg'); if (difAnio < 0) { difAnioFila.classList.add('dif-neg'); difAnioVal.textContent = difAnio + ' h'; } else { difAnioFila.classList.add('dif-pos'); difAnioVal.textContent = (difAnio > 0 ? '+' : '') + difAnio + ' h'; } }
+      var difAnio = tmRound2(objetivoAnio - horasAnioEmpresa), objAnioEl = document.getElementById('resumen-anio-objetivo'); if (objAnioEl) objAnioEl.textContent = tmRound2(objetivoAnio) + ' h';
+      document.getElementById('resumen-anio-empresa').textContent = tmRound2(horasAnioEmpresa) + ' h'; document.getElementById('resumen-anio-compradas').textContent = tmRound2(horasAnioCompradas) + ' h';
+      var difAnioFila = document.getElementById('resumen-anio-dif-fila'), difAnioVal = document.getElementById('resumen-anio-diferencia'); if (difAnioFila && difAnioVal) { difAnioFila.classList.remove('dif-pos', 'dif-neg'); if (difAnio < 0) { difAnioFila.classList.add('dif-neg'); difAnioVal.textContent = difAnio + ' h'; } else { difAnioFila.classList.add('dif-pos'); difAnioVal.textContent = (difAnio > 0 ? '+' : '') + difAnio + ' h'; } }
     }
 
     function tmRenderCalendario() {
       if (vistaCalendario === 'anio') { tmRenderCalendarioAnual(); return; }
-      var y = vistaFecha.getFullYear(), m = vistaFecha.getMonth();
-      document.getElementById('mes-titulo').textContent = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-      var grid = document.getElementById('cal-grid'); grid.innerHTML = '';
-      ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].forEach(function (d) { var el = document.createElement('div'); el.className = 'cal-weekday'; el.textContent = d; grid.appendChild(el); });
-      var offset = new Date(y, m, 1).getDay() - 1; if (offset < 0) offset = 6;
-      for (var i = 0; i < offset; i++) { var empty = document.createElement('div'); empty.className = 'cal-day empty'; grid.appendChild(empty); }
+      var y = vistaFecha.getFullYear(), m = vistaFecha.getMonth(); document.getElementById('mes-titulo').textContent = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+      var grid = document.getElementById('cal-grid'); grid.innerHTML = ''; ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].forEach(function (d) { var el = document.createElement('div'); el.className = 'cal-weekday'; el.textContent = d; grid.appendChild(el); });
+      var offset = new Date(y, m, 1).getDay() - 1; if (offset < 0) offset = 6; for (var i = 0; i < offset; i++) { var empty = document.createElement('div'); empty.className = 'cal-day empty'; grid.appendChild(empty); }
       var hoyStr = tmFmtFecha(new Date()), numDias = new Date(y, m + 1, 0).getDate();
-      for (var d = 1; d <= numDias; d++) {
-        (function (diaNum) {
-          var fechaObj = new Date(y, m, diaNum), key = tmFmtFecha(fechaObj), lista = state.asignaciones[key] || [];
-          var dow = fechaObj.getDay(), isWeekend = (dow === 0 || dow === 6);
-          var cell = document.createElement('div'); cell.className = 'cal-day' + (isWeekend ? ' weekend' : '') + (key === hoyStr ? ' today' : '');
-          cell.innerHTML = '<div class="day-num"><span>' + diaNum + '</span></div>';
-          lista.forEach(function (item) {
-            var turno = state.turnos.find(function (t) { return t.code === item.code; }); if (!turno) return;
-            var badge = document.createElement('div'); badge.className = 'day-badge'; badge.style.background = turno.color;
-            var spanTexto = document.createElement('span'); spanTexto.textContent = turno.code + ' · ' + turno.name + ((item.festivoEspecial || tmEsFestivoEspecialSAS(key)) ? ' ⭐' : (item.festivo ? ' 🚩' : ''));
-            badge.appendChild(spanTexto);
-            if (item.origen === 'comprado') { var tag = document.createElement('span'); tag.className = 'tag-mini'; tag.textContent = 'C'; badge.appendChild(tag); }
-            cell.appendChild(badge);
-          });
-          cell.addEventListener('click', function () { tmAbrirModalDia(key); }); grid.appendChild(cell);
-        })(d);
-      }
+      for (var d = 1; d <= numDias; d++) { (function (diaNum) { var fechaObj = new Date(y, m, diaNum), key = tmFmtFecha(fechaObj), lista = state.asignaciones[key] || [], dow = fechaObj.getDay(), isWeekend = (dow === 0 || dow === 6); var cell = document.createElement('div'); cell.className = 'cal-day' + (isWeekend ? ' weekend' : '') + (key === hoyStr ? ' today' : ''); cell.innerHTML = '<div class="day-num"><span>' + diaNum + '</span></div>'; lista.forEach(function (item) { var turno = state.turnos.find(function (t) { return t.code === item.code; }); if (!turno) return; var badge = document.createElement('div'); badge.className = 'day-badge'; badge.style.background = turno.color; var spanTexto = document.createElement('span'); spanTexto.textContent = turno.code + ' · ' + turno.name + ((item.festivoEspecial || tmEsFestivoEspecialSAS(key)) ? ' ⭐' : (item.festivo ? ' 🚩' : '')); badge.appendChild(spanTexto); if (item.origen === 'comprado') { var tag = document.createElement('span'); tag.className = 'tag-mini'; tag.textContent = 'C'; badge.appendChild(tag); } cell.appendChild(badge); }); cell.addEventListener('click', function () { tmAbrirModalDia(key); }); grid.appendChild(cell); })(d); }
       tmActualizarResumenPrincipal();
     }
 
-    function tmCancelarEdicionTurno() {
-      itemEditandoId = null;
-      var formBox = document.getElementById('md-form-box'), badge = document.getElementById('md-mode-badge'), btnGuardar = document.getElementById('btn-guardar-turno-dia'), btnCancelar = document.getElementById('btn-cancelar-edicion');
-      if (formBox) formBox.classList.remove('modo-editar'); if (badge) badge.textContent = '➕ Nuevo turno';
-      if (btnGuardar) btnGuardar.textContent = 'Añadir turno al día'; if (btnCancelar) btnCancelar.style.display = 'none';
-      document.getElementById('md-persona').value = ''; document.getElementById('md-tipo-cambio').value = 'ninguno';
-      document.getElementById('md-festivo').checked = false; document.getElementById('md-festivo-especial').checked = tmEsFestivoEspecialSAS(diaEditando);
-      document.getElementById('md-explicacion').value = ''; document.getElementById('md-error').style.display = 'none';
-      tmRenderListaTurnosDia();
-    }
+    function tmCancelarEdicionTurno() { itemEditandoId = null; var formBox = document.getElementById('md-form-box'), badge = document.getElementById('md-mode-badge'), btnGuardar = document.getElementById('btn-guardar-turno-dia'), btnCancelar = document.getElementById('btn-cancelar-edicion'); if (formBox) formBox.classList.remove('modo-editar'); if (badge) badge.textContent = '➕ Nuevo turno'; if (btnGuardar) btnGuardar.textContent = 'Añadir turno al día'; if (btnCancelar) btnCancelar.style.display = 'none'; document.getElementById('md-persona').value = ''; document.getElementById('md-tipo-cambio').value = 'ninguno'; document.getElementById('md-festivo').checked = false; document.getElementById('md-festivo-especial').checked = tmEsFestivoEspecialSAS(diaEditando); document.getElementById('md-explicacion').value = ''; document.getElementById('md-error').style.display = 'none'; tmRenderListaTurnosDia(); }
+    function tmAbrirModalDia(key) { diaEditando = key; document.getElementById('modal-dia-titulo').textContent = 'Turnos del ' + key; document.getElementById('md-error').style.display = 'none'; var sel = document.getElementById('md-turno'); sel.innerHTML = ''; state.turnos.forEach(function (t) { var opt = document.createElement('option'); opt.value = t.code; opt.textContent = t.code + ' · ' + t.name + ' (' + t.start + '-' + t.end + ', ' + t.hours + ' h)'; sel.appendChild(opt); }); document.getElementById('md-origen').value = 'empresa'; document.getElementById('md-servicio').value = (state.centro && state.centro.servicio) ? state.centro.servicio : ''; tmCancelarEdicionTurno(); document.getElementById('modal-dia').style.display = 'flex'; }
+    function tmEditarTurnoDelDia(id) { var lista = state.asignaciones[diaEditando] || [], item = lista.find(function (i) { return String(i.id) === String(id); }); if (!item) return; itemEditandoId = item.id; document.getElementById('md-turno').value = item.code; document.getElementById('md-origen').value = item.origen || 'empresa'; document.getElementById('md-servicio').value = item.servicio || ''; document.getElementById('md-persona').value = item.persona || ''; document.getElementById('md-tipo-cambio').value = item.tipoCambio || 'ninguno'; document.getElementById('md-festivo').checked = !!item.festivo; document.getElementById('md-festivo-especial').checked = !!item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando); document.getElementById('md-explicacion').value = item.explicacion || ''; var formBox = document.getElementById('md-form-box'), badge = document.getElementById('md-mode-badge'); if (formBox) formBox.classList.add('modo-editar'); if (badge) badge.textContent = '✏️ Editando turno'; document.getElementById('btn-guardar-turno-dia').textContent = 'Guardar cambios'; document.getElementById('btn-cancelar-edicion').style.display = 'block'; document.getElementById('md-error').style.display = 'none'; tmRenderListaTurnosDia(); }
 
-    function tmAbrirModalDia(key) {
-      diaEditando = key; document.getElementById('modal-dia-titulo').textContent = 'Turnos del ' + key; document.getElementById('md-error').style.display = 'none';
-      var sel = document.getElementById('md-turno'); sel.innerHTML = '';
-      state.turnos.forEach(function (t) { var opt = document.createElement('option'); opt.value = t.code; opt.textContent = t.code + ' · ' + t.name + ' (' + t.start + '-' + t.end + ', ' + t.hours + ' h)'; sel.appendChild(opt); });
-      document.getElementById('md-origen').value = 'empresa'; document.getElementById('md-servicio').value = (state.centro && state.centro.servicio) ? state.centro.servicio : '';
-      tmCancelarEdicionTurno(); document.getElementById('modal-dia').style.display = 'flex';
-    }
-
-    function tmEditarTurnoDelDia(id) {
-      var lista = state.asignaciones[diaEditando] || [], item = lista.find(function (i) { return String(i.id) === String(id); }); if (!item) return;
-      itemEditandoId = item.id;
-      document.getElementById('md-turno').value = item.code; document.getElementById('md-origen').value = item.origen || 'empresa';
-      document.getElementById('md-servicio').value = item.servicio || ''; document.getElementById('md-persona').value = item.persona || '';
-      document.getElementById('md-tipo-cambio').value = item.tipoCambio || 'ninguno'; document.getElementById('md-festivo').checked = !!item.festivo;
-      document.getElementById('md-festivo-especial').checked = !!item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando); document.getElementById('md-explicacion').value = item.explicacion || '';
-      var formBox = document.getElementById('md-form-box'), badge = document.getElementById('md-mode-badge');
-      if (formBox) formBox.classList.add('modo-editar'); if (badge) badge.textContent = '✏️ Editando turno';
-      document.getElementById('btn-guardar-turno-dia').textContent = 'Guardar cambios'; document.getElementById('btn-cancelar-edicion').style.display = 'block';
-      document.getElementById('md-error').style.display = 'none'; tmRenderListaTurnosDia();
-    }
-
-    function tmRenderListaTurnosDia() {
-      var cont = document.getElementById('dia-turnos-lista'), lista = state.asignaciones[diaEditando] || [], totalHoras = 0;
-      if (!lista.length) { cont.innerHTML = '<div style="font-size:12px; color:var(--muted);">No hay turnos asignados este día.</div>'; document.getElementById('modal-dia-horas').textContent = 'Total: 0 h'; return; }
-      cont.innerHTML = '';
-      lista.forEach(function (item) {
-        var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0; totalHoras += h;
-        var div = document.createElement('div'); div.className = 'dia-item' + (itemEditandoId && String(item.id) === String(itemEditandoId) ? ' editando' : ''); div.style.borderLeftColor = t ? t.color : '#64748b';
-        var head = document.createElement('div'); head.className = 'dia-item-head';
-        var title = document.createElement('strong'); title.textContent = (t ? t.code + ' · ' + t.name : item.code) + ' (' + h + ' h)' + ((item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando)) ? ' ⭐' : (item.festivo ? ' 🚩' : ''));
-        var pill = document.createElement('span'); pill.className = 'pill-origen ' + (item.origen === 'comprado' ? 'pill-comprado' : 'pill-empresa'); pill.textContent = item.origen === 'comprado' ? 'Comprado' : 'Empresa';
-        head.appendChild(title); head.appendChild(pill); div.appendChild(head);
-        var meta = document.createElement('div'); meta.className = 'dia-item-meta';
-        if (item.servicio) { var s = document.createElement('div'); s.textContent = 'Servicio: ' + item.servicio; meta.appendChild(s); }
-        if (item.persona) { var lbl = item.tipoCambio === 'me_debe' ? ' (Me lo debe)' : (item.tipoCambio === 'le_debo' ? ' (Se lo debo)' : (item.tipoCambio === 'pagado' ? ' (Pagado)' : '')); var p = document.createElement('div'); p.textContent = 'Por: ' + item.persona + lbl; meta.appendChild(p); }
-        if (item.explicacion) { var ex = document.createElement('div'); ex.textContent = 'Nota: ' + item.explicacion; meta.appendChild(ex); }
-        div.appendChild(meta);
-        var actions = document.createElement('div'); actions.className = 'dia-item-actions';
-        var bE = document.createElement('button'); bE.type = 'button'; bE.className = 'btn btn-outline btn-sm'; bE.textContent = '✏️ Editar'; bE.addEventListener('click', function () { tmEditarTurnoDelDia(item.id); });
-        var bC = document.createElement('button'); bC.type = 'button'; bC.className = 'btn btn-outline btn-sm'; bC.textContent = '📅 Google Calendar'; bC.addEventListener('click', function () { tmEnviarItemAGoogle(item.id); });
-        var bD = document.createElement('button'); bD.type = 'button'; bD.className = 'btn btn-danger btn-sm'; bD.textContent = '🗑️ Quitar'; bD.addEventListener('click', function () { tmEliminarTurnoDelDia(item.id); });
-        actions.appendChild(bE); actions.appendChild(bC); actions.appendChild(bD); div.appendChild(actions); cont.appendChild(div);
-      });
-      document.getElementById('modal-dia-horas').textContent = 'Total: ' + tmRound2(totalHoras) + ' h';
-    }
-
-    function tmGuardarNuevoTurnoDia() {
-      var errBox = document.getElementById('md-error'); errBox.style.display = 'none';
-      var code = document.getElementById('md-turno').value, turnoNuevo = state.turnos.find(function (t) { return t.code === code; }); if (!turnoNuevo) return;
-      var listaActual = state.asignaciones[diaEditando] || [];
-      var horasActuales = listaActual.reduce(function (acc, item) { if (itemEditandoId && String(item.id) === String(itemEditandoId)) return acc; var t = state.turnos.find(function (x) { return x.code === item.code; }); return acc + (t ? (Number(t.hours) || 0) : 0); }, 0);
-      if (horasActuales + (Number(turnoNuevo.hours) || 0) >= 24 && !tmEsGuardia(turnoNuevo)) { errBox.textContent = 'No se puede guardar: sumarías 24 h o más en este día (excepto Guardia).'; errBox.style.display = 'block'; return; }
-      var datosTurno = { id: itemEditandoId ? itemEditandoId : String(Date.now() + Math.floor(Math.random() * 1000)), code: code, origen: document.getElementById('md-origen').value, servicio: document.getElementById('md-servicio').value.trim(), persona: document.getElementById('md-persona').value.trim(), tipoCambio: document.getElementById('md-tipo-cambio').value, festivo: document.getElementById('md-festivo').checked, festivoEspecial: document.getElementById('md-festivo-especial').checked, explicacion: document.getElementById('md-explicacion').value.trim() };
-      if (!state.asignaciones[diaEditando]) state.asignaciones[diaEditando] = [];
-      if (itemEditandoId) { var idx = state.asignaciones[diaEditando].findIndex(function (i) { return String(i.id) === String(itemEditandoId); }); if (idx >= 0) state.asignaciones[diaEditando][idx] = datosTurno; else state.asignaciones[diaEditando].push(datosTurno); } else state.asignaciones[diaEditando].push(datosTurno);
-      tmGuardarEstado(); tmCancelarEdicionTurno(); tmRenderCalendario();
-      if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); }
-    }
-
-    function tmEliminarTurnoDelDia(id) {
-      var lista = state.asignaciones[diaEditando] || [];
-      state.asignaciones[diaEditando] = lista.filter(function (i) { return String(i.id) !== String(id); });
-      if (!state.asignaciones[diaEditando].length) delete state.asignaciones[diaEditando];
-      if (itemEditandoId && String(itemEditandoId) === String(id)) tmCancelarEdicionTurno(); else tmRenderListaTurnosDia();
-      tmGuardarEstado(); tmRenderCalendario();
-      if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); }
-    }
-
-    function tmEnviarItemAGoogle(id) {
-      var lista = state.asignaciones[diaEditando] || [], item = lista.find(function (i) { return String(i.id) === String(id); }); if (!item) return;
-      var turno = state.turnos.find(function (t) { return t.code === item.code; }), centroNombre = (state.centro && state.centro.nombre) ? ' (' + state.centro.nombre + ')' : '', serv = item.servicio ? ' - ' + item.servicio : '';
-      document.getElementById('tm-cal-titulo').value = turno ? (turno.name + serv + centroNombre) : ('Turno' + centroNombre);
-      document.getElementById('tm-cal-fecha').value = diaEditando; document.getElementById('tm-cal-inicio').value = turno ? turno.start : '08:00'; document.getElementById('tm-cal-fin').value = turno ? turno.end : '15:00';
-      volverAHistorico = false; tmCerrarModal('modal-dia'); document.getElementById('tm-cal-modo').value = 'unico'; tmCambiarModoGcal(); document.getElementById('modal-gcal').style.display = 'flex';
-    }
-
-    function tmAgregarTurnoTipo() {
-      var code = document.getElementById('t-code').value.trim().toUpperCase(), name = document.getElementById('t-name').value.trim(); if (!code || !name) return alert('Introduce un código y un nombre.');
-      var nuevo = { code: code, name: name, color: document.getElementById('t-color').value, start: document.getElementById('t-start').value, end: document.getElementById('t-end').value, hours: parseFloat(document.getElementById('t-hours').value) || 0 };
-      var idx = state.turnos.findIndex(function (t) { return t.code === code; }); if (idx >= 0) state.turnos[idx] = nuevo; else state.turnos.push(nuevo);
-      tmGuardarEstado(); tmRenderTurnosTabla(); tmRenderCalendario(); document.getElementById('t-code').value = ''; document.getElementById('t-name').value = '';
-    }
-
+    function tmRenderListaTurnosDia() { var cont = document.getElementById('dia-turnos-lista'), lista = state.asignaciones[diaEditando] || [], totalHoras = 0; if (!lista.length) { cont.innerHTML = '<div style="font-size:12px; color:var(--muted);">No hay turnos asignados este día.</div>'; document.getElementById('modal-dia-horas').textContent = 'Total: 0 h'; return; } cont.innerHTML = ''; lista.forEach(function (item) { var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0; totalHoras += h; var div = document.createElement('div'); div.className = 'dia-item' + (itemEditandoId && String(item.id) === String(itemEditandoId) ? ' editando' : ''); div.style.borderLeftColor = t ? t.color : '#64748b'; var head = document.createElement('div'); head.className = 'dia-item-head'; var title = document.createElement('strong'); title.textContent = (t ? t.code + ' · ' + t.name : item.code) + ' (' + h + ' h)' + ((item.festivoEspecial || tmEsFestivoEspecialSAS(diaEditando)) ? ' ⭐' : (item.festivo ? ' 🚩' : '')); var pill = document.createElement('span'); pill.className = 'pill-origen ' + (item.origen === 'comprado' ? 'pill-comprado' : 'pill-empresa'); pill.textContent = item.origen === 'comprado' ? 'Comprado' : 'Empresa'; head.appendChild(title); head.appendChild(pill); div.appendChild(head); var meta = document.createElement('div'); meta.className = 'dia-item-meta'; if (item.servicio) { var s = document.createElement('div'); s.textContent = 'Servicio: ' + item.servicio; meta.appendChild(s); } if (item.persona) { var lbl = item.tipoCambio === 'me_debe' ? ' (Me lo debe)' : (item.tipoCambio === 'le_debo' ? ' (Se lo debo)' : (item.tipoCambio === 'pagado' ? ' (Pagado)' : '')); var p = document.createElement('div'); p.textContent = 'Por: ' + item.persona + lbl; meta.appendChild(p); } if (item.explicacion) { var ex = document.createElement('div'); ex.textContent = 'Nota: ' + item.explicacion; meta.appendChild(ex); } div.appendChild(meta); var actions = document.createElement('div'); actions.className = 'dia-item-actions'; var bE = document.createElement('button'); bE.type = 'button'; bE.className = 'btn btn-outline btn-sm'; bE.textContent = '✏️ Editar'; bE.addEventListener('click', function () { tmEditarTurnoDelDia(item.id); }); var bC = document.createElement('button'); bC.type = 'button'; bC.className = 'btn btn-outline btn-sm'; bC.textContent = '📅 Google Calendar'; bC.addEventListener('click', function () { tmEnviarItemAGoogle(item.id); }); var bD = document.createElement('button'); bD.type = 'button'; bD.className = 'btn btn-danger btn-sm'; bD.textContent = '🗑️ Quitar'; bD.addEventListener('click', function () { tmEliminarTurnoDelDia(item.id); }); actions.appendChild(bE); actions.appendChild(bC); actions.appendChild(bD); div.appendChild(actions); cont.appendChild(div); }); document.getElementById('modal-dia-horas').textContent = 'Total: ' + tmRound2(totalHoras) + ' h'; }
+    function tmGuardarNuevoTurnoDia() { var errBox = document.getElementById('md-error'); errBox.style.display = 'none'; var code = document.getElementById('md-turno').value, turnoNuevo = state.turnos.find(function (t) { return t.code === code; }); if (!turnoNuevo) return; var listaActual = state.asignaciones[diaEditando] || [], horasActuales = listaActual.reduce(function (acc, item) { if (itemEditandoId && String(item.id) === String(itemEditandoId)) return acc; var t = state.turnos.find(function (x) { return x.code === item.code; }); return acc + (t ? (Number(t.hours) || 0) : 0); }, 0); if (horasActuales + (Number(turnoNuevo.hours) || 0) >= 24 && !tmEsGuardia(turnoNuevo)) { errBox.textContent = 'No se puede guardar: sumarías 24 h o más en este día (excepto Guardia).'; errBox.style.display = 'block'; return; } var datosTurno = { id: itemEditandoId ? itemEditandoId : String(Date.now() + Math.floor(Math.random() * 1000)), code: code, origen: document.getElementById('md-origen').value, servicio: document.getElementById('md-servicio').value.trim(), persona: document.getElementById('md-persona').value.trim(), tipoCambio: document.getElementById('md-tipo-cambio').value, festivo: document.getElementById('md-festivo').checked, festivoEspecial: document.getElementById('md-festivo-especial').checked, explicacion: document.getElementById('md-explicacion').value.trim() }; if (!state.asignaciones[diaEditando]) state.asignaciones[diaEditando] = []; if (itemEditandoId) { var idx = state.asignaciones[diaEditando].findIndex(function (i) { return String(i.id) === String(itemEditandoId); }); if (idx >= 0) state.asignaciones[diaEditando][idx] = datosTurno; else state.asignaciones[diaEditando].push(datosTurno); } else state.asignaciones[diaEditando].push(datosTurno); tmGuardarEstado(); tmCancelarEdicionTurno(); tmRenderCalendario(); if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); } }
+    function tmEliminarTurnoDelDia(id) { var lista = state.asignaciones[diaEditando] || []; state.asignaciones[diaEditando] = lista.filter(function (i) { return String(i.id) !== String(id); }); if (!state.asignaciones[diaEditando].length) delete state.asignaciones[diaEditando]; if (itemEditandoId && String(itemEditandoId) === String(id)) tmCancelarEdicionTurno(); else tmRenderListaTurnosDia(); tmGuardarEstado(); tmRenderCalendario(); if (document.getElementById('panel-estadisticas').classList.contains('active')) { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); } }
+    function tmEnviarItemAGoogle(id) { var lista = state.asignaciones[diaEditando] || [], item = lista.find(function (i) { return String(i.id) === String(id); }); if (!item) return; var turno = state.turnos.find(function (t) { return t.code === item.code; }), centroNombre = (state.centro && state.centro.nombre) ? ' (' + state.centro.nombre + ')' : '', serv = item.servicio ? ' - ' + item.servicio : ''; document.getElementById('tm-cal-titulo').value = turno ? (turno.name + serv + centroNombre) : ('Turno' + centroNombre); document.getElementById('tm-cal-fecha').value = diaEditando; document.getElementById('tm-cal-inicio').value = turno ? turno.start : '08:00'; document.getElementById('tm-cal-fin').value = turno ? turno.end : '15:00'; volverAHistorico = false; tmCerrarModal('modal-dia'); document.getElementById('tm-cal-modo').value = 'unico'; tmCambiarModoGcal(); document.getElementById('modal-gcal').style.display = 'flex'; }
+    function tmAgregarTurnoTipo() { var code = document.getElementById('t-code').value.trim().toUpperCase(), name = document.getElementById('t-name').value.trim(); if (!code || !name) return alert('Introduce un código y un nombre.'); var nuevo = { code: code, name: name, color: document.getElementById('t-color').value, start: document.getElementById('t-start').value, end: document.getElementById('t-end').value, hours: parseFloat(document.getElementById('t-hours').value) || 0 }; var idx = state.turnos.findIndex(function (t) { return t.code === code; }); if (idx >= 0) state.turnos[idx] = nuevo; else state.turnos.push(nuevo); tmGuardarEstado(); tmRenderTurnosTabla(); tmRenderCalendario(); document.getElementById('t-code').value = ''; document.getElementById('t-name').value = ''; }
     function tmEliminarTurnoTipo(code) { if (!confirm('¿Eliminar el turno ' + code + '?')) return; state.turnos = state.turnos.filter(function (t) { return t.code !== code; }); tmGuardarEstado(); tmRenderTurnosTabla(); tmRenderCalendario(); }
-
-    function tmRenderTurnosTabla() {
-      var tb = document.getElementById('turnos-tbody'); tb.innerHTML = '';
-      state.turnos.forEach(function (t) {
-        var tr = document.createElement('tr'); tr.innerHTML = '<td><span class="shift-chip" style="background:' + t.color + ';">' + t.code + '</span></td><td>' + t.name + '</td><td>' + t.start + ' - ' + t.end + '</td><td>' + t.hours + ' h</td>';
-        var td5 = document.createElement('td'), btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-danger btn-sm'; btn.textContent = 'Borrar'; btn.addEventListener('click', function () { tmEliminarTurnoTipo(t.code); });
-        td5.appendChild(btn); tr.appendChild(td5); tb.appendChild(tr);
-      });
-    }
-
-    function tmAplicarRueda() {
-      var seq = document.getElementById('r-seq').value.split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean);
-      var startVal = document.getElementById('r-start').value, days = parseInt(document.getElementById('r-days').value, 10) || 0;
-      if (!seq.length || !startVal || days < 1) return alert('Revisa la secuencia, la fecha de inicio y el número de días.');
-      var d = new Date(startVal + 'T00:00:00'), baseTs = Date.now(), servicioDefault = (state.centro && state.centro.servicio) ? state.centro.servicio : '';
-      for (var i = 0; i < days; i++) { var key = tmFmtFecha(d), esEspecial = tmEsFestivoEspecialSAS(key); var codigosDelDia = seq[i % seq.length].split('+').map(function (c) { return c.trim(); }).filter(Boolean); state.asignaciones[key] = codigosDelDia.map(function (code, idx) { return { id: String(baseTs + i * 10 + idx), code: code, origen: 'empresa', servicio: servicioDefault, persona: '', tipoCambio: 'ninguno', festivo: false, festivoEspecial: esEspecial, explicacion: '' }; }); d.setDate(d.getDate() + 1); }
-      tmGuardarEstado(); tmRenderCalendario(); tmActivarTab('calendario'); alert('Patrón aplicado correctamente a ' + days + ' días.');
-    }
-
+    function tmRenderTurnosTabla() { var tb = document.getElementById('turnos-tbody'); tb.innerHTML = ''; state.turnos.forEach(function (t) { var tr = document.createElement('tr'); tr.innerHTML = '<td><span class="shift-chip" style="background:' + t.color + ';">' + t.code + '</span></td><td>' + t.name + '</td><td>' + t.start + ' - ' + t.end + '</td><td>' + t.hours + ' h</td>'; var td5 = document.createElement('td'), btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-danger btn-sm'; btn.textContent = 'Borrar'; btn.addEventListener('click', function () { tmEliminarTurnoTipo(t.code); }); td5.appendChild(btn); tr.appendChild(td5); tb.appendChild(tr); }); }
+    function tmAplicarRueda() { var seq = document.getElementById('r-seq').value.split(',').map(function (s) { return s.trim().toUpperCase(); }).filter(Boolean), startVal = document.getElementById('r-start').value, days = parseInt(document.getElementById('r-days').value, 10) || 0; if (!seq.length || !startVal || days < 1) return alert('Revisa la secuencia, la fecha de inicio y el número de días.'); var d = new Date(startVal + 'T00:00:00'), baseTs = Date.now(), servicioDefault = (state.centro && state.centro.servicio) ? state.centro.servicio : ''; for (var i = 0; i < days; i++) { var key = tmFmtFecha(d), esEspecial = tmEsFestivoEspecialSAS(key), codigosDelDia = seq[i % seq.length].split('+').map(function (c) { return c.trim(); }).filter(Boolean); state.asignaciones[key] = codigosDelDia.map(function (code, idx) { return { id: String(baseTs + i * 10 + idx), code: code, origen: 'empresa', servicio: servicioDefault, persona: '', tipoCambio: 'ninguno', festivo: false, festivoEspecial: esEspecial, explicacion: '' }; }); d.setDate(d.getDate() + 1); } tmGuardarEstado(); tmRenderCalendario(); tmActivarTab('calendario'); alert('Patrón aplicado correctamente a ' + days + ' días.'); }
     function tmLimpiarRango() { var inicio = document.getElementById('clr-inicio').value, fin = document.getElementById('clr-fin').value; if (!inicio || !fin || inicio > fin) return alert('Revisa el rango de fechas.'); if (!confirm('¿Borrar turnos del rango?')) return; Object.keys(state.asignaciones).forEach(function (f) { if (f >= inicio && f <= fin) delete state.asignaciones[f]; }); tmGuardarEstado(); tmRenderCalendario(); }
     function tmLimpiarMesVisible() { var mk = tmMesKey(vistaFecha); if (!confirm('¿Borrar todo el mes visible?')) return; Object.keys(state.asignaciones).forEach(function (f) { if (f.indexOf(mk + '-') === 0) delete state.asignaciones[f]; }); tmGuardarEstado(); tmRenderCalendario(); }
     function tmMarcarTarjetaFiltro(filtroActivo) { document.querySelectorAll('#stats-cards .stat-card-compact').forEach(function (c) { c.classList.toggle('active-filter', !!filtroActivo && c.getAttribute('data-filtro') === filtroActivo); }); }
@@ -1547,125 +971,32 @@
     function tmRenderEstadisticas() {
       var mk = tmMesKey(vistaFecha), prefix = mk + '-'; document.getElementById('stats-mes-label').textContent = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
       var conteo = {}, horasEmpresa = 0, horasCompradas = 0, noches = 0, sabados = 0, domingos = 0, festivos = 0, festivosEspeciales = 0;
-      Object.keys(state.asignaciones).forEach(function (fecha) {
-        var lista = state.asignaciones[fecha]; if (fecha.indexOf(prefix) !== 0 || !Array.isArray(lista)) return;
-        var diaSem = new Date(fecha + 'T00:00:00').getDay();
-        lista.forEach(function (item) {
-          conteo[item.code] = (conteo[item.code] || 0) + 1; var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0;
-          if (item.origen === 'comprado') horasCompradas += h; else horasEmpresa += h;
-          if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) noches++;
-          if (diaSem === 6) sabados++; if (diaSem === 0) domingos++;
-          if (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) festivosEspeciales++; else if (item.festivo) festivos++;
-        });
-      });
+      Object.keys(state.asignaciones).forEach(function (fecha) { var lista = state.asignaciones[fecha]; if (fecha.indexOf(prefix) !== 0 || !Array.isArray(lista)) return; var diaSem = new Date(fecha + 'T00:00:00').getDay(); lista.forEach(function (item) { conteo[item.code] = (conteo[item.code] || 0) + 1; var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0; if (item.origen === 'comprado') horasCompradas += h; else horasEmpresa += h; if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) noches++; if (diaSem === 6) sabados++; if (diaSem === 0) domingos++; if (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) festivosEspeciales++; else if (item.festivo) festivos++; }); });
       document.getElementById('stats-cards').innerHTML = '<div class="stat-card-compact clickable" data-filtro="empresa" onclick="tmAbrirDesgloseMes(\'empresa\')"><div class="value">' + tmRound2(horasEmpresa) + 'h</div><div class="label">Empresa</div><div class="hint">Ver detalle</div></div><div class="stat-card-compact clickable" data-filtro="comprado" onclick="tmAbrirDesgloseMes(\'comprado\')"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + 'h</div><div class="label">Compradas</div><div class="hint">Ver detalle</div></div><div class="stat-card-compact clickable" data-filtro="todos" onclick="tmAbrirDesgloseMes(\'todos\')"><div class="value" style="color:var(--text);">' + tmRound2(horasEmpresa + horasCompradas) + 'h</div><div class="label">Total mes</div><div class="hint">Ver detalle</div></div>';
       var boxDesglose = document.getElementById('stats-desglose'); if (boxDesglose && boxDesglose.classList.contains('open') && ultimoFiltroDesglose) tmMarcarTarjetaFiltro(ultimoFiltroDesglose);
       document.getElementById('stats-extras').innerHTML = '<div class="stat-mini"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div><div class="stat-mini"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sáb.</div></div><div class="stat-mini"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Dom.</div></div><div class="stat-mini"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Fest.</div></div><div class="stat-mini"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Espec.</div></div>';
       var chkLibres = document.getElementById('chk-mostrar-libres'), mostrarLibresTabla = chkLibres ? chkLibres.checked : true, tb = document.getElementById('stats-tbody'); tb.innerHTML = '';
       state.turnos.forEach(function (t) { if (!mostrarLibresTabla && tmEsTurnoLibre({ code: t.code }, t)) return; var n = conteo[t.code] || 0; if (!n) return; var tr = document.createElement('tr'); tr.innerHTML = '<td><span class="shift-chip" style="background:' + t.color + '; padding:1px 6px; font-size:10.5px;">' + t.code + '</span> ' + t.name + '</td><td style="text-align:center;">' + n + '</td><td>' + tmRound2(n * t.hours) + 'h</td>'; tb.appendChild(tr); });
-
-      var saldo = {};
-      Object.keys(state.asignaciones).forEach(function (fecha) { var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return; lista.forEach(function (item) { var nombre = (item.persona || '').trim(); if (!nombre || (item.tipoCambio !== 'me_debe' && item.tipoCambio !== 'le_debo')) return; var key = nombre.toLowerCase(); if (!saldo[key]) saldo[key] = { nombre: nombre, turnos: 0, horas: 0, items: [] }; var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0; if (item.tipoCambio === 'me_debe') { saldo[key].turnos += 1; saldo[key].horas += h; } else { saldo[key].turnos -= 1; saldo[key].horas -= h; } saldo[key].items.push({ fecha: fecha, turno: t ? (t.code + ' · ' + t.name) : item.code, tipo: item.tipoCambio, horas: h }); }); });
-      window._saldoCompanerosData = saldo;
-      var saldoTb = document.getElementById('saldo-companeros-tbody'); saldoTb.innerHTML = ''; var compKeys = Object.keys(saldo).sort();
+      var saldo = {}; Object.keys(state.asignaciones).forEach(function (fecha) { var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return; lista.forEach(function (item) { var nombre = (item.persona || '').trim(); if (!nombre || (item.tipoCambio !== 'me_debe' && item.tipoCambio !== 'le_debo')) return; var key = nombre.toLowerCase(); if (!saldo[key]) saldo[key] = { nombre: nombre, turnos: 0, horas: 0, items: [] }; var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0; if (item.tipoCambio === 'me_debe') { saldo[key].turnos += 1; saldo[key].horas += h; } else { saldo[key].turnos -= 1; saldo[key].horas -= h; } saldo[key].items.push({ fecha: fecha, turno: t ? (t.code + ' · ' + t.name) : item.code, tipo: item.tipoCambio, horas: h }); }); });
+      window._saldoCompanerosData = saldo; var saldoTb = document.getElementById('saldo-companeros-tbody'); saldoTb.innerHTML = ''; var compKeys = Object.keys(saldo).sort();
       if (!compKeys.length) saldoTb.innerHTML = '<tr><td colspan="3" style="color:var(--muted); text-align:center;">No hay cambios pendientes con compañeros.</td></tr>';
       else compKeys.forEach(function (k) { var r = saldo[k], cls = r.turnos < 0 ? 'badge-neg' : 'badge-pos', tr = document.createElement('tr'); tr.innerHTML = '<td><strong style="color:var(--primary-dark); cursor:pointer; text-decoration:underline;" onclick="tmVerDetalleCompanero(\'' + k.replace(/'/g, "\\'") + '\')">' + r.nombre + '</strong></td><td style="text-align:center;" class="' + cls + '">' + (r.turnos > 0 ? '+' : '') + r.turnos + '</td><td class="' + cls + '">' + (r.horas > 0 ? '+' : '') + tmRound2(r.horas) + 'h</td>'; saldoTb.appendChild(tr); });
     }
 
-    function tmVerDetalleCompanero(key) {
-      var data = window._saldoCompanerosData && window._saldoCompanerosData[key]; if (!data) return;
-      document.getElementById('saldo-detalle-titulo').textContent = 'Cambios con ' + data.nombre; var tbody = document.getElementById('saldo-detalle-tbody'); tbody.innerHTML = '';
-      data.items.slice().sort(function (a, b) { return a.fecha.localeCompare(b.fecha); }).forEach(function (it) { var esMeDebe = it.tipo === 'me_debe', tr = document.createElement('tr'); tr.innerHTML = '<td><strong style="cursor:pointer; color:var(--primary-dark); text-decoration:underline;" onclick="tmAbrirModalDia(\'' + it.fecha + '\')">' + it.fecha + '</strong></td><td>' + it.turno + '</td><td style="text-align:center;" class="' + (esMeDebe ? 'badge-pos' : 'badge-neg') + '">' + (esMeDebe ? 'Te debe' : 'Le debes') + '</td><td>' + (esMeDebe ? '+' : '-') + it.horas + 'h</td>'; tbody.appendChild(tr); });
-      document.getElementById('saldo-detalle-box').classList.add('open');
-    }
-
-    function tmAbrirDesgloseMes(filtro, soloRefrescar) {
-      var box = document.getElementById('stats-desglose');
-      if (!soloRefrescar && box && box.classList.contains('open') && ultimoFiltroDesglose === filtro) { tmCerrarDesgloseMes(); return; }
-      ultimoFiltroDesglose = filtro; tmMarcarTarjetaFiltro(filtro);
-      var mk = tmMesKey(vistaFecha), prefix = mk + '-', nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }), mostrarLibres = document.getElementById('chk-mostrar-libres').checked;
-      var titulos = { empresa: 'Empresa — ' + nombreMes, comprado: 'Compradas — ' + nombreMes, todos: 'Total — ' + nombreMes };
-      document.getElementById('desglose-titulo').textContent = titulos[filtro] || titulos.todos;
-      var tbody = document.getElementById('desglose-tbody'); tbody.innerHTML = ''; var hayFilas = false;
-      Object.keys(state.asignaciones).filter(function (f) { return f.indexOf(prefix) === 0; }).sort().forEach(function (fecha) {
-        var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return;
-        lista.forEach(function (item) {
-          if (filtro === 'empresa' && item.origen === 'comprado') return; if (filtro === 'comprado' && item.origen !== 'comprado') return;
-          var t = state.turnos.find(function (x) { return x.code === item.code; }); if (!mostrarLibres && tmEsTurnoLibre(item, t)) return;
-          var h = t ? (Number(t.hours) || 0) : 0, badgeFest = (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) ? '⭐' : (item.festivo ? '🚩' : '');
-          var detalle = [item.servicio, item.persona ? item.persona : ''].filter(Boolean).join(' · ') || '—';
-          var tr = document.createElement('tr'); tr.innerHTML = '<td>' + fecha.slice(5) + '</td><td>' + (t ? t.code : item.code) + badgeFest + '</td><td>' + (item.origen === 'comprado' ? 'Comp.' : 'Empr.') + '</td><td>' + detalle + '</td><td>' + h + 'h</td>';
-          tbody.appendChild(tr); hayFilas = true;
-        });
-      });
-      if (!hayFilas) tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted); text-align:center;">No hay turnos registrados para este filtro.</td></tr>';
-      if (box) box.classList.add('open');
-    }
-
+    function tmVerDetalleCompanero(key) { var data = window._saldoCompanerosData && window._saldoCompanerosData[key]; if (!data) return; document.getElementById('saldo-detalle-titulo').textContent = 'Cambios con ' + data.nombre; var tbody = document.getElementById('saldo-detalle-tbody'); tbody.innerHTML = ''; data.items.slice().sort(function (a, b) { return a.fecha.localeCompare(b.fecha); }).forEach(function (it) { var esMeDebe = it.tipo === 'me_debe', tr = document.createElement('tr'); tr.innerHTML = '<td><strong style="cursor:pointer; color:var(--primary-dark); text-decoration:underline;" onclick="tmAbrirModalDia(\'' + it.fecha + '\')">' + it.fecha + '</strong></td><td>' + it.turno + '</td><td style="text-align:center;" class="' + (esMeDebe ? 'badge-pos' : 'badge-neg') + '">' + (esMeDebe ? 'Te debe' : 'Le debes') + '</td><td>' + (esMeDebe ? '+' : '-') + it.horas + 'h</td>'; tbody.appendChild(tr); }); document.getElementById('saldo-detalle-box').classList.add('open'); }
+    function tmAbrirDesgloseMes(filtro, soloRefrescar) { var box = document.getElementById('stats-desglose'); if (!soloRefrescar && box && box.classList.contains('open') && ultimoFiltroDesglose === filtro) { tmCerrarDesgloseMes(); return; } ultimoFiltroDesglose = filtro; tmMarcarTarjetaFiltro(filtro); var mk = tmMesKey(vistaFecha), prefix = mk + '-', nombreMes = vistaFecha.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }), mostrarLibres = document.getElementById('chk-mostrar-libres').checked, titulos = { empresa: 'Empresa — ' + nombreMes, comprado: 'Compradas — ' + nombreMes, todos: 'Total — ' + nombreMes }; document.getElementById('desglose-titulo').textContent = titulos[filtro] || titulos.todos; var tbody = document.getElementById('desglose-tbody'); tbody.innerHTML = ''; var hayFilas = false; Object.keys(state.asignaciones).filter(function (f) { return f.indexOf(prefix) === 0; }).sort().forEach(function (fecha) { var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return; lista.forEach(function (item) { if (filtro === 'empresa' && item.origen === 'comprado') return; if (filtro === 'comprado' && item.origen !== 'comprado') return; var t = state.turnos.find(function (x) { return x.code === item.code; }); if (!mostrarLibres && tmEsTurnoLibre(item, t)) return; var h = t ? (Number(t.hours) || 0) : 0, badgeFest = (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) ? '⭐' : (item.festivo ? '🚩' : ''), detalle = [item.servicio, item.persona ? item.persona : ''].filter(Boolean).join(' · ') || '—', tr = document.createElement('tr'); tr.innerHTML = '<td>' + fecha.slice(5) + '</td><td>' + (t ? t.code : item.code) + badgeFest + '</td><td>' + (item.origen === 'comprado' ? 'Comp.' : 'Empr.') + '</td><td>' + detalle + '</td><td>' + h + 'h</td>'; tbody.appendChild(tr); hayFilas = true; }); }); if (!hayFilas) tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted); text-align:center;">No hay turnos registrados para este filtro.</td></tr>'; if (box) box.classList.add('open'); }
     function tmImprimirDesglose() { document.body.classList.add('printing-desglose'); window.print(); setTimeout(function () { document.body.classList.remove('printing-desglose'); }, 300); }
-
-    function tmCalcularAcumuladoRango(silencioso) {
-      var inicio = document.getElementById('est-fecha-inicio').value, fin = document.getElementById('est-fecha-fin').value, errBox = document.getElementById('rango-error'), cards = document.getElementById('rango-cards'), extras = document.getElementById('rango-extras'), tabla = document.getElementById('rango-tabla'), tb = document.getElementById('rango-tbody');
-      errBox.style.display = 'none';
-      if (!inicio || !fin || inicio > fin) { if (!silencioso) { errBox.textContent = 'Revisa las fechas de inicio y fin.'; errBox.style.display = 'block'; } return; }
-      var conteo = {}, horasEmpresa = 0, horasCompradas = 0, noches = 0, sabados = 0, domingos = 0, festivos = 0, festivosEspeciales = 0;
-      Object.keys(state.asignaciones).forEach(function (fecha) {
-        if (fecha < inicio || fecha > fin) return; var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return; var diaSem = new Date(fecha + 'T00:00:00').getDay();
-        lista.forEach(function (item) { conteo[item.code] = (conteo[item.code] || 0) + 1; var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0; if (item.origen === 'comprado') horasCompradas += h; else horasEmpresa += h; if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) noches++; if (diaSem === 6) sabados++; if (diaSem === 0) domingos++; if (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) festivosEspeciales++; else if (item.festivo) festivos++; });
-      });
-      cards.innerHTML = '<div class="stat-card-compact"><div class="value">' + tmRound2(horasEmpresa) + 'h</div><div class="label">Empresa</div></div><div class="stat-card-compact"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + 'h</div><div class="label">Compradas</div></div><div class="stat-card-compact"><div class="value" style="color:var(--text);">' + tmRound2(horasEmpresa + horasCompradas) + 'h</div><div class="label">Total periodo</div></div>';
-      extras.innerHTML = '<div class="stat-mini"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div><div class="stat-mini"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sáb.</div></div><div class="stat-mini"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Dom.</div></div><div class="stat-mini"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Fest.</div></div><div class="stat-mini"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Espec.</div></div>';
-      tb.innerHTML = ''; var hayFilas = false;
-      state.turnos.forEach(function (t) { var n = conteo[t.code] || 0; if (!n) return; hayFilas = true; var tr = document.createElement('tr'); tr.innerHTML = '<td><span class="shift-chip" style="background:' + t.color + '; padding:1px 6px; font-size:10.5px;">' + t.code + '</span> ' + t.name + '</td><td style="text-align:center;">' + n + '</td><td>' + tmRound2(n * t.hours) + 'h</td>'; tb.appendChild(tr); });
-      tabla.style.display = hayFilas ? 'table' : 'none';
-    }
-
-    function tmRenderHistorico() {
-      var desde = document.getElementById('hist-inicio').value, hasta = document.getElementById('hist-fin').value, tb = document.getElementById('hist-tbody'), tf = document.getElementById('hist-tfoot');
-      tb.innerHTML = ''; if (tf) tf.innerHTML = '';
-      var keys = Object.keys(state.historico || {}).sort().reverse().filter(function (k) { return (!desde || k >= desde) && (!hasta || k <= hasta); });
-      if (!keys.length) { tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted); text-align:center;">No hay registros históricos para ese periodo.</td></tr>'; return; }
-      var sumaDif = 0;
-      keys.forEach(function (k) { var r = state.historico[k], dif = Number(r.diferencia) || 0; sumaDif += dif; var cls = dif < 0 ? 'badge-neg' : 'badge-pos', tr = document.createElement('tr'); tr.innerHTML = '<td><strong class="hist-mes-link" onclick="tmAbrirMesDesdeHistorico(\'' + r.mes + '\')">' + r.mes + '</strong></td><td>' + r.porcentaje + '%</td><td>' + r.objetivoMes + 'h</td><td>' + r.horasEmpresa + 'h</td><td>' + r.horasCompradas + 'h</td><td class="' + cls + '">' + (dif > 0 ? '+' : '') + tmRound2(dif) + 'h</td>'; tb.appendChild(tr); });
-      if (tf) { var totalRound = tmRound2(sumaDif), clsTotal = totalRound < 0 ? 'badge-neg' : 'badge-pos'; tf.innerHTML = '<tr class="hist-total-row"><td colspan="5" style="text-align:right;">SUMATORIA DIF.:</td><td class="' + clsTotal + '">' + (totalRound > 0 ? '+' : '') + totalRound + 'h</td></tr>'; }
-    }
-
-    async function tmExportarJSON() {
-      var jsonStr = JSON.stringify(state, null, 2), nombreArchivo = 'saniturn-backup-' + tmFmtFecha(new Date()) + '.json', blob = new Blob([jsonStr], { type: 'application/json' });
-      if (window.showSaveFilePicker) { try { var handle = await window.showSaveFilePicker({ suggestedName: nombreArchivo, types: [{ description: 'Copia JSON', accept: { 'application/json': ['.json'] } }] }); var writable = await handle.createWritable(); await writable.write(jsonStr); await writable.close(); tmRegistrarFechaBackup(); alert('Copia de seguridad guardada.'); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
-      if (navigator.canShare && navigator.share) { try { var file = new File([blob], nombreArchivo, { type: 'application/json' }); if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Copia de seguridad SaniTurn' }); tmRegistrarFechaBackup(); return; } } catch (err) { if (err && err.name === 'AbortError') return; } }
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombreArchivo; a.click(); URL.revokeObjectURL(a.href); tmRegistrarFechaBackup();
-    }
-
-    function tmImportarJSON(e) {
-      var file = e.target.files[0]; if (!file) return; var reader = new FileReader();
-      reader.onload = function (ev) { try { var parsed = JSON.parse(ev.target.result); if (parsed && parsed.turnos && parsed.asignaciones) { state = parsed; if (!state.config) state.config = { usuario: '', horasAnuales: 1600, porMes: {} }; if (!state.config.porMes) state.config.porMes = {}; if (!state.historico) state.historico = {}; tmGuardarEstado(); tmRenderCentro(); tmRenderCalendario(); tmRenderTurnosTabla(); tmRenderConfig(); alert('Copia restaurada.'); } else alert('Archivo no válido.'); } catch (err) { alert('Error al leer JSON.'); } };
-      reader.readAsText(file); e.target.value = '';
-    }
-
+    function tmCalcularAcumuladoRango(silencioso) { var inicio = document.getElementById('est-fecha-inicio').value, fin = document.getElementById('est-fecha-fin').value, errBox = document.getElementById('rango-error'), cards = document.getElementById('rango-cards'), extras = document.getElementById('rango-extras'), tabla = document.getElementById('rango-tabla'), tb = document.getElementById('rango-tbody'); errBox.style.display = 'none'; if (!inicio || !fin || inicio > fin) { if (!silencioso) { errBox.textContent = 'Revisa las fechas de inicio y fin.'; errBox.style.display = 'block'; } return; } var conteo = {}, horasEmpresa = 0, horasCompradas = 0, noches = 0, sabados = 0, domingos = 0, festivos = 0, festivosEspeciales = 0; Object.keys(state.asignaciones).forEach(function (fecha) { if (fecha < inicio || fecha > fin) return; var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return; var diaSem = new Date(fecha + 'T00:00:00').getDay(); lista.forEach(function (item) { conteo[item.code] = (conteo[item.code] || 0) + 1; var t = state.turnos.find(function (x) { return x.code === item.code; }), h = t ? (Number(t.hours) || 0) : 0; if (item.origen === 'comprado') horasCompradas += h; else horasEmpresa += h; if (t && (String(t.code).toUpperCase() === 'N' || String(t.name).toLowerCase().indexOf('noche') !== -1)) noches++; if (diaSem === 6) sabados++; if (diaSem === 0) domingos++; if (item.festivoEspecial || tmEsFestivoEspecialSAS(fecha)) festivosEspeciales++; else if (item.festivo) festivos++; }); }); cards.innerHTML = '<div class="stat-card-compact"><div class="value">' + tmRound2(horasEmpresa) + 'h</div><div class="label">Empresa</div></div><div class="stat-card-compact"><div class="value" style="color:#7c3aed;">' + tmRound2(horasCompradas) + 'h</div><div class="label">Compradas</div></div><div class="stat-card-compact"><div class="value" style="color:var(--text);">' + tmRound2(horasEmpresa + horasCompradas) + 'h</div><div class="label">Total periodo</div></div>'; extras.innerHTML = '<div class="stat-mini"><div class="value" style="color:#4f46e5;">' + noches + '</div><div class="label">🌙 Noches</div></div><div class="stat-mini"><div class="value" style="color:#0284c7;">' + sabados + '</div><div class="label">📅 Sáb.</div></div><div class="stat-mini"><div class="value" style="color:#dc2626;">' + domingos + '</div><div class="label">🗓️ Dom.</div></div><div class="stat-mini"><div class="value" style="color:#dc2626;">' + festivos + '</div><div class="label">🚩 Fest.</div></div><div class="stat-mini"><div class="value" style="color:#b45309;">' + festivosEspeciales + '</div><div class="label">⭐ Espec.</div></div>'; tb.innerHTML = ''; var hayFilas = false; state.turnos.forEach(function (t) { var n = conteo[t.code] || 0; if (!n) return; hayFilas = true; var tr = document.createElement('tr'); tr.innerHTML = '<td><span class="shift-chip" style="background:' + t.color + '; padding:1px 6px; font-size:10.5px;">' + t.code + '</span> ' + t.name + '</td><td style="text-align:center;">' + n + '</td><td>' + tmRound2(n * t.hours) + 'h</td>'; tb.appendChild(tr); }); tabla.style.display = hayFilas ? 'table' : 'none'; }
+    function tmRenderHistorico() { var desde = document.getElementById('hist-inicio').value, hasta = document.getElementById('hist-fin').value, tb = document.getElementById('hist-tbody'), tf = document.getElementById('hist-tfoot'); tb.innerHTML = ''; if (tf) tf.innerHTML = ''; var keys = Object.keys(state.historico || {}).sort().reverse().filter(function (k) { return (!desde || k >= desde) && (!hasta || k <= hasta); }); if (!keys.length) { tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted); text-align:center;">No hay registros históricos para ese periodo.</td></tr>'; return; } var sumaDif = 0; keys.forEach(function (k) { var r = state.historico[k], dif = Number(r.diferencia) || 0; sumaDif += dif; var cls = dif < 0 ? 'badge-neg' : 'badge-pos', tr = document.createElement('tr'); tr.innerHTML = '<td><strong class="hist-mes-link" onclick="tmAbrirMesDesdeHistorico(\'' + r.mes + '\')">' + r.mes + '</strong></td><td>' + r.porcentaje + '%</td><td>' + r.objetivoMes + 'h</td><td>' + r.horasEmpresa + 'h</td><td>' + r.horasCompradas + 'h</td><td class="' + cls + '">' + (dif > 0 ? '+' : '') + tmRound2(dif) + 'h</td>'; tb.appendChild(tr); }); if (tf) { var totalRound = tmRound2(sumaDif), clsTotal = totalRound < 0 ? 'badge-neg' : 'badge-pos'; tf.innerHTML = '<tr class="hist-total-row"><td colspan="5" style="text-align:right;">SUMATORIA DIF.:</td><td class="' + clsTotal + '">' + (totalRound > 0 ? '+' : '') + totalRound + 'h</td></tr>'; } }
+    async function tmExportarJSON() { var jsonStr = JSON.stringify(state, null, 2), nombreArchivo = 'saniturn-backup-' + tmFmtFecha(new Date()) + '.json', blob = new Blob([jsonStr], { type: 'application/json' }); if (window.showSaveFilePicker) { try { var handle = await window.showSaveFilePicker({ suggestedName: nombreArchivo, types: [{ description: 'Copia JSON', accept: { 'application/json': ['.json'] } }] }); var writable = await handle.createWritable(); await writable.write(jsonStr); await writable.close(); tmRegistrarFechaBackup(); alert('Copia de seguridad guardada.'); return; } catch (err) { if (err && err.name === 'AbortError') return; } } if (navigator.canShare && navigator.share) { try { var file = new File([blob], nombreArchivo, { type: 'application/json' }); if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Copia de seguridad SaniTurn' }); tmRegistrarFechaBackup(); return; } } catch (err) { if (err && err.name === 'AbortError') return; } } var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombreArchivo; a.click(); URL.revokeObjectURL(a.href); tmRegistrarFechaBackup(); }
+    function tmImportarJSON(e) { var file = e.target.files[0]; if (!file) return; var reader = new FileReader(); reader.onload = function (ev) { try { var parsed = JSON.parse(ev.target.result); if (parsed && parsed.turnos && parsed.asignaciones) { state = parsed; if (!state.config) state.config = { usuario: '', horasAnuales: 1600, porMes: {} }; if (!state.config.porMes) state.config.porMes = {}; if (!state.historico) state.historico = {}; tmGuardarEstado(); tmRenderCentro(); tmRenderCalendario(); tmRenderTurnosTabla(); tmRenderConfig(); alert('Copia restaurada.'); } else alert('Archivo no válido.'); } catch (err) { alert('Error al leer JSON.'); } }; reader.readAsText(file); e.target.value = ''; }
     function tmCambiarModoGcal() { var modo = document.getElementById('tm-cal-modo').value; document.getElementById('tm-cal-box-rango').style.display = modo === 'rango' ? 'block' : 'none'; document.getElementById('tm-cal-box-unico').style.display = modo === 'rango' ? 'none' : 'block'; document.getElementById('btn-gcal-open').style.display = modo === 'rango' ? 'none' : 'block'; }
     function tmAbrirModalGcal() { var hoy = new Date(), pMes = new Date(vistaFecha.getFullYear(), vistaFecha.getMonth(), 1), uMes = new Date(vistaFecha.getFullYear(), vistaFecha.getMonth() + 1, 0); var fIn = document.getElementById('tm-cal-fecha'), rIni = document.getElementById('tm-cal-rango-inicio'), rFin = document.getElementById('tm-cal-rango-fin'); if (!fIn.value) fIn.value = tmFmtFecha(hoy); if (rIni && !rIni.value) rIni.value = tmFmtFecha(pMes); if (rFin && !rFin.value) rFin.value = tmFmtFecha(uMes); document.getElementById('tm-cal-modo').value = 'rango'; tmCambiarModoGcal(); document.getElementById('modal-gcal').style.display = 'flex'; }
     function tmCerrarModal(id) { var el = document.getElementById(id); if (el) el.style.display = 'none'; if (id === 'modal-dia' && volverAHistorico) { volverAHistorico = false; tmActivarTab('estadisticas'); tmCambiarSubTabInformes('hist'); } }
     function tmFormatearFechaHora(fecha, hora) { return fecha.replace(/-/g, '') + 'T' + hora.replace(':', '') + '00'; }
     function tmObtenerDatosTurno() { var titulo = document.getElementById('tm-cal-titulo').value.trim() || 'Turno de Hospital', fecha = document.getElementById('tm-cal-fecha').value, inicio = document.getElementById('tm-cal-inicio').value, fin = document.getElementById('tm-cal-fin').value; if (!fecha || !inicio || !fin) return null; var fechaFin = fecha; if (fin <= inicio) { var d = new Date(fecha + 'T00:00:00'); d.setDate(d.getDate() + 1); fechaFin = tmFmtFecha(d); } return { titulo: titulo, dtStart: tmFormatearFechaHora(fecha, inicio), dtEnd: tmFormatearFechaHora(fechaFin, fin) }; }
     function tmAbrirGoogleCalendar() { var d = tmObtenerDatosTurno(); if (!d) return; window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(d.titulo) + '&dates=' + d.dtStart + '/' + d.dtEnd + '&details=' + encodeURIComponent('Añadido desde SaniTurn'), '_blank'); tmCerrarModal('modal-gcal'); }
-
-    function tmDescargarICS() {
-      var modo = document.getElementById('tm-cal-modo').value, eventos = [];
-      if (modo === 'rango') {
-        var inicio = document.getElementById('tm-cal-rango-inicio').value, fin = document.getElementById('tm-cal-rango-fin').value;
-        if (!inicio || !fin || inicio > fin) return alert('Revisa el rango de fechas.');
-        var centroNombre = (state.centro && state.centro.nombre) ? ' (' + state.centro.nombre + ')' : '';
-        Object.keys(state.asignaciones).filter(function (f) { return f >= inicio && f <= fin; }).sort().forEach(function (fecha) {
-          var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return;
-          lista.forEach(function (item) { var t = state.turnos.find(function (x) { return x.code === item.code; }); if (!t) return; var hIni = t.start || '08:00', hFin = t.end || '15:00', fFin = fecha; if (hFin <= hIni) { var df = new Date(fecha + 'T00:00:00'); df.setDate(df.getDate() + 1); fFin = tmFmtFecha(df); } eventos.push(['BEGIN:VEVENT', 'DTSTART:' + tmFormatearFechaHora(fecha, hIni), 'DTEND:' + tmFormatearFechaHora(fFin, hFin), 'SUMMARY:' + (t.name + (item.servicio ? ' - ' + item.servicio : '') + centroNombre), 'END:VEVENT'].join('\r\n')); });
-        });
-        if (!eventos.length) return alert('No hay turnos en ese rango.');
-      } else { var d = tmObtenerDatosTurno(); if (!d) return; eventos.push(['BEGIN:VEVENT', 'DTSTART:' + d.dtStart, 'DTEND:' + d.dtEnd, 'SUMMARY:' + d.titulo, 'END:VEVENT'].join('\r\n')); }
-      var blob = new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SaniTurn//ES'].concat(eventos).concat(['END:VCALENDAR']).join('\r\n')], { type: 'text/calendar;charset=utf-8' }), enlace = document.createElement('a');
-      enlace.href = URL.createObjectURL(blob); enlace.download = modo === 'rango' ? 'turnos-intervalo.ics' : 'turno.ics'; enlace.click(); URL.revokeObjectURL(enlace.href); tmCerrarModal('modal-gcal');
-    }
-
+    function tmDescargarICS() { var modo = document.getElementById('tm-cal-modo').value, eventos = []; if (modo === 'rango') { var inicio = document.getElementById('tm-cal-rango-inicio').value, fin = document.getElementById('tm-cal-rango-fin').value; if (!inicio || !fin || inicio > fin) return alert('Revisa el rango de fechas.'); var centroNombre = (state.centro && state.centro.nombre) ? ' (' + state.centro.nombre + ')' : ''; Object.keys(state.asignaciones).filter(function (f) { return f >= inicio && f <= fin; }).sort().forEach(function (fecha) { var lista = state.asignaciones[fecha]; if (!Array.isArray(lista)) return; lista.forEach(function (item) { var t = state.turnos.find(function (x) { return x.code === item.code; }); if (!t) return; var hIni = t.start || '08:00', hFin = t.end || '15:00', fFin = fecha; if (hFin <= hIni) { var df = new Date(fecha + 'T00:00:00'); df.setDate(df.getDate() + 1); fFin = tmFmtFecha(df); } eventos.push(['BEGIN:VEVENT', 'DTSTART:' + tmFormatearFechaHora(fecha, hIni), 'DTEND:' + tmFormatearFechaHora(fFin, hFin), 'SUMMARY:' + (t.name + (item.servicio ? ' - ' + item.servicio : '') + centroNombre), 'END:VEVENT'].join('\r\n')); }); }); if (!eventos.length) return alert('No hay turnos en ese rango.'); } else { var d = tmObtenerDatosTurno(); if (!d) return; eventos.push(['BEGIN:VEVENT', 'DTSTART:' + d.dtStart, 'DTEND:' + d.dtEnd, 'SUMMARY:' + d.titulo, 'END:VEVENT'].join('\r\n')); } var blob = new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SaniTurn//ES'].concat(eventos).concat(['END:VCALENDAR']).join('\r\n')], { type: 'text/calendar;charset=utf-8' }), enlace = document.createElement('a'); enlace.href = URL.createObjectURL(blob); enlace.download = modo === 'rango' ? 'turnos-intervalo.ics' : 'turno.ics'; enlace.click(); URL.revokeObjectURL(enlace.href); tmCerrarModal('modal-gcal'); }
     function tmCerrarAvisoInicial() { var cb = document.getElementById('tm-aviso-checkbox'); if (cb && cb.checked) { try { localStorage.setItem(AVISO_HIDE_KEY, '1'); } catch (e) {} } tmCerrarModal('tm-aviso-overlay'); }
 
     function tmIniciarApp() {
