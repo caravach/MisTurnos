@@ -46,7 +46,7 @@
 
     body.dark-mode .hero-shell { color: #f8fafc; }
     body.dark-mode .brand h1, body.dark-mode .usuario-info { color: #ffffff; }
-    body.dark-mode .brand-subtitulo, body.dark-mode .hero-copyright, body.dark-mode .centro-info { color: #bae6fd; }
+    body.dark-mode .brand-subtitulo, body.dark-mode .hero-copyright { color: #bae6fd; }
     body.dark-mode .hero-user-bar { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); }
     body.dark-mode .glass-btn { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.26); color: #ffffff; }
     body.dark-mode nav.tabs button { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #e2e8f0; }
@@ -95,8 +95,20 @@
     .hero-user-bar { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 6px 9px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 7px; }
     .hero-user-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text); cursor: pointer; }
     .usuario-info { font-weight: 700; color: var(--text); }
-    .centro-info { font-weight: 500; color: var(--muted); }
-    .centro-info:hover { text-decoration: underline; color: var(--primary); }
+
+    /* Resalte del nombre del Hospital / Centro */
+    .centro-info {
+      font-weight: 800;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #5eead4;
+      border-radius: 999px;
+      padding: 2px 9px;
+      letter-spacing: 0.01em;
+      transition: all 0.14s;
+    }
+    .centro-info:hover { text-decoration: none; border-color: #0d9488; background: #ccfbf1; }
+    body.dark-mode .centro-info { color: #67e8f9; background: rgba(13, 148, 136, 0.22); border-color: rgba(34, 211, 238, 0.55); }
 
     .hero-quick-actions { display: grid; grid-template-columns: repeat(5, auto); gap: 5px; }
     .glass-btn { background: var(--card-soft); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 4px 9px; font-size: 11px; font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: all 0.14s; }
@@ -105,7 +117,24 @@
     .glass-btn-hoy { background: var(--accent-grad); border: 1px solid #5eead4; color: #ffffff; font-weight: 800; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28); }
     .glass-btn-hoy:hover { background: linear-gradient(135deg, #06b6d4 0%, #0d9488 100%); color: #ffffff; transform: translateY(-1px); }
 
-    nav.tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 0; }
+    /* Marco destacado para la barra de pestañas */
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      margin: 0;
+      padding: 6px;
+      background: rgba(13, 148, 136, 0.08);
+      border: 1.5px solid #5eead4;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    body.dark-mode nav.tabs {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.45);
+    }
+
     nav.tabs button { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; min-height: 33px; border-radius: 11px; font-size: 11.5px; font-weight: 700; }
     nav.tabs button:hover { border-color: var(--primary); color: var(--text); }
     nav.tabs button.active { background: var(--accent-grad); border-color: var(--primary); color: #ffffff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28); }
@@ -120,7 +149,7 @@
     .btn-sm { padding: 5px 10px; font-size: 12px; }
 
     /* Franja superior Bento KPI + barra de progreso */
-    .kpi-strip-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 8px 11px; margin-bottom: 8px; box-shadow: var(--shadow-card); }
+    .kpi-strip-card { background: var(--card); border: 1.5px solid #5eead4; border-radius: 18px; padding: 8px 11px; margin-bottom: 8px; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.08), 0 6px 18px rgba(13, 148, 136, 0.14); }
     .kpi-strip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 6px; }
     .kpi-strip-item { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 6px 8px; text-align: center; }
     .kpi-strip-val { font-size: 17px; font-weight: 800; color: var(--primary-dark); line-height: 1.15; }
@@ -145,10 +174,45 @@
     .resumen-fila.dif-neg strong { color: var(--danger); }
     .resumen-divider-solid { border: none; border-top: 1px dashed var(--border); margin: 3px 0 1px; }
 
-    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow-card); }
+    /* Marco destacado para cada pestaña seleccionada */
+    .panel { display: none; background: var(--card); border: 1.5px solid #5eead4; border-radius: var(--radius); padding: 12px; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.08), 0 6px 18px rgba(13, 148, 136, 0.14); }
     .panel.active { display: block; }
     #panel-calendario.active { background: transparent; border: none; box-shadow: none; padding: 0; }
-    .cal-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px; box-shadow: var(--shadow-card); }
+    .cal-card { background: var(--card); border: 1.5px solid #5eead4; border-radius: var(--radius); padding: 11px; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.08), 0 6px 18px rgba(13, 148, 136, 0.14); }
+
+    body.dark-mode .panel,
+    body.dark-mode .kpi-strip-card,
+    body.dark-mode .cal-card {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.08), 0 8px 22px rgba(2, 6, 23, 0.5);
+    }
+    body.dark-mode #panel-calendario.active { background: transparent; border: none; box-shadow: none; }
+
+    /* Vista Año completo: encajar los 12 meses en pantalla */
+    #panel-calendario.vista-anio-activa .kpi-strip-card,
+    #panel-calendario.vista-anio-activa .resumen-mes-box,
+    #panel-calendario.vista-anio-activa footer.backup-notice { display: none; }
+
+    #panel-calendario.vista-anio-activa .cal-card {
+      padding: 8px;
+      min-height: calc(100dvh - 175px);
+      display: flex;
+      flex-direction: column;
+    }
+    #panel-calendario.vista-anio-activa .cal-header { margin-bottom: 4px; }
+    #panel-calendario.vista-anio-activa .cal-header h2 { font-size: 18px; }
+    #panel-calendario.vista-anio-activa #cal-vista-anio { flex: 1; display: flex; }
+    #panel-calendario.vista-anio-activa .anio-grid {
+      width: 100%;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      align-content: stretch;
+    }
+    #panel-calendario.vista-anio-activa .mini-mes { padding: 3px; gap: 2px; }
+    #panel-calendario.vista-anio-activa .mini-mes-titulo { font-size: 9.5px; margin-bottom: 1px; }
+    #panel-calendario.vista-anio-activa .mini-day { min-height: 0; height: clamp(11px, 1.55dvh, 18px); font-size: 7.5px; }
+    #panel-calendario.vista-anio-activa .mini-mes-footer { font-size: 7.5px; margin-top: 1px; padding-top: 1px; }
 
     .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .sub-tabs button { padding: 7px 10px; font-size: 12.5px; border-radius: 11px; }
@@ -159,19 +223,16 @@
     .sub-panel { display: none; }
     .sub-panel.active { display: block; }
 
-    /* Turnos y Centro compactos */
     .turnos-compact .md-form-box { padding: 8px 10px; margin-bottom: 7px; }
     .turnos-compact .md-row-2, .turnos-compact .md-row-3 { gap: 8px; margin-bottom: 6px; }
     .turnos-compact input, .turnos-compact select { padding: 6px 8px; font-size: 13px; min-height: 34px; }
     .turnos-compact table { margin-top: 6px; font-size: 12px; }
     .turnos-compact th, .turnos-compact td { padding: 5px 6px; }
 
-    /* Rodado compacto */
     .rueda-compact .md-form-box { padding: 9px 11px; }
     .rueda-compact .md-row-2 { gap: 10px; margin-bottom: 7px; }
     .rueda-compact input { padding: 6px 8px; font-size: 13px; min-height: 34px; }
 
-    /* Ajustes compactos para un solo vistazo */
     .cfg-compact .sub-tabs { gap: 6px; margin-bottom: 6px; }
     .cfg-compact .sub-tabs button { padding: 6px 8px; font-size: 12px; min-height: 31px; }
     .cfg-compact .md-form-box { padding: 7px 9px; margin-top: 0; margin-bottom: 6px; border-radius: 14px; }
@@ -185,7 +246,6 @@
     .cfg-compact .backup-status-box { margin-top: 6px; padding: 8px 11px; gap: 5px; border-radius: 14px; font-size: 11.5px; line-height: 1.32; }
     .cfg-compact .backup-status-btn { padding: 5px 12px; font-size: 11.5px; min-height: 29px; }
 
-    /* Informes compactos */
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
     .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 7px; }
     .stat-card-compact { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 6px 4px; text-align: center; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
@@ -204,7 +264,6 @@
     .inf-table-compact th, .inf-table-compact td { padding: 4px 4px; border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .inf-table-compact th:last-child, .inf-table-compact td:last-child { text-align: right; }
 
-    /* Acerca de compacta */
     .acerca-wrap { text-align: center; padding: 8px 6px 4px; }
     .acerca-logo { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 18px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #99f6e4; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.2); }
     .acerca-logo img { width: 100%; height: 100%; object-fit: cover; }
@@ -272,7 +331,6 @@
     .badge-pos { color: var(--success); font-weight: 700; }
     .badge-neg { color: var(--danger); font-weight: 700; }
 
-    /* Cuadro de copia de seguridad en Ajustes: acento turquesa/esmeralda Bento */
     .backup-status-box { background: var(--accent-grad); color: #ffffff; border: 1px solid #5eead4; border-radius: 16px; margin-top: 8px; padding: 11px 14px; font-size: 12px; line-height: 1.4; box-shadow: 0 6px 16px rgba(13, 148, 136, 0.24); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; }
     .backup-status-box strong { color: #ffffff; }
     .backup-status-msg { width: 100%; }
@@ -337,7 +395,7 @@
       .hero-shell { padding: 9px 11px 8px; border-radius: 18px; margin-bottom: 7px; }
       header.hero-top { margin-bottom: 5px; }
       .brand h1 { font-size: 19px; }
-      nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+      nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 5px; border-radius: 12px; }
       nav.tabs button { padding: 4px 4px; font-size: 11px; min-height: 28px; border-radius: 9px; }
       .panel { padding: 9px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .cal-card { padding: 9px; }
@@ -366,7 +424,7 @@
       .hero-user-meta { font-size: 10.5px; gap: 3px; width: 100%; }
       .hero-quick-actions { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
       .glass-btn { padding: 3px 1px; font-size: 8.8px; text-align: center; border-radius: 7px; }
-      nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 3px; }
+      nav.tabs { grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 5px; border-radius: 12px; }
       nav.tabs button { padding: 3px 2px; font-size: 10px; min-height: 26px; line-height: 1.05; border-radius: 8px; }
       input, select, textarea { font-size: 15px; padding: 7px 9px; }
       input[type="date"], input[type="month"] { font-size: 12px; padding: 6px 5px; min-height: 33px; }
@@ -375,6 +433,9 @@
       .kpi-strip-card { padding: 7px 8px; border-radius: 14px; margin-bottom: 6px; }
       .kpi-strip-val { font-size: 15px; }
       .cal-card { padding: 6px; border-radius: 16px; }
+      #panel-calendario.vista-anio-activa .cal-card { min-height: calc(100dvh - 155px); padding: 5px; }
+      #panel-calendario.vista-anio-activa .anio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 3px; }
+      #panel-calendario.vista-anio-activa .mini-day { height: clamp(10px, 1.35dvh, 15px); font-size: 6.8px; }
       #panel-estadisticas { padding: 7px; }
       #panel-config.cfg-compact { padding: 7px; }
       .cfg-compact .md-form-box { padding: 6px 8px; margin-bottom: 5px; }
@@ -828,7 +889,7 @@
     window._saldoCompanerosData = {};
 
     function tmAbrirModalSeleccionFechaTurno() { var errEl = document.getElementById('anadir-turno-fecha-error'); if (errEl) errEl.style.display = 'none'; var hoyStr = tmFmtFecha(new Date()), vistaMk = tmMesKey(vistaFecha), inputFecha = document.getElementById('input-fecha-nuevo-turno'); if (inputFecha) inputFecha.value = (hoyStr.indexOf(vistaMk + '-') === 0) ? hoyStr : (vistaMk + '-01'); document.getElementById('modal-anadir-turno-fecha').style.display = 'flex'; }
-    function tmConfirmarFechaNuevoTurno() { var inputFecha = document.getElementById('input-fecha-nuevo-turno'), errEl = document.getElementById('anadir-turno-fecha-error'), fechaVal = inputFecha ? inputFecha.value : ''; if (!fechaVal) { if (errEl) { errEl.textContent = 'Selecciona una fecha válida para añadir el turno.'; errEl.style.display = 'block'; } return; } var partes = fechaVal.split('-'); if (partes.length === 3) { vistaFecha = new Date(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, 1); vistaCalendario = 'mes'; var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio'); if (btnMes) btnMes.className = 'btn btn-primary btn-sm'; if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm'; if (boxMes) boxMes.style.display = 'block'; if (boxAnio) boxAnio.style.display = 'none'; tmRenderCalendario(); tmRenderConfig(); } tmCerrarModal('modal-anadir-turno-fecha'); tmAbrirModalDia(fechaVal); }
+    function tmConfirmarFechaNuevoTurno() { var inputFecha = document.getElementById('input-fecha-nuevo-turno'), errEl = document.getElementById('anadir-turno-fecha-error'), fechaVal = inputFecha ? inputFecha.value : ''; if (!fechaVal) { if (errEl) { errEl.textContent = 'Selecciona una fecha válida para añadir el turno.'; errEl.style.display = 'block'; } return; } var partes = fechaVal.split('-'); if (partes.length === 3) { vistaFecha = new Date(parseInt(partes[0], 10), parseInt(partes[1], 10) - 1, 1); vistaCalendario = 'mes'; var panelCal = document.getElementById('panel-calendario'), btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio'); if (panelCal) panelCal.classList.remove('vista-anio-activa'); if (btnMes) btnMes.className = 'btn btn-primary btn-sm'; if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm'; if (boxMes) boxMes.style.display = 'block'; if (boxAnio) boxAnio.style.display = 'none'; tmRenderCalendario(); tmRenderConfig(); } tmCerrarModal('modal-anadir-turno-fecha'); tmAbrirModalDia(fechaVal); }
     function tmAbrirModalContacto() { var txt = document.getElementById('contacto-mensaje'); if (txt) txt.value = ''; document.getElementById('modal-contacto').style.display = 'flex'; }
     function tmEnviarCorreoContacto() { var cuerpo = (document.getElementById('contacto-mensaje').value || '').trim(); tmCerrarModal('modal-contacto'); window.location.href = 'mailto:caravach@gmail.com?subject=' + encodeURIComponent('SaniTurn') + (cuerpo ? '&body=' + encodeURIComponent(cuerpo) : ''); }
 
@@ -903,9 +964,26 @@
 
     function tmResetHorasMesAuto() { var mk = tmMesKey(vistaFecha); if (state.config && state.config.porMes && state.config.porMes[mk]) { state.config.porMes[mk].horasMesManual = null; tmGuardarEstado(); tmGuardarHistoricoMes(mk); } tmRenderConfig(); tmActualizarResumenPrincipal(); }
     function tmActivarTab(tab) { document.querySelectorAll('nav.tabs button[data-tab]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); }); document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); }); if (tab === 'estadisticas') { tmRenderEstadisticas(); tmCalcularAcumuladoRango(true); tmRenderHistorico(); } if (tab === 'turnos') tmRenderTurnosTabla(); if (tab === 'config') tmRenderConfig(); }
-    function tmCambiarVistaCalendario(vista) { vistaCalendario = vista; var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio'); if (vista === 'anio') { btnMes.className = 'btn btn-outline btn-sm'; btnAnio.className = 'btn btn-primary btn-sm'; boxMes.style.display = 'none'; boxAnio.style.display = 'block'; } else { btnMes.className = 'btn btn-primary btn-sm'; btnAnio.className = 'btn btn-outline btn-sm'; boxMes.style.display = 'block'; boxAnio.style.display = 'none'; } tmRenderCalendario(); }
+
+    function tmCambiarVistaCalendario(vista) {
+      vistaCalendario = vista;
+      var panelCal = document.getElementById('panel-calendario'), btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio');
+      if (panelCal) panelCal.classList.toggle('vista-anio-activa', vista === 'anio');
+      if (vista === 'anio') { btnMes.className = 'btn btn-outline btn-sm'; btnAnio.className = 'btn btn-primary btn-sm'; boxMes.style.display = 'none'; boxAnio.style.display = 'block'; } else { btnMes.className = 'btn btn-primary btn-sm'; btnAnio.className = 'btn btn-outline btn-sm'; boxMes.style.display = 'block'; boxAnio.style.display = 'none'; }
+      tmRenderCalendario();
+    }
+
     function tmCambiarMes(delta) { if (vistaCalendario === 'anio') vistaFecha.setFullYear(vistaFecha.getFullYear() + delta); else vistaFecha.setMonth(vistaFecha.getMonth() + delta); tmRenderCalendario(); tmRenderConfig(); }
-    function tmIrAHoy() { var hoy = new Date(); vistaFecha = new Date(hoy.getFullYear(), hoy.getMonth(), 1); vistaCalendario = 'mes'; var btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio'); if (btnMes) btnMes.className = 'btn btn-primary btn-sm'; if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm'; if (boxMes) boxMes.style.display = 'block'; if (boxAnio) boxAnio.style.display = 'none'; tmActivarTab('calendario'); tmRenderCalendario(); tmRenderConfig(); }
+
+    function tmIrAHoy() {
+      var hoy = new Date();
+      vistaFecha = new Date(hoy.getFullYear(), hoy.getMonth(), 1); vistaCalendario = 'mes';
+      var panelCal = document.getElementById('panel-calendario'), btnMes = document.getElementById('btn-vista-mes'), btnAnio = document.getElementById('btn-vista-anio'), boxMes = document.getElementById('cal-vista-mes'), boxAnio = document.getElementById('cal-vista-anio');
+      if (panelCal) panelCal.classList.remove('vista-anio-activa');
+      if (btnMes) btnMes.className = 'btn btn-primary btn-sm'; if (btnAnio) btnAnio.className = 'btn btn-outline btn-sm';
+      if (boxMes) boxMes.style.display = 'block'; if (boxAnio) boxAnio.style.display = 'none';
+      tmActivarTab('calendario'); tmRenderCalendario(); tmRenderConfig();
+    }
 
     function tmRenderCalendarioAnual() {
       var y = vistaFecha.getFullYear(); document.getElementById('mes-titulo').textContent = 'Año ' + y; var cont = document.getElementById('anio-grid'); if (!cont) return; cont.innerHTML = '';
